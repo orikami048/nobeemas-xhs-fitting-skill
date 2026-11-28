@@ -433,8 +433,8 @@ def render_set(
     theme_name: str = "ivory_gold",
     layout: str = "3card",
     second_image: Path | None = None,
-    main_title: str = "美容院同款 · 璐比玛斯",
-    subtitle: str = "1对1免费上门定制试穿 · 不办美容院大卡",
+    main_title: str = "美容院同款 · 免费上门试用",
+    subtitle: str = "璐比玛斯高定版型1对1试穿 · 不办美容院大卡",
     brand_footer: str = "高端美容院同款工艺  |  nobeemas 璐比玛斯私人定制线",
     card_config: dict[str, Any] | None = None,
 ) -> list[Path]:
@@ -443,14 +443,14 @@ def render_set(
     cfg = card_config or {}
 
     if city:
-        default_pill = f"{city}开启 · 女性资深量体师免费上门"
-        default_city_line = f"{city}核心城区开放预约 · 每日限约 3 位免费体验"
-        default_footer_title = f"{city}同城女性专属 · 美容院同款免费上门体验"
+        default_pill = f"{city}开启 · 女性资深量体师免费上门试用"
+        default_city_line = f"{city}核心城区开放预约 · 每日限约 3 位免费试用"
+        default_footer_title = f"{city}同城女性专属 · 美容院同款免费上门试用"
     else:
         target_cities = cities or DEFAULT_8_CITIES
-        default_pill = f"{len(target_cities)}城开启 · 女性资深量体师免费上门"
+        default_pill = f"{len(target_cities)}城开启 · 女性资深量体师免费上门试用"
         default_city_line = " · ".join(target_cities)
-        default_footer_title = f"首批 {len(target_cities)} 城核心城区开放免费预约（单城每日限额）"
+        default_footer_title = f"首批 {len(target_cities)} 城核心城区开放免费试用（单城每日限额）"
 
     cover_cfg = cfg.get("cover", {})
     pill_text = cover_cfg.get("pill_text", default_pill)
@@ -568,8 +568,8 @@ def main() -> None:
     parser.add_argument("--base-image", type=Path, default=DEFAULT_COVER_SRC, help="Path to fresh 3:4 AI cover image")
     parser.add_argument("--second-image", type=Path, default=None, help="Optional 2nd fresh AI photo for hybrid_photo layout")
     parser.add_argument("--card-config", type=Path, default=None, help="Optional JSON file overriding all slide texts")
-    parser.add_argument("--title", type=str, default="美容院同款 · 璐比玛斯", help="Main cover headline")
-    parser.add_argument("--subtitle", type=str, default="1对1免费上门定制试穿 · 不办美容院大卡", help="Cover subtitle")
+    parser.add_argument("--title", type=str, default="美容院同款 · 免费上门试用", help="Main cover headline")
+    parser.add_argument("--subtitle", type=str, default="璐比玛斯高定版型1对1试穿 · 不办美容院大卡", help="Cover subtitle")
     parser.add_argument("--brand-footer", type=str, default="高端美容院同款工艺  |  nobeemas 璐比玛斯私人定制线", help="Cover brand footer")
     parser.add_argument("--out-dir", type=Path, default=Path("./output"), help="Output directory")
     args = parser.parse_args()
