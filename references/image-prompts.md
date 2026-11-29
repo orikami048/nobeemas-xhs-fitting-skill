@@ -1,92 +1,45 @@
-# v2.0 动态 3:4 视觉生图提示词矩阵（每次不重样 · 0 露肤 100% 过审）
+# v4.0 五维动态单图生图规范：不同模特 × 不同场景 × 不同风格 × 不同姿势 × 不同款式
 
-为了避免小红书判定**「图片指纹重复 / 搬运限流」**，本 Skill 禁止连续多篇复用同一张静态底图。**每次调用都必须按本指南现写 1–2 段全新英文 3:4 提示词**，调用 Antigravity 内置 **`image-generator`** 现场生成独一无二的高清静奢实拍风图片，再送入 `scripts/render_carousel.py` 合成套图。
+为了彻底杜绝“每篇配图都一样”导致的查重限流，**每次生成单张 3:4（`1080×1440`）无滤镜居家试穿图前，必须运行 `python scripts/history_and_preflight.py suggest` 自动避重并拼出 5 维动态英文提示词 `ready_image_prompt`**，再传入对应款式参考图生成全新单图。
 
----
-
-## 一、 0 露肤安全底线 & 通用负向提示词
-
-- **画幅**：严格 `3:4` 竖版（`1080×1440` 或 `1200×1600`）
-- **绝对禁止**：任何真人只穿内衣出镜、胸部/乳沟/副乳特写、前后对比拼图、低俗摆拍、廉价电商牛皮癣文字、AI 塑料感反光皮肤
-- **通用 Negative Prompt（每次生图必带语义约束）**：
-  `nudity, bare chest, exposed bra on body, lingerie model, cleavage, underwear try-on, sexy pose, suggestive, plastic skin, overly saturated neon, cluttered background, blurry gibberish text, Chinese watermark, logo, low quality, harsh flash, cheap e-commerce banner`
+> **三条视觉铁律**：
+> 1. **封面图彻底去商业字**：图片叠字**严禁出现「医疗」「医疗塑形衣」「塑形衣」「不到1000」「终生免费换新」「免费上门」「源头厂」及任何品牌名**！优先 `clean` 纯素人居家照，或只叠加 1 句纯生活情绪吐槽（如 `135斤试伴娘服气哭`、`差点在美容院刷走3万8`）；
+> 2. **「无滤镜实拍」仅限生图指令，严禁写入标题、正文或图片叠字**；
+> 3. **参考图仅作为服装版型与蕾丝网孔结构锚点**——生图必须彻底替换原图模特、姿势、背景与光线，并完全清除旧文字、角标与手机黑边。
 
 ---
 
-## 二、 4 维动态提示词拼装公式（每次现写组合，绝不重样）
+## 一、 四大款式参考图锚点 (`garment_style`)
 
-每次生图前，根据 `history_and_preflight.py suggest` 推荐的 `image_scene`，从下面 4 个维度各挑一个**与上次不同**的元素自由组合成一段完整英文摄影提示词：
-
-### 维度 1：四大 0 露肤核心场景池 (`image_scene`)
-
-#### 场景 A：`atelier_kit` — 高定量体工具箱 & 美容院同款面料静物（封面主力）
-- **核心元素**：敞开的定制皮质工具箱/托盘 + 折叠整齐的法式蕾丝/高弹网孔透气面料色卡 + 软尺 + 空白定制档案本与金属钢笔 + 洁净独立密封样衣袋（不露具体内衣轮廓）
-- **可轮换变体**：
-  1. 暖白洞石台面 + 香槟米皮箱 + 白色洋桔梗花枝（晨光窗影）
-  2. 浅胡桃木法式长桌 + 焦糖奶咖皮箱 + 奶油色真丝色卡（午后暖阳斜影）
-  3. 亚麻米灰桌面 + 珍珠白收纳箱 + 透气六角网孔面料微距 + 金属量尺（清透柔光，极适合佛山/厦门/深圳强调透气）
-  4. 大理石梳妆台一角 + 浅藕粉丝绒托盘 + 定制档案卡 + 消毒喷雾瓶细节（强调洁净卫生与仪式感）
-
-#### 场景 B：`female_stylist` — 同城女性资深量体师上门形象（破除安全戒备最强）
-- **核心元素**：30–35 岁亲和干练的中国女性量体顾问，穿得体职业装、低丸子头/优雅长发，佩戴简约无字工牌，手持皮质定制档案夹与软布量尺，站在阳光明媚的现代高档住宅客厅内
-- **可轮换变体**：
-  1. 米白色剪裁西装外套 + 真丝内搭，站在白纱帘落地窗旁自然微笑（手提米色样衣箱）
-  2. 浅奶咖色真丝衬衫 + 高腰阔腿裤，坐在现代客厅浅色沙发边整理空白量体记录本与面料卡
-  3. 珍珠灰针织开衫 + 素雅长裤，在明亮入户玄关/客厅展示独立密封洁净样衣包与专业量具（强调“上门专业洁净”）
-
-#### 场景 C：`clothed_silhouette` — 全穿衣修身轮廓展示（安全展示“不显副乳、显薄挺拔”）
-- **核心元素**：100% 全穿衣的 28–38 岁优雅中国女性，站在明亮现代家居/落地窗/法式客厅环境中，自然挺拔的肩背与干净利落的侧身/半身轮廓（完全不露肤，0 审核风险）
-- **可轮换变体**：
-  1. 香槟米色细针织修身长袖 + 高腰白裤，自然侧身站立于晨光落地窗前（主打针织衫不显副乳、肩背平整）
-  2. 珍珠白修身真丝衬衫 + 浅卡其西装裤，手持咖啡杯在现代客厅（主打职场通勤白衬衫显薄不显壮）
-  3. 淡雅素色改良新中式旗袍/缎面礼服，端庄自然站立于中式现代客厅（主打备婚/礼服/旗袍线条服帖）
-  4. 温柔浅藕灰莫代尔家居修身长袖，居家抱书/窗边小憩的松弛背影与侧影（主打产后居家柔软承托）
-
-#### 场景 D：`couture_mannequin` — 法式高定人台 & 多维测量科普（干货高收藏封面）
-- **核心元素**：亚麻布包裹的纯素色裁缝人台（非裸露、高级定制工坊风）+ 围绕其旁的软尺、空白多维测量记录卡、面料样本与黄铜钢笔，上下留足干净留白方便叠加标题
-- **可轮换变体**：
-  1. 俯拍 3/4 视角，明亮巴黎高定工坊白墙 + 亚麻人台 + 暖白与沙色配色
-  2. 侧逆光窗影，胡桃木裁缝桌 + 软尺与蕾丝剪裁工具微距特写 + 柔和景深
+| `garment_style` | 参考图路径 | 服装款式结构锚点 |
+| :--- | :--- | :--- |
+| `champagne_3pc` | `resources/ref_realshot_champagne.jpg` | 香槟米色蕾丝三件套（宽肩带蕾丝承托文胸 + 前幅花卉蕾丝腰封 + 高腰平角蕾丝边短裤） |
+| `black_corset_3pc` | `resources/ref_garment_black_corset_3pc.jpg` | 纯黑前排多排扣束腰三件套（黑蕾丝文胸 + 前排多排暗扣束腰 + 黑斜网纱拼接平角短裤） |
+| `black_teal_bodysuit` | `resources/ref_garment_black_teal.jpg` | 黑色蓝绿花卉刺绣连体款（黑色高弹面料 + 前幅纵向蓝绿银花刺绣 + 大腿黑网纱防卷边裤腿） |
+| `black_teal_flatlay_set` | `resources/ref_detail_black_teal_flatlay.jpg` | 黑色蓝绿提花刺绣分体套装（胸杯与前幅精致蓝绿银花卉刺绣 + 高弹透气网孔压力区） |
 
 ---
 
-### 维度 2：光影与色温池（与 `render_carousel.py` 的 4 套皮肤呼应）
-| 对应图卡皮肤 | 英文光影与色温描述词 |
-| :--- | :--- |
-| `ivory_gold`（香槟暖白） | `soft morning window sunlight, warm ivory and champagne gold palette, crisp airy daylight shadows` |
-| `french_mocha`（法式奶咖） | `golden late-afternoon sunbeams, warm latte beige and walnut wood tones, cozy upscale Parisian apartment mood` |
-| `rose_taupe`（莫兰迪藕灰） | `diffused overcast boutique daylight, muted dusty rose-taupe, warm grey-beige and pearl ivory tones, serene minimal luxury` |
-| `pearl_noir`（珍珠黑金） | `refined editorial studio daylight with subtle dramatic contrast, warm alabaster, espresso charcoal, and brushed champagne gold accents` |
+## 二、 五维动态防重变量池（`suggest` 自动避重拼词）
+
+- **维度 1 · 6 类不同模特 (`model_archetype`)**：`postpartum_mom_32`（32岁产后微胖妈妈）/ `office_lady_29`（29岁职场轻熟）/ `curvy_busty_35`（35岁丰满梨形）/ `petite_chic_27`（27岁娇小微肉）/ `elegant_mature_38`（38岁精致轻熟）/ `bridal_prep_28`（28岁备婚女生）
+- **维度 2 · 7 种不同生活场景 (`realshot_scene`)**：`bedroom_mirror_selfie`（卧室落地全身镜）/ `walkin_closet_wood`（奶白木纹衣帽间）/ `sunny_balcony_curtain`（白纱帘窗边）/ `fitting_room_warm`（居家温馨试衣角）/ `bathroom_tile_pull`（普通家装白瓷砖墙）/ `bedside_morning_light`（卧室床尾晨光）/ `half_cardigan_living`（客厅外披未系扣薄开衫半露腰封，高过审率首选）
+- **维度 3 · 5 种不同拍摄光线风格 (`photo_style`)**：`iphone_raw_daylight`（iPhone原相机窗光）/ `warm_home_evening`（傍晚居家暖顶灯）/ `mirror_casual_snapshot`（落地镜随手拍）/ `soft_overcast_pastel`（阴天奶油散射光）/ `morning_sunbeam_crisp`（上午斜射清晰日光）
+- **维度 4 · 5 种不同匿名构图姿势 (`pose_angle`)**：`mirror_phone_hide_face`（手机遮脸对镜）/ `chin_down_pull_hem`（齐下巴轻拉腰封下摆）/ `three_quarter_side_waist`（齐下巴 3/4 半侧身显薄）/ `relaxed_hand_on_hip`（单手叉腰展示曲线）/ `angled_waist_check`（轻转腰检查侧面平整度）
+- **维度 5 · 4 种服装款式 (`garment_style`)**：见上表 4 套参考图锚点。
 
 ---
 
-### 维度 3：构图与留白指令（便于叠字且绝不乱码）
-- **用作叠字封面（Slide 1）**：末尾必加 `clean uncluttered negative space in upper 20% and lower 25% for editorial typography, centered hero subject, shot on 50mm f/2.0 lens, photorealistic, NO text, NO letters, NO numbers, NO watermarks --ar 3:4`
-- **用作纯实景内页（Slide 2，`hybrid_photo` 模式）**：末尾必加 `authentic candid Xiaohongshu lifestyle photography, natural skin and fabric texture, shot on 35mm/50mm natural light, tasteful fully clothed, NO text, NO watermarks --ar 3:4`
+## 三、 生图执行通道（必须真正重绘，绝不拿旧图硬裁凑数）
 
----
-
-## 三、 3 种多图组排布模式（配合 `render_carousel.py --layout`）
-
-1. **`hybrid_photo`（最推荐，真实感最高）**：
-   - 图 1：全新 AI 封面图（叠顶部城市胶囊 + 底部吸睛标题条，如「美容院同款 · 璐比玛斯」）
-   - 图 2：**全新 AI 实景图**（例如女量体师上门或全穿衣针织轮廓，底部叠极简半透明高级感图注条，一眼打破“纯排版图卡像广告”的印象）
-   - 图 3：动态主题干货卡（通码 vs 美容院同款对比 / 透明流程 / 4 类适用人群）
-2. **`editorial_qa`（高收藏干货流）**：
-   - 图 1：全新 AI 封面图（叠字）
-   - 图 2：「关于美容院同款免费上门，姐妹最常问的 4 个实话」Q&A 避坑卡（直接打消办大卡、价格、隐私、透气顾虑）
-   - 图 3：4 步免费上门透明流程卡
-3. **`3card`（经典高转标准 3 连卡）**：
-   - 图 1：全新 AI 封面图（叠字）
-   - 图 2：4 步免费上门透明全流程卡
-   - 图 3：通码网购 vs 美容院同款 1对1 定制对比卡
-
----
-
-## 四、 现写提示词示范（仅供参考结构，每次需重新改写变体）
-
-**示范 1（佛山湿热透气 + 美容院同款静物 + `french_mocha`）**：
-> `Editorial 45-degree overhead lifestyle photograph on a warm walnut wood atelier table in a sunlit modern living room, showing an open camel-beige leather bespoke stylist trunk neatly holding folded breathable ivory hexagonal-mesh couture fabric swatches, fine Chantilly lace trims, sealed clean linen garment pouches, a soft cream cloth tailoring tape measure with brass tips, and a minimalist blank measurement portfolio. Golden late-afternoon window shadows, warm mocha, cream and champagne palette, clean negative space at top and bottom for typography, 50mm lens, authentic tactile fabric texture, no exposed bra shapes, NO text, NO watermarks.`
-
-**示范 2（杭州职场/产后女性 + 全穿衣轮廓内页 + `rose_taupe`）**：
-> `Candid quiet-luxury Xiaohongshu lifestyle portrait of a graceful 32-year-old Chinese woman standing near sheer white curtains in a serene minimalist upscale apartment, wearing a smoothly tailored pearl-ivory fine-gauge long-sleeve knit top and taupe high-waisted trousers. Fully clothed, relaxed upright posture, clean smooth shoulder and waist silhouette, soft diffused boutique daylight, muted dusty taupe and warm ivory palette, authentic film-like skin and knit texture, shot on 50mm lens, NO text, NO watermarks.`
+1. **首选通道：本地 Codex CLI 原生生图（`scripts/generate_via_codex.py`）**：
+   - 自动以 `codex exec -c features.image_generation=true -i <reference_image>` 调用 Codex 原生生图额度，将参考图仅作为服装版型/刺绣锚点，彻底重绘全新模特、姿势、光线与居家场景，并将高清 PNG 自动保存到 `--out`：
+   ```bash
+   python scripts/generate_via_codex.py \
+     --ref resources/ref_garment_black_corset_3pc.jpg \
+     --prompt "<5维动态英文提示词>" \
+     --out ./output/run1/raw_realshot.png
+   ```
+   - **提示词过审技巧**：向 Codex/OpenAI 生图描述内搭时，使用 `tailored lace shaping bodice`、`structured waist cincher`、`high-waist mid-thigh shaping shorts`、`modest everyday home fitting`（可搭配 `unbuttoned knit cardigan / open linen shirt`），既 100% 还原款式细节又避免平台误触发敏感拦截。
+2. **备用通道**：Antigravity 内置 `image-generator` 或本地 `xhs-all-in-one` 已配置的 `OpenAICompatibleImageClient`（Seedream 等）。
+3. **强制视觉差异要求**：连续发帖至少保证**姿势（对镜自拍 / 3/4 半侧身 / 轻扶腰侧 / 轻拉下摆）、场景（衣帽间 / 暖光卧室 / 白纱窗边 / 客厅镜前）与光线风格（自然窗光 / 暖黄顶灯 / 阴天柔光）**三项均与前一篇不同。

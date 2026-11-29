@@ -1,0 +1,32 @@
+{
+  "title": "差点在美容院刷走3万8，还好闺蜜拦住了",
+  "body": "姐妹们现在想起来还后怕[捂脸R]。前天去美容院做肩颈，店长拉着我一顿量尺寸，说我生完娃肚子松、后背厚，非让我办一套3万8的定制身材管理内搭，还说今天不签单明天就没名额。\n\n我差点脑子一热就刷信用卡了，幸好上厕所时给懂行的闺蜜打了个电话，直接被她骂醒[笑哭R]！原来美容院卖几万块的那种内搭，贵全贵在房租和提成上，跟本身成本根本不是一个量级！\n\n回来自己找了专门量体做的修身内搭，套上修身针织衫侧面一下薄了一圈，小肚子稳稳收平，关键吃饱饭坐着也不卷边不顶胃。奉劝所有想藏肉的姐妹，进美容院千万别冲动刷大卡[怒R]！",
+  "topics": [
+    "美容院避坑",
+    "美容院套路",
+    "产后穿搭",
+    "微胖穿搭",
+    "显瘦内搭",
+    "梨形身材穿搭"
+  ],
+  "location": "",
+  "images": [
+    "output/demo_salon_expose/note_single.jpg"
+  ],
+  "overlay_text": "差点在美容院交3万8学费…",
+  "image_prompt": "Use the provided reference image ONLY for the exact garment construction and lace/mesh details, completely replacing the original person, pose, lighting, and background. Raw, unedited, filter-free 3:4 vertical candid home try-on photograph of a 32-year-old Chinese postpartum mother (162cm, 57kg, loose low ponytail) wearing the champagne-beige tailored 3-piece lace shaping innerwear set inside a warm modern bedroom in front of a wooden full-length mirror, holding a plain phone in front of her face. Warm evening home ceiling light, natural skin texture, NO text, NO brand name, NO studio backdrop, NO beauty filter.",
+  "comment_script": {
+    "alt_question": "姐妹求问！我生完二胎小肚子也松，上次去产康差点被推2万多吓跑了[捂脸R]，你后来找的这种量体内搭穿着勒不勒呀？大概要花多少米？",
+    "main_reply": "一点不勒胃！一定要按胸底盘和腰围量体配码才舒服，千万别买均码。我约的女老师全国都能免费上门量尺寸试穿，试合身才定，不到1000就拿下了，后面瘦了胖了还能终生免费换新，比美容院省了大几万[笑哭R]"
+  },
+  "is_private": false,
+  "meta": {
+    "topic_category": "salon_expose",
+    "garment_style": "champagne_3pc",
+    "model_archetype": "postpartum_mom_32",
+    "realshot_scene": "bedroom_mirror_selfie",
+    "photo_style": "warm_home_evening",
+    "pose_angle": "mirror_phone_hide_face",
+    "overlay_style": "sticker_tag"
+  }
+}

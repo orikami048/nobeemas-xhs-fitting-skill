@@ -1,0 +1,32 @@
+{
+  "title": "离拍婚纱照只剩48小时，小肚子根本藏不住",
+  "body": "谁懂啊[流泪R]！132斤梨形身材，后天就要拍婚纱照了，刚刚试鱼尾主纱和缎面敬酒服，侧面小肚子鼓得像揣了个球，腋下还挤出两坨副乳，摄影师委婉提醒我吸气，当场社死到想退单[捂脸R]。\n\n之前网购过几十块的均码收腹裤，坐下来直接卷成一根麻绳勒得胃疼；去实体美容院问了一圈，张口报价两万多直接劝退。\n\n临时抱佛脚换了件专门量体配码的无痕内搭，上身那一刻真的惊到了——副乳稳稳收进去，腰腹侧面视觉直接薄了一大截，穿鱼尾裙拉链一口气拉到底，站一下午也不闷不顶胃，终于能体面拍照了！",
+  "topics": [
+    "备婚日记",
+    "微胖新娘",
+    "婚纱内搭",
+    "梨形身材穿搭",
+    "副乳",
+    "显瘦内搭"
+  ],
+  "location": "",
+  "images": [
+    "output/demo_bridal_urgent/note_single.jpg"
+  ],
+  "overlay_text": "",
+  "image_prompt": "Use the provided reference image ONLY for the exact garment construction and lace/mesh details, completely replacing the original person, pose, lighting, and background. Raw, unedited, filter-free 3:4 vertical candid home try-on photograph of a 28-year-old Chinese bride-to-be (164cm, 52kg, soft half-up dark hair) wearing the pure matte-black tailored 3-piece corset shaping innerwear set inside a bright walk-in closet beside matte cream wardrobe doors, cropped cleanly below the chin in a modest 3/4 side stance. Natural morning window daylight, realistic skin and lace texture, NO text, NO brand name, NO studio backdrop, NO beauty filter.",
+  "comment_script": {
+    "alt_question": "救命这简直是我本人！我下个月婚礼试缎面敬酒服也显小肚子，你这种量体内搭来得及不？大概多少钱呀[可怜R]",
+    "main_reply": "完全来得及！全国都能约女老师直接免费上门带样衣量体试穿，不用自己瞎猜尺码踩雷，不到1000就能拿下，而且后面备婚瘦了或者以后生娃体型变了还支持终生免费换新，比买一堆吃灰的均码划算太多啦~"
+  },
+  "is_private": false,
+  "meta": {
+    "topic_category": "bridal_urgent",
+    "garment_style": "black_corset_3pc",
+    "model_archetype": "bridal_prep_28",
+    "realshot_scene": "walkin_closet_wood",
+    "photo_style": "morning_sunbeam_crisp",
+    "pose_angle": "three_quarter_side_waist",
+    "overlay_style": "clean"
+  }
+}

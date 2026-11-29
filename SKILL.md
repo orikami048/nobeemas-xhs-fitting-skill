@@ -1,120 +1,123 @@
 ---
 name: nobeemas-xhs-fitting
 description: >-
-  Generate unique, non-repetitive, 100%-compliant Xiaohongshu (Little Red Book) notes
-  with eye-catching free in-home trial titles ("免费上门试用/试穿 + 美容院同款 + 璐比玛斯定制款"),
-  fresh per-run 3:4 quiet-luxury AI image prompts and multi-theme carousel cards,
-  Juguang local lead-gen keywords, and free in-home fitting screening scripts for
-  nobeemas (璐比玛斯) beauty-salon-grade bespoke adjustment lingerie across core Chinese
-  cities (杭州、宁波、深圳、佛山、成都、厦门、青岛、长沙).
-  Use this skill whenever the user asks to create or publish XHS promo notes,
-  generate fresh 3:4 fitting visuals/cards, localize city-specific posts,
-  deduplicate/audit underwear ad compliance, or publish via local xhs-all-in-one.
+  Generate high-stealth, zero-ad, brand-free Xiaohongshu (小红书) soft-sell seeding posts
+  (隐形种草文案 / 软广) paired with comment-section conversion scripts (评论区小号提问 + 主号回复
+  释放不到1000拿下 / 全国免费上门量体试穿 / 终生免费换新), powered by a 9-category 140+ viral
+  topic bank and a 5D dynamic single-photo generator (different model/scene/lighting/pose/garment
+  every post, NO medical/commercial text on cover images).
+  Use whenever the user asks for 小红书软广, 隐形种草, 去广告化文案, 评论区埋钩子,
+  身材管理器/塑身衣/显瘦内搭 C-end UGC notes, 美容院避坑维权流/备婚产后急救帖,
+  or publishing organic stealth notes via local xhs-all-in-one.
 ---
 
-# 免费上门试用｜美容院同款璐比玛斯小红书防重运营 Skill (v2.1)
+# 小红书隐形种草软广全链路 Skill (v4.0 · `xhs-stealth-seeding`)
 
-将高客单调整型内衣（**高端美容院同款 · nobeemas 璐比玛斯私人定制线**）的**「完全免费上门试用/试穿 · 女性资深量体师 1对1 量体 · 不用办美容院大卡」**业务，转化为**每次调用都不重样（吸睛新标题 + 新文案 + 新 AI 配图 + 新配色版式）**的小红书 100 分绿灯图文笔记，并一键联动本地 `xhs-all-in-one` 平台带城市定位直发与线上验真。
+面向 **量体定制修身内搭（身材管理器/收腹内搭）** 的 **「主帖零商业感吃大盘自然流 + 评论区埋钩子精准收割 + 五维动态单图」** 可复用小红书运营 Skill。
 
----
-
-## 核心业务铁律（每次执行必读）
-
-1. **核心价值反差（强转化钩子）**：
-   - 突出**「高端美容院同款 · 璐比玛斯定制款」**的工艺与版型层级，同时直击高净值女性最大顾虑——**「不用去美容院被强推办几万块大卡」**，在家即可享受**同城女性资深量体师完全免费上门试用与 1对1 量体试穿（明码标价、不强推不办卡、可只试不买）**。
-2. **吸睛标题铁律（≤ 20 字硬限制，绝不写平淡通知体）**：
-   - 标题必须自带强点击钩子，优先组合**「免费上门试用 / 免费上门试穿」+「璐比玛斯定制款」+「美容院同款」+「{城市}」+「别办大卡」**等高吸引词（严禁写成“某市开放测量服务”类无情绪公告）；
-   - 注意用**`免费上门试用`**/**`免费上门试穿`**替代会触发审核扣分的`免费送`/`免费领`；正文清晰交代「港系院线私人定制线（与线上几十上百通码款工艺不同）」，提前消化比价疑虑。
-3. **每次调用「文字不重样 + 图片不重样」（防平台查重限流）**：
-   - **禁止直接复用上一篇的文案骨架或静态旧底图**；
-   - 每次必须先运行查重抽签脚本读取本地已发布历史，避开近期已用的「视角人设 / 痛点切口 / AI 图风 / 卡片配色 / 标题句式」；
-   - 每次必须先现写一版**全新的 0 露肤 3:4 英文生图提示词**，调用 Antigravity 内置 **`image-generator`** 生成全新底图（封面 + 可选实景内页），再叠加换肤后的动态图文卡。
-4. **零露肤 + 100 分双重合规红线**：
-   - **画面**：严禁真人只穿内衣特写胸部/副乳前后对比；一律采用**高定量体工具箱静物、干练职业装女量体师实景、全穿衣修身针织衫/衬衫/旗袍轮廓、高定人台与排版干货卡**。
-   - **文案**：同时满足小红书官方审核与本地 `D:\projects\xhs-all-in-one\backend\app\core\compliance.py` 100 分绿灯：
-     - 严禁医疗/美容院疗程词（脂肪流体力学、移动脂肪、锁脂、丰胸、根治下垂、治疗/矫正驼背、医美、疗程、通乳腺）；
-     - 严禁极限词（最、第一、顶级、绝对、完美、彻底、100%）；
-     - 严禁诱导互动与站外导流（**尤其注意 `私信我`、`评论区留`、`评论区扣1`、`免费送/领`、`点赞/收藏`、`微信/vx`、`加我` 都会触发本地审计高危扣 25 分**）。
-5. **免费上门防空跑筛客**：
-   - 正文自然透出**「千元级至套装定制档位 + 含后期体型变化调码维护」**，并配合私信「问区域 + 问痛点 + 温和透价」四步筛客后再排线派单。
+核心架构：**「9 大板块 140+ 爆款话题库动态抽签 + 主帖纯 C 端软广（160–280 字 · 零品牌 · 零医疗/B端词 · 泛流量标签）+ 评论区小号/主号接力转化（不到 1000 拿下 / 全国免费上门试穿 / 终生免费换新）+ 五维动态无滤镜居家单图（图片绝不放商业/医疗词）」**。
 
 ---
 
-## 端到端 6 步标准执行流
+## 核心软广铁律（每次执行必读）
 
-### 第 1 步：查重与多维抽签（生成前强制执行）
-运行 [scripts/history_and_preflight.py](./scripts/history_and_preflight.py)，自动扫描本机 `D:\projects\xhs-all-in-one\data\spider_xhs.db` 最近发布记录与本 Skill 的 `history/published_log.jsonl`，拿到本次**不撞车的组合建议**（新视角 × 新痛点 × 新 AI 图风 × 新图卡配色 × 新图组结构）：
+1. **主帖与评论区严格分流（绝对不能串场）**：
+   - **主帖只吃自然流**：严禁出现任何品牌名、城市名、`医疗/医用/塑形衣`、`燃脂/移脂/脂肪/掉秤`、`不到1000`、`终生免费换新`、`全国免费上门`、`源头厂`、`客服`、`包邮`、`无滤镜实拍/实拍`；
+   - **产品隐形伪装**：正文一律口语化称为 **「专门量体做的内搭」「量体定制的修身内搭」「无痕收腹内搭」**，只写肉眼可见与身体可感的真实细节（`侧面薄一圈`、`小肚子稳稳收平`、`副乳收干净`、`坐下吃席不卷边不顶胃`）；
+   - **转化全放评论区**：每篇草稿**必须配套 `comment_script`（`alt_question` 小号提问 + `main_reply` 主号回复）**，在主号回复里自然释放 **「不到 1000 就拿下了 + 全国女老师免费上门量体试穿 + 终生免费换新」**（仍保持 100 分合规，绝不写微信/vx/私信我/扣1）。
+2. **图片上绝不放硬广/医疗字，且每篇换新模特/新场景/新风格**：
+   - 每篇仅配 **1 张 3:4（`1080×1440`）无滤镜居家单图**；
+   - `suggest` 自动按 **5 维防重变量（6 模特 × 7 居家场景 × 5 拍摄光线 × 5 匿名姿势 × 4 参考图款式）** 生成全新英文生图提示词 `ready_image_prompt`；
+   - 封面单图默认 **`clean` 纯无字**，若需叠字也**只能放 1 句纯生活情绪吐槽**（如 `差点在美容院交3万8学费…`、`135斤试伴娘服气哭`），脚本内置硬拦截，严禁把 `医疗`/`塑形衣`/`不到1000`/`终生免费换新`/`免费上门`/品牌名 印到图上！
+3. **9 大板块 140+ 话题库开箱复用**：
+   - 全部 9 大类爆款标题沉淀在 [references/topic-bank.md](./references/topic-bank.md)（美容院维权揭黑 / 备婚婚礼急迫 / 产后宝妈 / 社交高光修身穿搭 / 避坑吐槽 / 拜拜肉 / 副乳 / 妈妈臀 / 大腿粗+肚子大）；
+   - `suggest` 直接读取该文件防重抽签（支持 `--category <分类ID>` 指定赛道），后续往 `topic-bank.md` 追加任何新标题都会自动生效，零改代码即可复用！
+4. **泛流量标签 + 全国大盘自然流**：
+   - 仅使用穿搭/身材/场景泛流量标签（4–6 个，如 `#微胖穿搭` `#梨形身材穿搭` `#显瘦内搭` `#备婚日记` `#美容院避坑`），排除 B 端/工厂/品牌/城市标签，发布时 `location=None` 面向全国大盘。
+
+---
+
+## 端到端 6 步可复用执行流
+
+### 第 1 步：话题库抽签 + 5 维动态生图提示词生成
+运行 [scripts/history_and_preflight.py](./scripts/history_and_preflight.py)（不传 `--category` 时在 9 大板块间自动轮换防重）：
 ```bash
-python scripts/history_and_preflight.py suggest --city 佛山
-```
+# 全 9 大板块自动避重抽签
+python scripts/history_and_preflight.py suggest
 
-### 第 2 步：创作全新去 AI 味文案 + 双重合规/话题预检
-1. 读取 [文案模板矩阵与合规词库](./references/copywriting-templates.md)，严格按第 1 步抽签结果现写**全新**标题、正文与 6–7 个标签（融入当地商圈、气候与生活细节，严禁套话与复读旧句）。
-2. 将稿件写入临时 JSON（如 `output/<run_id>/draft.json`），运行自动化预检脚本，验证：
-   - 标题严格 ≤ 20 字；
-   - 正文 + `#[话题]#` 实际传输长度严格 ≤ 1000 字；
-   - 本地 `compliance.py` 审计 `score == 100, danger == 0` 且内衣/美容院扩展禁词 0 命中；
-   - 与近期已发笔记标题/正文不撞车；
-   - 联网核验每个话题标签都能命中真实小红书话题（`--check-topics`）。
+# 或指定某个赛道（salon_expose / bridal_urgent / postpartum_mom / social_outfit / pitfall_rant / arm_flab / side_bust / mom_butt / thigh_belly）
+python scripts/history_and_preflight.py suggest --category salon_expose
+```
+获取本次不撞车的：`topic_category`、`seed_title_inspiration`、`recommended_broad_tags`、5 维视觉参数与完整 `ready_image_prompt`。
+
+### 第 2 步：写 160–280 字纯软广主帖 + 评论区埋钩子脚本 + 自动化硬预检
+1. 读取 [v4.0 隐形种草软广文案引擎](./references/copywriting-templates.md)，将抽到的灵感标题微调为 **≤ 20 字强钩子标题**，写出 160–280 字零商业感主帖、4–6 个泛流量标签、以及配套的 `comment_script`（`alt_question` + `main_reply`），写入 `output/<run_id>/draft.json`（连同 `image_prompt` 与可选 `overlay_text`）。
+2. 运行自动化双层硬预检（强制拦截主帖/封面里的商业词、医疗词、品牌词、生图描述词，同时校验评论区 `main_reply` 必须完整承接「不到 1000 + 免费上门 + 终生免费换新」且 100 分合规 + 实时话题全命中）：
 ```bash
 python scripts/history_and_preflight.py audit --draft output/draft.json --check-topics
 ```
 
-### 第 3 步：动态现写生图提示词 + 生成全新 3:4 高清图
-1. 读取 [动态 3:4 高定视觉生图提示词矩阵](./references/image-prompts.md)，按本次抽签的 `image_scene`（如 `atelier_kit` / `female_stylist` / `clothed_silhouette` / `couture_mannequin`）结合本次城市气候与主题，**现写 1–2 段全新英文 3:4 提示词**（必须含 0 露肤、NO text、NO watermarks 及通用负向约束）。
-2. 调用 Antigravity 内置 **`image-generator`** 生成全新 3:4 竖版图片（推荐生成 **1 张封面底图 + 1 张内页实景图**，例如封面用高定静物/女量体师，第 2 张用全穿衣修身针织轮廓，彻底告别固定旧图）。
-   *(注：仅在完全离线无生图能力时，才使用 `resources/cover_base_kit.jpg` 应急兜底。)*
+### 第 3 步：用 Codex 重绘全新 3:4 居家单图或从图片库零等待取图
+1. **方式 A（推荐 · 批量/单张重绘并自动入图片库）**：运行 [scripts/image_library.py](./scripts/image_library.py)，自动按 5 维避重调用本地 Codex CLI 原生 `image_generation` 重绘不同模特、不同姿势、不同场景与光线的新图，裁为高清 `1080×1440` JPG 存入 `image_library/photos/` 并写入 `image_library/manifest.json`：
+   ```bash
+   # 生成 1 张（或 --count 5 批量扩充图片库）
+   python scripts/image_library.py generate --count 1
+   python scripts/image_library.py generate --count 5
+   ```
+2. **方式 B（图片库已有未使用图时 · 零等待防重取图）**：
+   ```bash
+   python scripts/image_library.py list
+   python scripts/image_library.py pick --mark-used
+   ```
+3. **方式 C（单次自定义 5 维提示词直出）**：直接运行 [scripts/generate_via_codex.py](./scripts/generate_via_codex.py) 传入 `--ref` 与自定义 `--prompt`；若内置 `image-generator` 或 `xhs-all-in-one` 图像模型有额度亦可无缝切换。
 
-### 第 4 步：换肤合成动态 3:4 图文卡（`1080×1440`）
-1. 准备本次专属的卡片文案 JSON（自定义每张卡的标题、步骤/问答/对比文案，不再千篇一律），运行 [scripts/render_carousel.py](./scripts/render_carousel.py)：
-   - 支持 **4 套静奢皮肤轮换**：`ivory_gold`（香槟暖白）、`french_mocha`（法式奶咖）、`rose_taupe`（莫兰迪藕灰）、`pearl_noir`（珍珠黑金）；
-   - 支持 **3 种图组混排**：
-     - `3card`：新 AI 叠字封面 + 透明流程卡 + 避坑对比卡
-     - `hybrid_photo`：新 AI 叠字封面 + **第 2 张全新 AI 实景图（轻标题框）** + 定制干货/避坑卡（**最推荐，真实感最高**）
-     - `editorial_qa`：新 AI 叠字封面 + 美容院同款避坑问答卡 + 同城预约流程卡
+### 第 4 步：单图轻后期（默认 `clean` 纯无字，仅输出 1 张 `1080×1440` JPG）
+运行 [scripts/render_single_shot.py](./scripts/render_single_shot.py)（内置硬拦截，严禁印医疗/价格/品牌词到图上）：
 ```bash
-# 示例：用新生成的 AI 封面 + 新生成的全穿衣轮廓图 + 莫兰迪藕灰皮肤 + 自定义卡片文案
-python scripts/render_carousel.py \
-  --city 杭州 \
-  --theme rose_taupe \
-  --layout hybrid_photo \
-  --base-image ./output/run1/ai_cover.png \
-  --second-image ./output/run1/ai_silhouette.png \
-  --card-config ./output/run1/cards.json \
-  --out-dir ./output/run1/slides
+# 推荐：纯无字高隐蔽度居家照
+python scripts/render_single_shot.py --image ./output/run1/raw_realshot.png --style clean --out ./output/run1/note_single.jpg
+
+# 或仅叠 1 句纯情绪吐槽短句
+python scripts/render_single_shot.py \
+  --image ./output/run1/raw_realshot.png \
+  --style sticker_tag \
+  --headline "差点在美容院交3万8学费…" \
+  --out ./output/run1/note_single.jpg
 ```
-2. 验收输出目录下 3 张 `1080×1440` 图片清晰、居中、无乱码裁切。
 
-### 第 5 步：联动本地 `xhs-all-in-one` 带城市定位发布与验真
-1. **本地平台入口**：`D:\projects\xhs-all-in-one\start_xhs.bat`（自动检查并启动 `127.0.0.1:8000` 后端与 `127.0.0.1:5173` 前端，发布中心：`http://127.0.0.1:5173/platforms/xhs/publish`）。
-2. 复制最终 3 张图片至 `D:\projects\xhs-all-in-one\backend\app\storage\media\<unique_name>.png`。
-3. 核验 `platform_accounts` 活跃 Creator 账号有效，并用 `api.get_location_info(city)` 确认城市 POI 非空。
-4. 调用 `create_direct_publish_job(..., auto_publish=True, location=city)` 同步入库并 API 秒发（默认测款可先私密 `is_private=True`，用户要求看效果/公开则设为 `is_private=False`）；若遇 `HTTP 461` 切前端「🚀 MCP 防封环境全自动发布」人工过一次滑块/扫码即可恢复 API 秒发。
-5. 发布后调用 `api.get_posted_notes_page()` 核验 `external_note_id`、`tab_status=1`（已过审）与 `permission_code`。
+### 第 5 步：联动本地 `xhs-all-in-one` 全国自然流直发与验真
+1. 复制最终 **1 张图片** 至 `D:\projects\xhs-all-in-one\backend\app\storage\media\<unique_name>.jpg`。
+2. 调用 `create_direct_publish_job(..., asset_paths=[single_img], location=None, is_private=False, auto_publish=True)` 发布**纯软广主帖**（不含 `comment_script`），并调用 `api.get_posted_notes_page()` 验真 `external_note_id`。
 
-### 第 6 步：登记防重台账 + 承接投流与私信
-1. 发布成功后，立即将本次组合记录进防重台账，确保下一篇自动避开：
+### 第 6 步：登记防重台账 + 输出评论区埋钩子脚本落子转化
+1. 登记 9 大话题与 5 维视觉台账：
 ```bash
 python scripts/history_and_preflight.py record \
-  --city 佛山 \
-  --persona kos_fitter \
-  --pain salon_no_card \
-  --image-scene female_stylist \
-  --theme french_mocha \
-  --layout hybrid_photo \
-  --title "璐比玛斯定制款！佛山美容院同款免费上门试" \
-  --note-id 6b0a7e20000000002a02813c \
-  --prompt-summary "sunlit Foshan apartment female fitting stylist in cream blazer"
+  --topic-category salon_expose \
+  --seed-title "差点在美容院花8千办卡，还好闺蜜一个电话拦住了我" \
+  --garment-style champagne_3pc \
+  --model-archetype postpartum_mom_32 \
+  --realshot-scene bedroom_mirror_selfie \
+  --photo-style warm_home_evening \
+  --pose-angle mirror_phone_hide_face \
+  --overlay-style clean \
+  --title "差点在美容院刷走3万8，还好闺蜜拦住了" \
+  --body-len 228 \
+  --note-id <external_note_id>
 ```
-2. 聚光投流与私信防空跑按 [8 城聚光投流与私信防空跑 SOP](./references/juguang-and-dm-playbook.md) 执行。
+2. 向运营者输出本次配套的 **`comment_script`（小号提问 + 主号回复）**，发帖后 5–15 分钟内在评论区落子，承接全国私信按 [评论区与全国上门私信 SOP](./references/natural-traffic-and-dm-playbook.md) 执行。
 
 ---
 
 ## 目录索引
-- [references/copywriting-templates.md](./references/copywriting-templates.md) — 4 视角文案引擎 + 6 套含「璐比玛斯定制款/美容院同款」吸睛标题公式 + 8 城本地化表 + 双重合规词表
-- [references/image-prompts.md](./references/image-prompts.md) — 每次不重样的 4 维动态 3:4 生图提示词生成器规范（0 露肤）
-- [references/juguang-and-dm-playbook.md](./references/juguang-and-dm-playbook.md) — 8 城排线、聚光含「美容院同款内衣」四层搜索词矩阵与防空跑私信话术
-- [scripts/history_and_preflight.py](./scripts/history_and_preflight.py) — 本地发布历史查重、防撞车抽签、100 分合规预检、真实话题检查与发帖台账工具
-- [scripts/render_carousel.py](./scripts/render_carousel.py) — 多皮肤（4 套配色）、多版式（纯图卡/AI 实景混排/避坑问答）、JSON 自定义文案的 1080×1440 图文卡生成器
-- [examples/demo-foshan-salon-note.json](./examples/demo-foshan-salon-note.json) — 实测公开过审（`6b0a7e20000000002a02813c`）的佛山「美容院同款 · 璐比玛斯定制款」完整范例
-- [examples/demo-8cities-note.json](./examples/demo-8cities-note.json) — 实测过审的 8 城通发版完整范例
+- [references/topic-bank.md](./references/topic-bank.md) — 9 大板块 140+ 爆款标题话题库（可直接追加扩充，`suggest` 动态读取）
+- [references/copywriting-templates.md](./references/copywriting-templates.md) — `xhs-stealth-seeding` 隐形种草软广结构、产品伪装词库、泛流量标签与评论区埋钩子模板
+- [references/image-prompts.md](./references/image-prompts.md) — 五维动态单图生图规范（6 模特 × 7 场景 × 5 风格 × 5 姿势 × 4 款式参考图）
+- [references/natural-traffic-and-dm-playbook.md](./references/natural-traffic-and-dm-playbook.md) — 评论区黄金落子节奏与全国免费上门私信 4 步承接 SOP
+- [scripts/history_and_preflight.py](./scripts/history_and_preflight.py) — 话题库抽签 / 5 维提示词生成器 / 主帖零广+评论转化双层硬审计 / 台账
+- [scripts/image_library.py](./scripts/image_library.py) — 5 维可复用图片库管理与批量 Codex 生图入库工具（`generate --count N` / `pick --mark-used` / `list` / `import`）
+- [scripts/generate_via_codex.py](./scripts/generate_via_codex.py) — 本地 Codex CLI 原生 `image_generation` 桥接脚本（传 5 维提示词 + 款式参考图，自动重绘不同模特/姿势/场景/光线新图）
+- [image_library/manifest.json](./image_library/manifest.json) — 已重绘沉淀的高清 `1080×1440` 居家试穿图库清单（含 5 维标签与使用次数防重）
+- [scripts/render_single_shot.py](./scripts/render_single_shot.py) — 单张 3:4 居家实拍轻后期（内置封面去硬广/去医疗词硬拦截）
+- [examples/demo-salon-expose.json](./examples/demo-salon-expose.json) — v4.0 范例 1：美容院天价避坑维权流（含评论区转化脚本）
+- [examples/demo-bridal-urgent.json](./examples/demo-bridal-urgent.json) — v4.0 范例 2：备婚 48 小时急救流（含评论区转化脚本）
