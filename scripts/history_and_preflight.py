@@ -1,23 +1,30 @@
 #!/usr/bin/env python3
 """
-Xiaohongshu Professional Advisor / KOS Guide Planner, 9-Category 139-Title Bank Loader,
-5D Dynamic Visual Prompt Builder, Anti-Fake-Buyer & 3-Anchor Compliance Auditor (v5.0).
+Body-Sculpting Pro Advisor Skill Planner & Compliance Auditor (Pro Branch v1.0).
 
-Why v5.0:
-  Xiaohongshu strictly throttles vertical seller accounts that pretend to be buyers
-  ("隐藏卖家身份 / 第一人称买家口吻 / 虚构美容院消费经历 / 前后对比营销故事 / 伪装求助").
-  v5.0 shifts to a transparent, objective fitting-advisor / selection-guide perspective
-  while systematically embedding the 3 core product/service/price anchors:
-    1. Comfort anchor   : 衣服要穿得久才有效果；面料必须亲肤舒适、不刺人、不卷边才穿得住
-    2. Service anchor   : 自己随便买没有详细的 1对1 老师指导，容易踩雷且改变周期拉长
-    3. Price anchor     : 单件（文胸/腰夹/裤子）200-300元、三件套 1000左右性价比超高（避开“最”字）
+Focuses on authoritative, transparent advisor recommendations across ONLY 2 core styles:
+  1. 背夹款 (Back-Support / High-Back Shaper)
+  2. 腰夹款 (Waist-Cincher Shaper)
+
+Rotates cleanly across 6 professional decision dimensions:
+  - by_body_type          : 从体型角度专业选款（苹果/梨形/倒三角/产后）
+  - by_fabric             : 从面料角度专业选款（亲肤不刺人/高弹透气/防卷边）
+  - by_budget             : 从经济预算角度专业选款（单件200-300 vs 三件套1000左右）
+  - by_scene              : 从使用场景角度专业选款（经常穿西服/白衬衫/旗袍礼服/聚餐）
+  - by_occupation_sitting : 从工作性质专业选款（久坐8小时上班族/伏案/开车）
+  - by_housewife          : 全职家庭主妇 / 居家带娃做家务怎么选体雕
+
+Enforces:
+  - Must recommend/compare 背夹款 & 腰夹款
+  - Anti-fake-buyer / anti-hidden-seller guard (prevents Xiaohongshu moderation notice)
+  - 3 mandatory anchors: comfort/non-itchy + 1-on-1 teacher guidance + 200-300 / 1000 price tier
+  - Brand-free, city-free, medical-claim-free, ad-law-extreme-free, single photo, live XHS topics
+  - 5D dynamic Codex visual prompt generator (`ready_image_prompt`)
 
 Subcommands:
-  suggest : Draw fresh topic category, inspiration from topic-bank.md, advisor angle,
-            broad verified tags, and 5D visual prompt (`ready_image_prompt`)
-  audit   : Enforce anti-fake-buyer guard + 3 mandatory anchors + brand-free +
-            100-score compliance + single photo + comment Q&A + live XHS topics
-  record  : Append published note metadata to history/published_log.jsonl
+  suggest : Recommend fresh Pro dimension + title formula + style guidance + 5D visual prompt
+  audit   : Validate Pro draft JSON
+  record  : Record published Pro note metadata into history/published_log.jsonl
 """
 
 from __future__ import annotations
@@ -36,41 +43,84 @@ from typing import Any
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 HISTORY_FILE = SKILL_ROOT / "history" / "published_log.jsonl"
-TOPIC_BANK_FILE = SKILL_ROOT / "references" / "topic-bank.md"
 DEFAULT_XHS_ROOT = Path(r"D:\projects\xhs-all-in-one")
 
-ADVISOR_ANGLES = [
-    "guide_3pitfalls",      # 身材痛点 3 个选款误区干货拆解
-    "price_tier_guide",     # 几十 vs 两三百/一千左右 vs 几千上万，3档价位客观选购指南
-    "comfort_vs_effect",    # 为什么买回来总吃灰？舒适度不刺人+1对1指导决定穿戴周期
-    "style_match_advisor",  # 顾问教你挑：连体 vs 三件套 / 单件文胸腰夹裤子按身形配码
-]
-
-CATEGORY_BROAD_TAGS: dict[str, list[str]] = {
-    "salon_expose": ["内衣分享", "避雷", "显瘦内搭", "微胖穿搭", "收腹内搭", "梨形身材穿搭"],
-    "bridal_urgent": ["备婚日记", "微胖新娘", "婚纱内搭", "伴娘服", "显瘦内搭", "梨形身材穿搭"],
-    "postpartum_mom": ["产后穿搭", "产后妈妈", "微胖穿搭", "显瘦内搭", "小肚子", "收腹内搭"],
-    "social_outfit": ["微胖穿搭", "梨形身材穿搭", "修身连衣裙", "旗袍穿搭", "显瘦内搭", "收腹内搭"],
-    "pitfall_rant": ["避雷", "微胖穿搭", "显瘦内搭", "收腹内搭", "内衣分享", "梨形身材穿搭"],
-    "arm_flab": ["拜拜肉", "微胖穿搭", "显瘦内搭", "大胸显瘦", "备婚日记", "修身连衣裙"],
-    "side_bust": ["副乳", "大胸显瘦", "显瘦内搭", "内衣分享", "微胖穿搭", "婚纱内搭"],
-    "mom_butt": ["妈妈臀", "扁平臀", "假胯宽", "梨形身材穿搭", "显瘦内搭", "微胖穿搭"],
-    "thigh_belly": ["梨形身材穿搭", "小肚子", "假胯宽", "微胖穿搭", "显瘦内搭", "收腹内搭"],
+PRO_DIMENSIONS: dict[str, dict[str, Any]] = {
+    "by_body_type": {
+        "cn": "从体型角度专业选款（苹果/梨形/圆肩厚背/大胸副乳）",
+        "strong_rec": "圆肩厚背/大胸副乳强推【背夹款】；苹果型/梨形腰腹突出强推【腰夹款】",
+        "titles": [
+            "体雕只分背夹款和腰夹款！按体型照着选",
+            "苹果型vs梨形选体雕：背夹款还是腰夹款？",
+            "大胸厚背选背夹，小肚子选腰夹！别买反",
+        ],
+        "tags": ["体雕", "体雕衣", "背夹", "腰夹", "梨形身材穿搭", "微胖穿搭"],
+    },
+    "by_fabric": {
+        "cn": "从面料角度专业选款（亲肤不刺人/高弹透气/穿得久才有效）",
+        "strong_rec": "背夹款重点看后背高弹透气网孔不闷汗；腰夹款重点看前腹亲肤不刺人、久坐不卷边",
+        "titles": [
+            "体雕衣穿得久才有效！3招挑不刺人好面料",
+            "为什么背夹款易闷、腰夹款易卷？全看面料",
+            "选体雕别只看紧！面料刺皮肤穿两天必吃灰",
+        ],
+        "tags": ["体雕", "体雕衣", "背夹", "腰夹", "内衣分享", "显瘦内搭"],
+    },
+    "by_budget": {
+        "cn": "从经济/预算角度专业选款（单件200-300 vs 三件套1000左右）",
+        "strong_rec": "200-300元单件入门强推按最大痛点选单件腰夹款或背夹款；1000元左右强推三件套一步到位",
+        "titles": [
+            "体雕买几十还是上万？不同预算选款大实话",
+            "单件两三百vs三件套一千左右，体雕怎么选",
+            "预算有限怎么选体雕？背夹腰夹性价比指南",
+        ],
+        "tags": ["体雕", "体雕衣", "腰夹", "背夹", "内衣分享", "收腹内搭"],
+    },
+    "by_scene": {
+        "cn": "从使用场景角度专业选款（经常穿西服/白衬衫/旗袍/聚餐）",
+        "strong_rec": "经常穿西服/正装/白衬衫强推【背夹款】拉直肩背收副乳提气场；聚餐吃席强推【腰夹款】不顶胃",
+        "titles": [
+            "经常穿西服怎么选体雕？强推背夹款的原因",
+            "穿西服衬衫显虎背熊腰？选对背夹款提气场",
+            "通勤西服vs聚餐吃席，背夹腰夹怎么选？",
+        ],
+        "tags": ["体雕", "体雕衣", "西装穿搭", "职场穿搭", "背夹", "显瘦内搭"],
+    },
+    "by_occupation_sitting": {
+        "cn": "从工作性质专业选款（久坐8小时上班族/伏案/开车）",
+        "strong_rec": "久坐含胸驼背+穿通勤衬衫强推【背夹款】托背挺拔；久坐小肚子突出怕顶胃强推【腰夹款】",
+        "titles": [
+            "每天久坐8小时怎么选体雕？别穿顶胃款了",
+            "久坐含胸+小肚子，上班族选背夹还是腰夹",
+            "伏案久坐党体雕指南：不卷边不顶胃这么选",
+        ],
+        "tags": ["体雕", "体雕衣", "久坐", "职场穿搭", "腰夹", "背夹"],
+    },
+    "by_housewife": {
+        "cn": "全职家庭主妇 / 居家带娃做家务怎么选体雕",
+        "strong_rec": "居家抱娃做家务抬手弯腰多强推【腰夹款】零肩臂束缚；喂奶含胸圆肩/出门接送娃可搭【背夹款】",
+        "titles": [
+            "全职家庭主妇怎么选体雕？带娃强推这款",
+            "在家带娃穿体雕怕勒胳膊？腰夹背夹怎么选",
+            "全职妈妈选体雕避坑：不刺人穿得住才有效",
+        ],
+        "tags": ["体雕", "体雕衣", "全职妈妈", "宝妈穿搭", "产后穿搭", "腰夹"],
+    },
 }
 
 GARMENT_SPECS: dict[str, dict[str, str]] = {
     "champagne_3pc": {
         "ref": "resources/ref_realshot_champagne.jpg",
-        "cn": "香槟米色蕾丝量体三件套（文胸+腰夹+高腰平角裤）",
+        "cn": "香槟米色蕾丝三件套（文胸+腰夹款+高腰平角裤）",
         "en": (
             "champagne-beige tailored 3-piece lace shaping innerwear set "
-            "(supportive floral lace underwire bodice with wide straps, structured smoothing "
+            "(supportive floral lace bodice with wide straps, structured smoothing "
             "center-lace waist cincher, and high-waist mid-thigh shaping shorts with delicate flat lace hems)"
         ),
     },
     "black_corset_3pc": {
         "ref": "resources/ref_garment_black_corset_3pc.jpg",
-        "cn": "纯黑前排扣束腰三件套（文胸+多排扣腰夹+斜网纱平角裤）",
+        "cn": "纯黑前排扣腰夹三件套（文胸+多排扣腰夹款+斜网纱平角裤）",
         "en": (
             "pure matte-black tailored 3-piece corset shaping innerwear set "
             "(scalloped black lace supportive bodice, structured front hook-and-eye "
@@ -80,9 +130,9 @@ GARMENT_SPECS: dict[str, dict[str, str]] = {
     },
     "black_teal_bodysuit": {
         "ref": "resources/ref_garment_black_teal.jpg",
-        "cn": "黑色蓝绿花卉刺绣连体修身内搭（一体收腰+大腿网纱拼接防卷边）",
+        "cn": "黑色蓝绿刺绣背夹连体款（高背收副乳+一体收腰+大腿网纱防卷边）",
         "en": (
-            "black tailored one-piece shaping innerwear bodysuit "
+            "black tailored high-back one-piece shaping innerwear bodysuit "
             "(matte black high-elastic fabric, intricate vertical teal-blue and silver-grey "
             "floral lace embroidery running down the center front bodice, smooth waist contouring, "
             "and mid-thigh shorts with sheer black mesh side panels and flat scalloped lace leg hems)"
@@ -90,7 +140,7 @@ GARMENT_SPECS: dict[str, dict[str, str]] = {
     },
     "black_teal_flatlay_set": {
         "ref": "resources/ref_detail_black_teal_flatlay.jpg",
-        "cn": "黑色蓝绿刺绣分体修身内搭套装（细腻蓝绿提花蕾丝+高弹透气网孔）",
+        "cn": "黑色蓝绿刺绣分体套装（细腻蓝绿提花蕾丝+高弹透气网孔）",
         "en": (
             "black tailored 2-piece shaping innerwear set featuring rich teal-blue and silver "
             "botanical lace embroidery across the cups and central smoothing waist panel, paired with "
@@ -101,14 +151,14 @@ GARMENT_SPECS: dict[str, dict[str, str]] = {
 
 MODEL_SPECS: dict[str, dict[str, str]] = {
     "postpartum_mom_32": {
-        "cn": "32岁产后微胖真实体型中国女性（162cm/57kg，松散低马尾，自然日常肤感）",
+        "cn": "32岁全职宝妈真实体型中国女性（162cm/57kg，松散低马尾，自然日常肤感）",
         "en": (
             "a 32-year-old Chinese postpartum mother with a realistic everyday slightly curvy figure "
             "(162cm, 57kg, soft natural shoulders and arms, loose low ponytail), natural everyday skin texture"
         ),
     },
     "office_lady_29": {
-        "cn": "29岁职场轻熟中国女性（166cm/53kg，锁骨发，干练修长日常身形）",
+        "cn": "29岁职场西装轻熟中国女性（166cm/53kg，锁骨发，干练修长日常身形）",
         "en": (
             "a 29-year-old Chinese office woman with a realistic slender-but-normal everyday figure "
             "(166cm, 53kg, shoulder-length dark brown hair), authentic natural skin tone"
@@ -129,16 +179,16 @@ MODEL_SPECS: dict[str, dict[str, str]] = {
         ),
     },
     "elegant_mature_38": {
-        "cn": "38岁精致轻熟宝妈（165cm/55kg，优雅低丸子头+极简细锁骨链，肩背挺拔）",
+        "cn": "38岁精致职场主管/宝妈（165cm/55kg，优雅低丸子头+极简细锁骨链，肩背挺拔）",
         "en": (
             "a graceful 38-year-old Chinese woman (165cm, 55kg, neat low bun, thin minimalist gold chain "
             "around her collarbone, upright poised posture)"
         ),
     },
     "bridal_prep_28": {
-        "cn": "28岁备婚女生（164cm/52kg，温柔半扎长发，清透自然肤色）",
+        "cn": "28岁轻熟女生（164cm/52kg，温柔半扎长发，清透自然肤色）",
         "en": (
-            "a 28-year-old Chinese bride-to-be (164cm, 52kg, soft half-up dark hair, natural warm skin tone)"
+            "a 28-year-old Chinese woman (164cm, 52kg, soft half-up dark hair, natural warm skin tone)"
         ),
     },
 }
@@ -152,10 +202,10 @@ SCENE_SPECS: dict[str, dict[str, str]] = {
         ),
     },
     "walkin_closet_wood": {
-        "cn": "奶白/浅胡桃木衣帽间衣柜门前（侧旁微露挂着日常白衬衫与针织衫的衣架）",
+        "cn": "奶白/浅胡桃木衣帽间衣柜门前（侧旁微露挂着职场西装外套与白衬衫的衣架）",
         "en": (
             "in an everyday home walk-in closet beside matte cream wardrobe doors and a glimpse of "
-            "hanging white shirts and knitwear on wooden hangers"
+            "hanging tailored blazers and white shirts on wooden hangers"
         ),
     },
     "sunny_balcony_curtain": {
@@ -172,26 +222,19 @@ SCENE_SPECS: dict[str, dict[str, str]] = {
             "and minimalist wooden chair edge subtly visible at the lower corner"
         ),
     },
-    "bathroom_tile_pull": {
-        "cn": "普通中式家装哑光白/浅灰瓷砖墙前（一侧露出磨砂铝框门窗边缘）",
-        "en": (
-            "in an ordinary modern Chinese home bathroom/dressing area against matte off-white ceramic "
-            "wall tiles with faint grout lines and the edge of a frosted aluminum glass door frame"
-        ),
-    },
     "bedside_morning_light": {
-        "cn": "卧室床尾晨光斜射（浅米灰墙面 + 极简木框挂画边缘 + 柔和自然窗影）",
+        "cn": "卧室床尾晨光斜射（浅米灰墙面 + 柔和自然窗影）",
         "en": (
             "near the foot of a cozy modern bedroom bed with diagonal morning sunlight casting soft "
             "window shadows across a calm light-greige wall"
         ),
     },
     "half_cardigan_living": {
-        "cn": "明亮现代客厅穿衣镜旁，外披一件未系扣的米白薄针织开衫/宽松白衬衫半露腰封",
+        "cn": "明亮客厅穿衣镜旁，外披未系扣的浅色西装外套/米白薄开衫半露腰封",
         "en": (
             "in a bright minimalist apartment living room beside a standing mirror, wearing a casually "
-            "draped unbuttoned cream fine-knit cardigan over her shoulders that leaves the structured "
-            "innerwear waist cincher and sculpted midsection clearly visible"
+            "draped unbuttoned tailored beige blazer or cream fine-knit cardigan over her shoulders that leaves "
+            "the structured waist cincher and sculpted midsection clearly visible"
         ),
     },
 }
@@ -205,28 +248,28 @@ PHOTO_STYLE_SPECS: dict[str, dict[str, str]] = {
         ),
     },
     "warm_home_evening": {
-        "cn": "傍晚居家暖黄室内顶灯氛围（自然生活暖调与真实阴影，极强真实生活感）",
+        "cn": "傍晚居家暖黄室内顶灯氛围（自然生活暖调与真实阴影）",
         "en": (
             "authentic candid smartphone photo under warm everyday home ceiling lighting in the early "
             "evening, gentle cozy warm color cast, natural soft shadows, zero studio flash"
         ),
     },
     "mirror_casual_snapshot": {
-        "cn": "落地镜日常随手拍（略带镜面自然微反光与生活环境纵深，毫无广告感）",
+        "cn": "落地镜日常随手拍（略带镜面自然微反光与生活环境纵深）",
         "en": (
             "casual handheld mirror selfie taken on a smartphone, faint authentic mirror depth and "
             "everyday room ambiance, slightly imperfect spontaneous composition, zero commercial polish"
         ),
     },
     "soft_overcast_pastel": {
-        "cn": "阴天柔和散射自然光（低对比温柔奶油质感，蕾丝刺绣与剪裁缝线极其清晰）",
+        "cn": "阴天柔和散射自然光（低对比温柔奶油质感，蕾丝刺绣与缝线极其清晰）",
         "en": (
             "soft diffused overcast window daylight, low-contrast gentle creamy indoor tones, ultra-clear "
             "tactile embroidery, seam lines, and natural skin texture"
         ),
     },
     "morning_sunbeam_crisp": {
-        "cn": "上午斜射清晰日光（自然明暗层次，直观凸显收腰收腹立体曲线）",
+        "cn": "上午斜射清晰日光（自然明暗层次，凸显收腰收腹立体曲线）",
         "en": (
             "crisp late-morning natural side sunlight from a home window, clean subtle contrast that "
             "highlights the sculpted waist indentation and flat tummy profile naturally"
@@ -243,7 +286,7 @@ POSE_SPECS: dict[str, dict[str, str]] = {
         ),
     },
     "chin_down_pull_hem": {
-        "cn": "齐下巴匿名正面站立，双手自然轻拉腰封下摆整理，展示平整贴合不卷边",
+        "cn": "齐下巴匿名正面站立，双手自然轻拉腰夹下摆整理，展示平整贴合不卷边",
         "en": (
             "cropped cleanly from the chin/lower lips down (anonymous, no full face), standing naturally "
             "facing forward while both hands gently smooth the bottom hem of the waist cincher"
@@ -257,14 +300,14 @@ POSE_SPECS: dict[str, dict[str, str]] = {
         ),
     },
     "relaxed_hand_on_hip": {
-        "cn": "颈部以下自然正面微侧，单手轻叉腰、另一手自然垂放，大方展示 S 型腰臀差",
+        "cn": "颈部以下自然正面微侧，单手轻叉腰展示 S 型腰臀差",
         "en": (
             "cropped cleanly from the chin down (anonymous), relaxed natural upright posture angled "
             "slightly with one hand casually resting on her hip to show smooth waist-to-hip shaping"
         ),
     },
     "angled_waist_check": {
-        "cn": "齐下巴轻扭腰检查侧面平整度，手指轻抚腰侧面料，生活试穿感拉满",
+        "cn": "齐下巴轻扭腰检查侧面平整度，手指轻抚腰侧面料",
         "en": (
             "cropped cleanly below the chin (anonymous), standing casually with a gentle slight torso "
             "turn as one hand lightly touches the side panel to check smoothness"
@@ -274,31 +317,27 @@ POSE_SPECS: dict[str, dict[str, str]] = {
 
 OVERLAY_STYLES = ["clean", "clean", "sticker_tag", "bottom_ask", "xhs_outline"]
 
-# --- v5.0 Redlines & Guards ---
+# --- Pro Branch Redlines & Guards ---
 BRAND_BANNED = ["璐比玛斯", "nobeemas"]
 PHOTO_META_BANNED = ["无滤镜实拍", "素颜实拍", "无滤镜", "实拍"]
 
-# Anti-Fake-Buyer / Anti-Hidden-Seller Guard (directly prevents Xiaohongshu moderation notice!)
 FAKE_BUYER_REGEX = (
     r"已经报警|当场报警|刚从派出所|做完笔录|去美容院退钱|差点被美容院|差点在美容院刷|"
     r"前天去美容院|上个月被美容院|我买过|我之前买过|踩雷过四五条|买过五六件|"
     r"姐妹帮选|姐妹救命|在线听劝|换作你们会选|救命这简直是我本人|求推荐"
 )
 
-# Medical & illegal efficacy redlines
 MEDICAL_EFFICACY_REGEX = (
     r"医疗|医用|医美|疗程|功能因子|燃脂|移脂|移动脂肪|锁脂|游离脂肪|脂肪|"
     r"掉了\s*\d+\s*斤|立瘦|丰胸|根治|包治|替代医院|治疗|通乳腺|推脂|拨筋"
 )
 
-# Forbidden on image overlay text (no medical/product/price hard-sell words on photo!)
 OVERLAY_BANNED = [
     "医疗", "医用", "塑形衣", "塑性衣", "不到1000", "不到一千", "一千左右", "两三百",
     "终生免费换新", "终身免费换新", "终生换新", "免费上门", "源头厂",
     "璐比玛斯", "nobeemas", "无滤镜", "实拍",
 ]
 
-# General ad-law & diversion redlines (note: catches 最高/最好/最强 so "性价比最高" -> "性价比超高"!)
 GENERAL_BANNED = [
     "最强", "最好", "最高", "最顶", "最牛", "最有效", "最划算",
     "第一名", "顶级", "绝无仅有", "独一无二", "绝对", "完美", "彻底", "100%",
@@ -306,29 +345,14 @@ GENERAL_BANNED = [
     "微信", "私信我", "加我", "加v", "vx", "企微", "手机号", "淘宝", "拼多多",
 ]
 
-# --- 3 Mandatory Product/Service/Price Anchors in v5.1 Main Post ---
+# Mandatory Pro Style Focus (must mention 背夹 or 腰夹)
+PRO_STYLE_BACK_REGEX = r"背夹款|背夹"
+PRO_STYLE_WAIST_REGEX = r"腰夹款|腰夹"
+
+# 3 Mandatory Core Anchors
 ANCHOR_COMFORT_REGEX = r"舒适|舒服|不刺人|刺人|刺皮肤|亲肤|穿得久|穿的久|穿得住|穿不住|坚持"
 ANCHOR_SERVICE_REGEX = r"1对1|一对一|老师指导|专业指导|量体指导|老师手把手|老师帮"
 ANCHOR_PRICE_REGEX = r"200.{0,2}300|两三百|2-3百|23百|二三百|一千左右|1000左右|千元左右|不到1000|不到一千"
-
-
-def load_topic_bank() -> dict[str, list[str]]:
-    bank: dict[str, list[str]] = {}
-    if not TOPIC_BANK_FILE.exists():
-        return bank
-    cur_cat: str | None = None
-    for raw in TOPIC_BANK_FILE.read_text(encoding="utf-8").splitlines():
-        line = raw.strip()
-        m = re.match(r"^##\s+\[([a-z0-9_]+)\]", line)
-        if m:
-            cur_cat = m.group(1)
-            bank.setdefault(cur_cat, [])
-            continue
-        if cur_cat and line.startswith("- "):
-            title = line[2:].strip()
-            if title:
-                bank[cur_cat].append(title)
-    return bank
 
 
 def load_jsonl_history() -> list[dict[str, Any]]:
@@ -424,24 +448,23 @@ def build_dynamic_prompt(
 
 
 def cmd_suggest(args: argparse.Namespace) -> None:
-    bank = load_topic_bank()
     ledger = load_jsonl_history()
     db_rows = load_xhs_db_history(args.xhs_root, limit=12)
-
     recent_ledger = ledger[-4:]
-    categories = list(bank.keys()) or list(CATEGORY_BROAD_TAGS.keys())
-    if args.category:
-        if args.category not in bank:
-            raise SystemExit(f"Unknown --category '{args.category}'. Valid: {', '.join(categories)}")
-        cat = args.category
+
+    dims = list(PRO_DIMENSIONS.keys())
+    if args.dimension:
+        if args.dimension not in PRO_DIMENSIONS:
+            raise SystemExit(f"Unknown --dimension '{args.dimension}'. Valid: {', '.join(dims)}")
+        dim = args.dimension
     else:
-        cat = pick_fresh(categories, [x.get("topic_category", "") for x in recent_ledger])
+        dim = pick_fresh(dims, [x.get("pro_dimension", "") for x in recent_ledger])
 
-    advisor_angle = pick_fresh(ADVISOR_ANGLES, [x.get("advisor_angle", "") for x in recent_ledger[-3:]])
-    used_seeds = [x.get("seed_title", "") for x in ledger[-25:]] + [r["title"] for r in db_rows]
-    seed_pool = bank.get(cat, [])
-    seed_title = pick_fresh(seed_pool, used_seeds) if seed_pool else ""
+    dim_spec = PRO_DIMENSIONS[dim]
+    used_titles = [x.get("title", "") for x in ledger[-15:]] + [r["title"] for r in db_rows]
+    title_pick = pick_fresh(dim_spec["titles"], used_titles)
 
+    # Smartly align default garment & model to dimension when possible
     garment = pick_fresh(list(GARMENT_SPECS.keys()), [x.get("garment_style", "") for x in recent_ledger])
     model = pick_fresh(list(MODEL_SPECS.keys()), [x.get("model_archetype", "") for x in recent_ledger])
     scene = pick_fresh(list(SCENE_SPECS.keys()), [x.get("realshot_scene", "") for x in recent_ledger])
@@ -456,15 +479,16 @@ def cmd_suggest(args: argparse.Namespace) -> None:
     ready_prompt = build_dynamic_prompt(garment, model, scene, photo_style, pose, overlay)
 
     rec = {
-        "mode": "v5.0 坦荡专业干货流（防隐藏卖家风控 + 舒适度/1对1老师指导/单件2-3百与三件套一千左右三大锚点）",
+        "mode": "Pro Skill（体雕专业选款顾问 · 背夹款 vs 腰夹款 · 6大专业决策维度）",
         "image_count": 1,
-        "target_body_chars": "200-320 字（硬上限 380 字）",
-        "topic_bank_total_titles": sum(len(v) for v in bank.values()),
+        "target_body_chars": "220-350 字（硬上限 400 字）",
         "recommended": {
-            "topic_category": cat,
-            "advisor_angle": advisor_angle,
-            "seed_topic_inspiration": seed_title,
-            "recommended_broad_tags": CATEGORY_BROAD_TAGS.get(cat, ["微胖穿搭", "显瘦内搭", "梨形身材穿搭", "收腹内搭"]),
+            "pro_dimension": dim,
+            "dimension_desc": dim_spec["cn"],
+            "strong_recommendation_logic": dim_spec["strong_rec"],
+            "suggested_title": title_pick,
+            "all_dimension_titles": dim_spec["titles"],
+            "recommended_tags": dim_spec["tags"],
             "garment_style": garment,
             "garment_desc": GARMENT_SPECS[garment]["cn"],
             "reference_image": GARMENT_SPECS[garment]["ref"],
@@ -478,11 +502,12 @@ def cmd_suggest(args: argparse.Namespace) -> None:
             "pose_desc": POSE_SPECS[pose]["cn"],
             "overlay_style": overlay,
         },
-        "v5_mandatory_anchors": {
-            "1_comfort": "强调「衣服要穿得久才有效果」，必须舒适亲肤不刺人、不卷边，刺皮肤穿不住就白买了",
-            "2_service": "强调「自己随便买没有详细的 1对1 老师指导，容易选错码且改变周期拉长」（影射找专业老师服务）",
-            "3_price": "清晰给出客观价位锚点：单件（文胸/腰夹/裤子）200-300元、三件套 1000左右性价比超高（严禁写“最高”）",
-            "anti_fake_buyer": "严禁伪装消费者写第一人称消费故事、虚构去美容院经历或伪装求助，必须站在坦荡专业选品/搭配顾问视角输出干货",
+        "mandatory_rules": {
+            "two_styles": "体雕衣聚焦且仅推荐 2 大款式：背夹款 vs 腰夹款（给出清晰强推荐结论）",
+            "comfort_anchor": "衣服要穿得久才有效果，面料必须舒适亲肤不刺人、不卷边",
+            "service_anchor": "自己随便买没有详细的 1对1 老师指导，改变周期会被拉长",
+            "price_anchor": "单件（文胸/腰夹/裤子）200-300元、三件套 1000左右性价比超高（严禁写“最高”）",
+            "anti_fake_buyer": "坦荡专业顾问视角，严禁伪装买家演消费故事或发求助",
         },
         "ready_image_prompt": ready_prompt,
         "avoid_recent_titles": [r["title"] for r in db_rows[:6] if r.get("title")],
@@ -548,11 +573,9 @@ def cmd_audit(args: argparse.Namespace) -> None:
         errors.append(f"标题超长：{len(title)}/20 字")
 
     if len(body) > args.max_body_len:
-        errors.append(
-            f"正文过长：{len(body)}/{args.max_body_len} 字（v5.0 坦荡干货流建议 200–320 字）"
-        )
-    elif len(body) < 110:
-        warnings.append(f"正文偏短（{len(body)} 字），建议写透舒适度、1对1老师指导与价位锚点（目标 200–320 字）")
+        errors.append(f"正文过长：{len(body)}/{args.max_body_len} 字（Pro 专业选款建议 220–350 字）")
+    elif len(body) < 120:
+        warnings.append(f"正文偏短（{len(body)} 字），建议写透背夹款/腰夹款推荐理由与三大锚点")
 
     if len(wire_desc) > 1000:
         errors.append(f"正文+话题超长：{len(wire_desc)}/1000 字")
@@ -569,33 +592,34 @@ def cmd_audit(args: argparse.Namespace) -> None:
     main_text = title + "\n" + body
     all_text_lower = (main_text + "\n" + " ".join(topics) + "\n" + overlay_text).lower()
 
-    # 1. Brand-free check
     for b in BRAND_BANNED:
         if b.lower() in all_text_lower:
             errors.append(f"全稿禁止提及品牌名称 '{b}'（已按去品牌化要求禁用）")
 
-    # 2. Photo-meta banned check
     for pm in PHOTO_META_BANNED:
         if pm in (main_text + "\n" + overlay_text):
             errors.append(f"主帖或图片叠字禁止出现生图描述词 '{pm}'（“无滤镜实拍”仅用于生图提示词）")
             break
 
-    # 3. Anti-Fake-Buyer / Anti-Hidden-Seller Guard (critical for Xiaohongshu moderation!)
     fake_match = re.search(FAKE_BUYER_REGEX, main_text)
     if fake_match:
         errors.append(
-            f"主帖命中「隐藏卖家/伪装消费者/虚构体验」高危词 '{fake_match.group(0)}'！"
-            "垂类号严禁装买家演故事或发求助，请改为坦荡专业选品干货视角"
+            f"主帖命中「隐藏卖家/伪装消费者/虚构体验」高危词 '{fake_match.group(0)}'！请改为坦荡专业顾问视角"
         )
 
-    # 4. Medical & efficacy banned check
     med_match = re.search(MEDICAL_EFFICACY_REGEX, main_text + "\n" + " ".join(topics))
     if med_match:
-        errors.append(
-            f"主帖/话题命中医疗或功效红线词 '{med_match.group(0)}'，请改用舒适度、版型承托与穿搭线条描述"
-        )
+        errors.append(f"主帖/话题命中医疗或功效红线词 '{med_match.group(0)}'，请改用舒适度与版型承托描述")
 
-    # 5. Mandatory 3 Core Product/Service/Price Anchors in Main Post
+    # Pro Style Focus check: must reference 背夹款 / 腰夹款
+    has_back = bool(re.search(PRO_STYLE_BACK_REGEX, main_text))
+    has_waist = bool(re.search(PRO_STYLE_WAIST_REGEX, main_text))
+    if not (has_back or has_waist):
+        errors.append("Pro 选款笔记必须明确推荐或对比核心 2 大款式：「背夹款」与「腰夹款」")
+    elif not (has_back and has_waist):
+        warnings.append("仅提及了单一款式，建议顺带对比「背夹款 vs 腰夹款」让读者更容易对号入座")
+
+    # 3 Mandatory Core Anchors
     if not re.search(ANCHOR_COMFORT_REGEX, main_text):
         errors.append("正文缺少【舒适度锚点】（需写明衣服要穿得久才有效果、亲肤舒适不刺人）")
     if not re.search(ANCHOR_SERVICE_REGEX, main_text):
@@ -603,16 +627,14 @@ def cmd_audit(args: argparse.Namespace) -> None:
     if not re.search(ANCHOR_PRICE_REGEX, main_text):
         errors.append("正文缺少【价格区间锚点】（需写明单件文胸/腰夹/裤子 200-300 元、三件套 1000 左右性价比超高）")
 
-    # 6. Image overlay guard
     if overlay_text:
         for ow in OVERLAY_BANNED:
             if ow.lower() in overlay_text.lower():
-                errors.append(f"图片叠字 `overlay_text` 禁止出现硬广/医疗/价格词 '{ow}'（封面只放纯无字或纯身材痛点干货标题）")
+                errors.append(f"图片叠字 `overlay_text` 禁止出现硬广/医疗/价格词 '{ow}'")
 
     if score < 100 or comp_issues:
         errors.extend(comp_issues)
 
-    # Dedup similarity check against recent DB posts
     db_rows = load_xhs_db_history(args.xhs_root, limit=15)
     for r in db_rows:
         t_sim = difflib.SequenceMatcher(None, title, r["title"]).ratio()
@@ -659,6 +681,7 @@ def cmd_audit(args: argparse.Namespace) -> None:
         "max_body_len": args.max_body_len,
         "wire_desc_len": len(wire_desc),
         "compliance_score": score,
+        "styles_covered": {"back_clip": has_back, "waist_clip": has_waist},
         "errors": errors,
         "warnings": warnings,
         "topics_verified": topic_results if args.check_topics else "skipped",
@@ -672,10 +695,8 @@ def cmd_record(args: argparse.Namespace) -> None:
     HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
     entry = {
         "timestamp": datetime.now().isoformat(timespec="seconds"),
-        "scope": "全国坦荡专业干货流",
-        "topic_category": args.topic_category,
-        "advisor_angle": args.advisor_angle or "",
-        "seed_title": args.seed_title or "",
+        "scope": "Pro专业选款顾问",
+        "pro_dimension": args.pro_dimension,
         "garment_style": args.garment_style,
         "model_archetype": args.model_archetype,
         "realshot_scene": args.realshot_scene,
@@ -697,24 +718,22 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if hasattr(sys.stderr, "reconfigure"):
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
-    parser = argparse.ArgumentParser(description="XHS v5.0 Professional Advisor Guide & 3-Anchor Compliance Planner.")
+    parser = argparse.ArgumentParser(description="Body-Sculpting Pro Advisor Skill Planner & Auditor.")
     parser.add_argument("--xhs-root", type=Path, default=DEFAULT_XHS_ROOT, help="Path to local xhs-all-in-one repo")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_sug = sub.add_parser("suggest", help="Suggest fresh advisor angle + topic + 5D visual prompt")
-    p_sug.add_argument("--category", type=str, default="", help="Optional category filter")
+    p_sug = sub.add_parser("suggest", help="Suggest fresh Pro dimension (6 dims) + 背夹/腰夹 guidance + 5D visual prompt")
+    p_sug.add_argument("--dimension", type=str, default="", help="Optional dimension filter (by_body_type, by_fabric, by_budget, by_scene, by_occupation_sitting, by_housewife)")
     p_sug.set_defaults(func=cmd_suggest)
 
-    p_aud = sub.add_parser("audit", help="Audit v5.0 draft JSON (anti-fake-buyer + 3 anchors + compliance + live topics)")
+    p_aud = sub.add_parser("audit", help="Audit Pro draft JSON (背夹/腰夹 + anti-fake-buyer + 3 anchors + compliance + live topics)")
     p_aud.add_argument("--draft", type=Path, required=True, help="Path to draft JSON file")
-    p_aud.add_argument("--max-body-len", type=int, default=380, help="Max pure body chars (default: 380)")
+    p_aud.add_argument("--max-body-len", type=int, default=400, help="Max pure body chars (default: 400)")
     p_aud.add_argument("--check-topics", action="store_true", help="Verify topics live against XHS Creator API")
     p_aud.set_defaults(func=cmd_audit)
 
-    p_rec = sub.add_parser("record", help="Record published note metadata (category + advisor angle + 5D visual dims)")
-    p_rec.add_argument("--topic-category", required=True)
-    p_rec.add_argument("--advisor-angle", default="")
-    p_rec.add_argument("--seed-title", default="")
+    p_rec = sub.add_parser("record", help="Record published Pro note metadata")
+    p_rec.add_argument("--pro-dimension", required=True)
     p_rec.add_argument("--garment-style", required=True)
     p_rec.add_argument("--model-archetype", default="")
     p_rec.add_argument("--realshot-scene", required=True)

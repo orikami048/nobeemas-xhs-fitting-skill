@@ -1,104 +1,107 @@
 ---
-name: nobeemas-xhs-fitting
+name: nobeemas-xhs-fitting-pro
 description: >-
-  Generate Xiaohongshu (小红书) compliant, brand-free professional fitting-advisor guides
-  (坦荡专业干货流 · 防隐藏卖家/伪装买家风控) with 3 mandatory product/service/price anchors:
-  (1) comfort & non-itchy fabric so users can wear long-term ("衣服要穿得久才有效果，绝不能刺人"),
-  (2) 1-on-1 fitting specialist guidance to shorten results timeline ("避免自己随便买拉长改变周期"),
-  and (3) transparent value-tier pricing ("单件文胸/腰夹/裤子 200-300元、三件套 1000左右性价比超高"),
-  backed by a 9-category 139-title topic bank, Codex CLI 5D dynamic photo generator & reusable image library.
-  Use whenever the user asks for 小红书干货文案, 防隐藏卖家限流, 塑身内搭/三件套/腰夹选品指南,
-  Codex 5D 生图/图片库扩库, or publishing via local xhs-all-in-one.
+  Pro branch of the Xiaohongshu body-sculpting (体雕/体雕衣) advisor skill. Generates
+  authoritative, brand-free, anti-fake-buyer compliant strong-recommendation guides comparing
+  ONLY the 2 core body-sculpting styles — 背夹款 (back-support shaper) vs 腰夹款 (waist-cincher) —
+  across 6 professional decision dimensions: (1) body type (体型), (2) fabric & non-itchy comfort (面料),
+  (3) budget/economics (经济预算: 单件200-300 / 三件套1000左右), (4) wearing scenario (使用场景如经常穿西服),
+  (5) occupation/sedentary office work (工作久坐族), and (6) full-time housewife/stay-at-home mom (全职家庭主妇),
+  paired with 1-on-1 teacher guidance anchor, Codex 5D photo library, and xhs-all-in-one publishing.
+  Use whenever the user asks for Pro 体雕选款推荐, 背夹款还是腰夹款, 穿西服/久坐/全职主妇/按体型/按面料/按预算怎么选体雕,
+  or invoking the pro-skill branch.
 ---
 
-# 小红书坦荡专业干货流 × 三大锚点 × Codex 图片库 Skill (v5.1)
+# 体雕专业选款顾问 Pro Skill（`pro-skill` 分支 · 背夹款 vs 腰夹款 · 6 维强推荐）
 
-面向 **量体定制修身内搭（单件文胸/腰夹/裤子 & 三件套）** 垂类账号的 **「防“隐藏卖家/伪装买家”限流 + 三大核心产品服务价格锚点 + Codex 5 维可复用图片库」** 小红书全自动内容与直发 Skill。
+本 Skill 为 `nobeemas-xhs-fitting-skill` 仓库的 **`pro-skill` 专业分支**（可独立挂载为 `nobeemas-xhs-fitting-pro` 与 `main` 分支共存）。
 
-> **为什么升级到 v5.1？**
-> 小红书审核严打垂类账号**“故意隐藏卖家身份、以第一人称买家口吻描述消费体验、虚构美容院经历、前后对比故事、伪装消费者求助”**。v5.1 聚焦纯正的 **「坦荡专业选品干货 / 搭配顾问主帖」**，既 0 违规拿自然流，又精准植入**舒适度、1对1 老师指导、单件/三件套价位**三大核心锚点。
-
----
-
-## 核心铁律（每次执行必读）
-
-1. **坦荡专业顾问视角（彻底杜绝「隐藏卖家 / 伪装买家」限流）**：
-   - 严禁装路人写“我买过/踩雷过四五条/昨天去美容院报警/姐妹帮选/求推荐”等虚构消费故事；
-   - 统一以 **「身材搭配顾问 / 量体选品行内人」** 客观拆解身材误区、舒适度原理、价位档次与款式匹配，自然建立专业信任。
-2. **每篇正文必自然融入「三大核心锚点」（200–320 字，硬上限 380 字）**：
-   - **① 舒适度锚点**：强调 **「衣服要穿得久才有效果」**，尤其套装/单件必须重舒适度、亲肤**不刺人**、透气不勒胃不卷边；面料刺皮肤根本穿不住，买回来全白搭。
-   - **② 1对1 老师服务锚点**：点破 **「自己随便买一条没有详细的 1对1 老师量体与穿戴指导，不仅容易选错码，改变周期还会被拉长」**（自然影射找专业老师 1对1 服务）。
-   - **③ 精准产品与价格锚点**：避开几十块刺人通码和美容院几千上万高溢价，客观给出黄金性价比区间——**单件（文胸 / 腰夹 / 裤子）200–300 元、三件套 1000 左右性价比超高**（注意严禁用“最高”，改用“超高/超稳”过广告法）。
-3. **品牌归零 + 无医疗词 + 无生图元词 + 单图封面干净**：
-   - 全稿（标题、正文、话题、封面叠字）**严禁提及任何品牌名**、**严禁城市名**、**严禁医疗/医用/燃脂/脂肪/移脂/掉秤**、**严禁把“无滤镜实拍/实拍”写入文案**；
-   - 每篇仅配 **1 张 `1080×1440`（3:4）居家试穿单图**，优先 `clean` 纯无字，叠字严禁放医疗/价格/品牌词。
+核心定位：**站在资深体雕选款顾问的坦荡专业视角**，聚焦体雕衣仅有的 **2 大核心款式（1. 背夹款 / 2. 腰夹款）**，从 **6 大专业决策维度**直接给出清晰、有说服力的**强推荐方案**，同时全面内置防「隐藏卖家/伪装买家」限流校验、三大核心锚点与 Codex 5 维图片库。
 
 ---
 
-## 端到端 6 步可复用执行流
+## 核心业务铁律（每次执行必读）
 
-### 第 1 步：话题库抽签 + 顾问切入视角 + 5 维动态生图提示词
+1. **款式严格收敛为 2 大核心款（所有推荐必须清晰落脚）**：
+   - **① 背夹款**：高后背加宽包覆 + 收副乳 + 托肩背提气场，外穿修身衣/西服无断层；
+   - **② 腰夹款**：聚焦腰腹收紧 + 解放双肩与手臂 + 穿脱与上厕所极灵活，适合久坐、带娃做家务或单件入门。
+2. **6 大专业强推荐维度轮换（不靠演戏，靠专业决策建立强信任）**：
+   - `by_body_type`：按**体型**选（苹果型/梨形/圆肩厚背/大胸副乳/产后）
+   - `by_fabric`：按**面料**选（高弹透气六角网孔 / 亲肤不刺人内衬 / 防卷边回弹）
+   - `by_budget`：按**经济预算**选（单件 200-300 元入门 vs 三件套 1000 左右一步到位）
+   - `by_scene`：按**使用场景**选（如经常穿西服/职业套装/白衬衫/旗袍礼服/聚餐）
+   - `by_occupation_sitting`：按**工作性质**选（如每天久坐 8 小时上班族/伏案/开车）
+   - `by_housewife`：**全职家庭主妇 / 居家带娃做家务**怎么选体雕
+3. **每篇必自然融入「三大核心锚点」（220–350 字，硬上限 400 字）**：
+   - **舒适度锚点**：衣服要穿得久才有效果，面料绝不能刺人、闷汗或坐下卷边；
+   - **1对1 老师服务锚点**：自己随便网购一条没有详细的 1对1 老师指导配码与穿戴，改变周期会被拉长；
+   - **精准价位锚点**：单件（文胸/腰夹/裤子）200-300 元、三件套 1000 左右性价比超高（严禁写“最高”）。
+4. **零风控红线 + 单张无硬广图**：
+   - 严禁伪装买家演故事、严禁品牌名/城市名/医疗词/极限词/导流词、严禁把「无滤镜实拍」写入文案；
+   - 每篇仅配 **1 张 `1080×1440`（3:4）居家单图**（默认 `clean` 纯无字，优先取用 `image_library/` 或调用 Codex 5 维重绘）。
+
+---
+
+## 端到端 5 步执行流
+
+### 第 1 步：抽取 Pro 专业维度 + 强推荐逻辑 + 5 维生图提示词
 ```bash
+# 全 6 大维度自动轮换防重
 python scripts/history_and_preflight.py suggest
-# 或指定赛道（mom_butt / postpartum_mom / side_bust / bridal_urgent / thigh_belly / arm_flab / social_outfit / pitfall_rant / salon_expose）
-python scripts/history_and_preflight.py suggest --category mom_butt
+
+# 或指定任意专业维度：
+# by_body_type | by_fabric | by_budget | by_scene | by_occupation_sitting | by_housewife
+python scripts/history_and_preflight.py suggest --dimension by_scene
+python scripts/history_and_preflight.py suggest --dimension by_occupation_sitting
+python scripts/history_and_preflight.py suggest --dimension by_housewife
 ```
 
-### 第 2 步：写 200–320 字坦荡专业干货正文 + 自动化硬预检
-1. 读取 [v5.1 坦荡专业干货引擎](./references/copywriting-templates.md)，按抽签的 `advisor_angle` + 身材主题写出 ≤20 字干货标题、200–320 字含三大锚点正文、4–6 个泛流量标签，写入 `draft.json`。
-2. 运行自动化硬预检（自动拦截“隐藏卖家/伪装买家”高危句式、校验三大锚点齐全、100 分合规、0 品牌词、单图与实时话题全命中）：
+### 第 2 步：按专业矩阵创作 220–350 字强推荐文案 + 自动化硬预检
+1. 读取 [体雕专业选款顾问矩阵 Pro](./references/pro-selection-matrix.md)，严格按抽签维度给出 **背夹款 vs 腰夹款** 的强推荐结论，并自然融入舒适度、1对1 老师指导与单件 200-300/三件套 1000 左右价位锚点。
+2. 运行自动化硬预检（校验含背夹/腰夹、三大锚点、防伪装买家、100 分合规、单图与实时话题）：
 ```bash
 python scripts/history_and_preflight.py audit --draft output/draft.json --check-topics
 ```
 
-### 第 3 步：用 Codex 重绘全新 3:4 单图或从图片库防重取图
+### 第 3 步：取图或用 Codex 重绘全新 3:4 居家单图
 ```bash
-# 方式 A：批量/单张调用本地 Codex CLI 原生生图额度扩充图片库（5 维自动避重）
-python scripts/image_library.py generate --count 1
-python scripts/image_library.py generate --count 5
-
-# 方式 B：从已有图片库零等待挑选最少使用的新图
-python scripts/image_library.py list
+# 从已有 Codex 图片库零等待取图
 python scripts/image_library.py pick --mark-used
+
+# 或调用 Codex 原生生图额度批量扩充图片库
+python scripts/image_library.py generate --count 3
 ```
 
-### 第 4 步：单图轻后期（默认 `clean` 纯无字，输出唯一 1 张 `1080×1440` JPG）
+### 第 4 步：单图轻后期（默认 `clean` 纯无字）
 ```bash
-python scripts/render_single_shot.py \
-  --image ./image_library/photos/lib_001_black_corset_3pc_walkin_closet_wood.jpg \
-  --style clean \
-  --out ./output/run1/note_single.jpg
+python scripts/render_single_shot.py --image ./image_library/photos/lib_001_black_corset_3pc_walkin_closet_wood.jpg --style clean --out ./output/run1/note_single.jpg
 ```
 
-### 第 5 步：联动本地 `xhs-all-in-one` 全国自然流直发与验真
-1. 复制最终 **1 张图片** 至 `D:\projects\xhs-all-in-one\backend\app\storage\media\<unique_name>.jpg`。
-2. 调用 `create_direct_publish_job(..., asset_paths=[single_img], location=None, is_private=False, auto_publish=True, skip_compliance=False)` 同步入库并公开直发，调用 `api.get_posted_notes_page()` 验真。
-
-### 第 6 步：登记防重台账
+### 第 5 步：通过本地 `xhs-all-in-one` 全国自然流直发并登记台账
+1. 复制成品单图至 `D:\projects\xhs-all-in-one\backend\app\storage\media\<unique_name>.jpg`，调用 `create_direct_publish_job(..., location=None, is_private=False, auto_publish=True)` 发布并验真。
+2. 登记 Pro 台账：
 ```bash
 python scripts/history_and_preflight.py record \
-  --topic-category mom_butt \
-  --advisor-angle guide_3pitfalls \
+  --pro-dimension by_scene \
   --garment-style black_teal_bodysuit \
-  --model-archetype curvy_busty_35 \
-  --realshot-scene sunny_balcony_curtain \
-  --photo-style soft_overcast_pastel \
+  --model-archetype office_lady_29 \
+  --realshot-scene walkin_closet_wood \
+  --photo-style iphone_raw_daylight \
   --pose-angle three_quarter_side_waist \
   --overlay-style clean \
-  --title "瘦到110斤还显妈妈臀？3个选款误区别踩" \
-  --body-len 286 \
+  --title "经常穿西服怎么选体雕？强推背夹款的原因" \
+  --body-len 310 \
   --note-id <external_note_id>
 ```
 
 ---
 
 ## 目录索引
-- [references/copywriting-templates.md](./references/copywriting-templates.md) — v5.1 坦荡专业干货引擎 + 舒适度/1对1老师/价格三大锚点 + 防隐藏卖家红线对照表
-- [references/topic-bank.md](./references/topic-bank.md) — 9 大板块 139 条身材与穿搭痛点灵感库（`suggest` 动态读取）
+- [references/pro-selection-matrix.md](./references/pro-selection-matrix.md) — 2 大款式（背夹款 vs 腰夹款）× 6 大专业推荐维度知识库 + 18 套 Pro 标题公式
 - [references/image-prompts.md](./references/image-prompts.md) — 五维动态单图生图规范与 Codex 执行指南
-- [scripts/history_and_preflight.py](./scripts/history_and_preflight.py) — 防隐藏卖家风控校验 / 三大锚点必检 / 5 维提示词抽签 / 100 分合规与实时话题审计
+- [scripts/history_and_preflight.py](./scripts/history_and_preflight.py) — Pro 6 维抽签 / 背夹腰夹必检 / 防隐藏卖家 + 三大锚点 + 100 分合规预检
 - [scripts/image_library.py](./scripts/image_library.py) & [scripts/generate_via_codex.py](./scripts/generate_via_codex.py) — Codex 批量重绘与 5 维图片库管理器
-- [image_library/manifest.json](./image_library/manifest.json) — 首批 5 张已验证 Codex 高清居家单图库
 - [scripts/render_single_shot.py](./scripts/render_single_shot.py) — 单张 `1080×1440` 轻后期（硬拦截硬广/医疗/价格叠字）
-- [examples/demo-mom-butt-guide.json](./examples/demo-mom-butt-guide.json) — v5.1 范例 1：瘦到 110 斤妈妈臀 3 个选款误区
-- [examples/demo-price-comfort-guide.json](./examples/demo-price-comfort-guide.json) — v5.1 范例 2：单件 200-300 / 三件套 1000 左右 + 舒适度与 1对1 老师指导选品指南
+- [examples/demo-pro-suit-scene.json](./examples/demo-pro-suit-scene.json) — 范例 1：经常穿西服怎么选体雕（强推背夹款）
+- [examples/demo-pro-sitting-work.json](./examples/demo-pro-sitting-work.json) — 范例 2：每天久坐 8 小时怎么选体雕（背夹 vs 腰夹）
+- [examples/demo-pro-housewife.json](./examples/demo-pro-housewife.json) — 范例 3：全职家庭主妇怎么选体雕（带娃强推腰夹款）
