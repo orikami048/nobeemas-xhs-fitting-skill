@@ -306,14 +306,10 @@ GENERAL_BANNED = [
     "微信", "私信我", "加我", "加v", "vx", "企微", "手机号", "淘宝", "拼多多",
 ]
 
-# --- 3 Mandatory Product/Service/Price Anchors in v5.0 Main Post ---
+# --- 3 Mandatory Product/Service/Price Anchors in v5.1 Main Post ---
 ANCHOR_COMFORT_REGEX = r"舒适|舒服|不刺人|刺人|刺皮肤|亲肤|穿得久|穿的久|穿得住|穿不住|坚持"
 ANCHOR_SERVICE_REGEX = r"1对1|一对一|老师指导|专业指导|量体指导|老师手把手|老师帮"
 ANCHOR_PRICE_REGEX = r"200.{0,2}300|两三百|2-3百|23百|二三百|一千左右|1000左右|千元左右|不到1000|不到一千"
-
-# Conversion info in comment_script.main_reply (transparent advisor Q&A)
-COMMENT_FITTING_REGEX = r"免费上门|上门量|上门试"
-COMMENT_LIFETIME_REGEX = r"终生免费换新|终身免费换新"
 
 
 def load_topic_bank() -> dict[str, list[str]]:
@@ -539,9 +535,6 @@ def cmd_audit(args: argparse.Namespace) -> None:
     images = draft.get("images")
     image_prompt = str(draft.get("image_prompt", "")).strip()
     overlay_text = str(draft.get("overlay_text", "")).strip()
-    comment_script = draft.get("comment_script") or {}
-    reader_q = str(comment_script.get("reader_question") or comment_script.get("alt_question") or "").strip() if isinstance(comment_script, dict) else ""
-    advisor_r = str(comment_script.get("advisor_reply") or comment_script.get("main_reply") or "").strip() if isinstance(comment_script, dict) else ""
 
     wire_desc = body + "".join(f" #{t}[话题]# " for t in topics)
     score, comp_issues = run_backend_compliance(title, body, args.xhs_root)
@@ -574,7 +567,7 @@ def cmd_audit(args: argparse.Namespace) -> None:
         warnings.append(f"检测到 location='{location}'：面向全国自然流建议留空")
 
     main_text = title + "\n" + body
-    all_text_lower = (main_text + "\n" + " ".join(topics) + "\n" + overlay_text + "\n" + reader_q + "\n" + advisor_r).lower()
+    all_text_lower = (main_text + "\n" + " ".join(topics) + "\n" + overlay_text).lower()
 
     # 1. Brand-free check
     for b in BRAND_BANNED:
@@ -615,18 +608,6 @@ def cmd_audit(args: argparse.Namespace) -> None:
         for ow in OVERLAY_BANNED:
             if ow.lower() in overlay_text.lower():
                 errors.append(f"图片叠字 `overlay_text` 禁止出现硬广/医疗/价格词 '{ow}'（封面只放纯无字或纯身材痛点干货标题）")
-
-    # 7. Transparent advisor Q&A comment script check
-    if not reader_q or not advisor_r:
-        errors.append("缺少评论区顾问答疑脚本 `comment_script`（需提供 `reader_question` 与 `advisor_reply`）")
-    else:
-        c_score, c_issues = run_backend_compliance("", reader_q + "\n" + advisor_r, args.xhs_root)
-        if c_score < 100 or c_issues:
-            errors.extend([f"[comment_script]{i}" for i in c_issues])
-        if not re.search(COMMENT_FITTING_REGEX, advisor_r):
-            errors.append("评论区顾问回复缺少「全国免费上门量体试穿」说明")
-        if not re.search(COMMENT_LIFETIME_REGEX, advisor_r):
-            errors.append("评论区顾问回复缺少「终生免费换新」说明")
 
     if score < 100 or comp_issues:
         errors.extend(comp_issues)
@@ -678,7 +659,6 @@ def cmd_audit(args: argparse.Namespace) -> None:
         "max_body_len": args.max_body_len,
         "wire_desc_len": len(wire_desc),
         "compliance_score": score,
-        "has_comment_script": bool(reader_q and advisor_r),
         "errors": errors,
         "warnings": warnings,
         "topics_verified": topic_results if args.check_topics else "skipped",
