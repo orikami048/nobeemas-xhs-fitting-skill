@@ -1,31 +1,32 @@
-# 小红书隐形种草软广全链路 Skill (v4.0 · `xhs-stealth-seeding`)
+# 小红书坦荡专业干货流 × 三大锚点 × Codex 图片库 Skill (v5.0)
 
-可复用的 **「主帖纯软广吃自然流 + 评论区埋钩子收割转化 + 9 大板块 140+ 话题库 + 五维动态单图」** 小红书自动内容生产与发布 Skill。
+面向 **量体定制修身内搭（单件文胸/腰夹/裤子 & 三件套）** 的小红书垂类账号自动内容与发布 Skill，专为解决 **「隐藏卖家身份 / 伪装买家限流」** 并精准植入产品/服务/价格三大转化锚点而设计。
 
-## v4.0 核心升级
-- **彻底告别硬广限流（主帖 vs 评论区分流）**：
-  - **主帖 & 单图封面**：0 品牌词、0 医疗/功效词（绝不写`医疗塑形衣`）、0 B 端商业词（绝不在主帖写`不到1000`/`终生免费换新`/`免费上门`/`源头厂`）、160–280 字真人吐槽/紧迫场景急救 + 泛流量穿搭标签；
-  - **评论区转化脚本（`comment_script`）**：每篇必配「小号提问 + 主号回复」，在主号回复里自然释放 **「不到 1000 拿下 + 全国女老师免费上门量体试穿 + 终生免费换新」**。
-- **内置 9 大板块 140+ 可扩展话题库**：[references/topic-bank.md](./references/topic-bank.md) 由 `suggest` 实时读取抽签（支持 `--category` 指定任意赛道），直接编辑 Markdown 即可扩充题库。
-- **内置可扩充图片库 + Codex 批量重绘引擎**：[scripts/image_library.py](./scripts/image_library.py) + [scripts/generate_via_codex.py](./scripts/generate_via_codex.py) 可随时调用本地 Codex 原生生图额度批量生产不同模特、姿势、房间与光线的 `1080×1440` 新图并自动登记至 `image_library/manifest.json`，发帖时可 `pick --mark-used` 零等待防重取图。
+## v5.0 核心升级
+- **根治「不规范商业营销（隐藏卖家/伪装买家）」风控**：`audit` 脚本内置 `FAKE_BUYER_REGEX` 硬拦截，禁止装素人写第一人称消费故事、虚构美容院经历或伪装求助，全面改为**坦荡专业搭配顾问 / 选品干货视角**。
+- **三大黄金锚点强制闭环**：每篇短平快干货（200–320 字）均自动校验必须涵盖：
+  1. **舒适度锚点**：衣服要穿得久才有效果，亲肤不刺人、不卷边才穿得住；
+  2. **1对1 老师服务锚点**：自己随便买没有详细的 1对1 老师指导，容易选错码且改变周期拉长；
+  3. **精准价位锚点**：单件（文胸/腰夹/裤子）200–300 元、三件套 1000 左右性价比超高（自动拦截广告法极限词“最高”）。
+- **内置 Codex 5 维图片库**：[scripts/image_library.py](./scripts/image_library.py) + [scripts/generate_via_codex.py](./scripts/generate_via_codex.py) 可随时调用本地 Codex 原生生图额度批量重绘不同模特、姿势、场景与光线的 `1080×1440` 单图并入库 `image_library/`。
 
 ## 快速命令速查
 
 ```bash
-# 1. 全 9 大板块自动避重抽签 + 生成 5 维生图提示词（可用 --category 指定赛道）
+# 1. 抽取全新顾问视角 + 9 大赛道话题 + 5 维动态生图提示词
 python scripts/history_and_preflight.py suggest
-python scripts/history_and_preflight.py suggest --category bridal_urgent
+python scripts/history_and_preflight.py suggest --category mom_butt
 
-# 2. 批量调用本地 Codex CLI 原生生图额度扩充图片库（自动避重 5 维组合并入库）
-python scripts/image_library.py generate --count 5
+# 2. 批量调用 Codex 原生生图额度扩充图片库，或零等待防重取图
+python scripts/image_library.py generate --count 3
 python scripts/image_library.py list
 python scripts/image_library.py pick --mark-used
 
-# 3. 双层硬预检（主帖零广/零医疗/零品牌 + 评论区含三大转化钩子 + 100分合规 + 实时话题）
-python scripts/history_and_preflight.py audit --draft examples/demo-salon-expose.json --check-topics
+# 3. 自动化硬预检（防隐藏卖家 + 三大锚点 + 100分合规 + 实时话题）
+python scripts/history_and_preflight.py audit --draft examples/demo-mom-butt-guide.json --check-topics
 
-# 4. 输出 1 张 1080x1440 无硬广单图（推荐 clean 纯图，或 sticker_tag 仅放情绪句）
-python scripts/render_single_shot.py --image ./image_library/photos/lib_001_black_corset_3pc_walkin_closet_wood.jpg --style clean --out ./output/note_single.jpg
+# 4. 单图轻后期（默认 clean 纯无字）
+python scripts/render_single_shot.py --image ./image_library/photos/lib_003_black_teal_bodysuit_sunny_balcony_curtain.jpg --style clean --out ./output/note_single.jpg
 ```
 
 ## 全局挂载与本地发布联动
