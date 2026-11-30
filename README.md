@@ -1,5 +1,7 @@
 # 体雕专业选款顾问 Pro Skill v1.1（`pro-skill` 分支）
 
+> 🤖 **AI Agent / 新对话快速上手（Machine-Readable YAML）**：直接读取仓库根目录的 [AGENT_QUICKSTART.yaml](./AGENT_QUICKSTART.yaml) 即可秒懂分支结构、业务铁律、本地 `xhs-all-in-one` 路径、Codex 图片库命令与过检样板。
+
 面向女性用户的 **体雕专业选款顾问分支**，围绕仅有的 **2 大核心款式（1. 背夹款 / 2. 腰夹款）**，按 **6 大女性专业维度 × 5 种随机文章版式** 输出高信任、不重样的选款指南：
 
 1. **按体型 (`by_body_type`)**：苹果型 / 梨形 / 圆肩厚背 / 大胸副乳
