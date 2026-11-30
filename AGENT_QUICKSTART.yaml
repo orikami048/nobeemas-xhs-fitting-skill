@@ -1,0 +1,140 @@
+﻿schema_version: "1.0"
+document_purpose: "Machine-readable quickstart & handoff manifest for AI agents starting a fresh conversation."
+updated_at: "2026-11-30"
+
+repository:
+  github_url: "https://github.com/orikami048/nobeemas-xhs-fitting-skill"
+  visibility: "PUBLIC"
+  local_repo_path: "C:/Users/kami/.gemini/antigravity/scratch/nobeemas-xhs-fitting-skill"
+  recommended_branch: "pro-skill"
+  branches:
+    pro-skill:
+      version: "v1.1"
+      global_skill_name: "nobeemas-xhs-fitting-pro"
+      global_skill_path: "C:/Users/kami/.gemini/config/skills/nobeemas-xhs-fitting-pro"
+      role: "Primary active Pro branch: female body-sculpting (体雕/体雕衣) advisor focusing ONLY on 2 core styles (背夹款 vs 腰夹款) across 6 dimensions with 5 randomized writing formats and flexible budget philosophy."
+    main:
+      version: "v5.1"
+      global_skill_name: "nobeemas-xhs-fitting"
+      global_skill_path: "C:/Users/kami/.gemini/config/skills/nobeemas-xhs-fitting"
+      role: "General compliant advisor guide branch with 9-category 139-title bank and 3 mandatory anchors."
+
+local_environment:
+  os: "Windows"
+  xhs_platform_root: "D:/projects/xhs-all-in-one"
+  xhs_launcher: "D:/projects/xhs-all-in-one/start_xhs.bat"
+  xhs_venv_python: "D:/projects/xhs-all-in-one/venv/Scripts/python.exe"
+  xhs_sqlite_db: "D:/projects/xhs-all-in-one/data/spider_xhs.db"
+  xhs_media_storage: "D:/projects/xhs-all-in-one/backend/app/storage/media"
+  xhs_active_creator_account_query: "platform='xhs' AND sub_type='creator' AND status='active'"
+  codex_cli:
+    command: "codex"
+    version_tested: "0.166.0"
+    native_image_gen_flag: "-c features.image_generation=true"
+    generated_images_dir: "C:/Users/kami/.codex/generated_images"
+
+core_rules_pro_v1_1:
+  target_audience: "Female users only (女性用户)"
+  scope: "Nationwide organic traffic (全国自然流, location must be empty/None, NO city names)"
+  styles_only_two:
+    - name: "背夹款"
+      strengths: "高后背加宽包覆 + 收副乳 + 托肩背挺拔，外穿旗袍/针织裙/真丝衬衫无断层"
+    - name: "腰夹款"
+      strengths: "集中收平小肚子 + 解放肩臂 + 穿脱上厕所灵活，适合久坐、带娃做家务、聚餐吃席"
+  six_dimensions:
+    - id: "by_body_type"
+      focus: "体型选款（苹果型/梨形/圆肩厚背/大胸副乳）"
+    - id: "by_fabric"
+      focus: "面料舒适度选款（高弹透气网孔/亲肤不刺人/防卷边，衣服要穿得久才有效果）"
+    - id: "by_budget"
+      focus: "弹性经济条件选款（效果跟价格没有直接关系，经济条件一般买几百块也能穿，条件宽裕选更舒适透气的款）"
+    - id: "by_scene"
+      focus: "女性高频穿搭场景（旗袍/修身针织裙/真丝衬衫/礼服/聚餐吃席）"
+    - id: "by_occupation_sitting"
+      focus: "工作性质（每天久坐8小时上班族/伏案/开车）"
+    - id: "by_housewife"
+      focus: "全职家庭主妇 / 居家带娃做家务抬手弯腰多怎么选"
+  five_randomized_writing_formats:
+    - "direct_verdict: 3 natural conversational paragraphs, NO numbered 1-2-3 list"
+    - "qa_myth_buster: 2 concise Q&A pairs (问/答)"
+    - "two_column_decision: 2 blocks (👉 强推背夹款 / 👉 强推腰夹款)"
+    - "advisor_notes: warm natural daily observation from a fitting advisor (user-approved golden tone)"
+    - "checklist_3tips: concise 2-3 tips without repeating boilerplate"
+  anti_template_variety:
+    - "NEVER force the same 1-2-3 skeleton across consecutive posts."
+    - "NEVER repeat hardcoded price templates like '单件200-300/三件套1000左右' in every article."
+    - "Naturally weave 1-2 insights per post (comfort non-itchy / 1-on-1 teacher guidance / flexible budget)."
+  strict_prohibitions:
+    anti_fake_buyer_redline: "NEVER pretend to be a buyer, fabricate salon visits, tell before/after miracle stories, or ask '姐妹帮选/求推荐' (triggers Xiaohongshu '隐藏卖家/不规范商业营销' throttle). Always write from an open, objective professional advisor perspective."
+    no_brand_names: ["璐比玛斯", "nobeemas"]
+    no_off_target_categories: ["西服", "西装"]
+    no_photo_meta_words_in_copy_or_overlay: ["无滤镜实拍", "素颜实拍", "无滤镜", "实拍"]
+    no_medical_or_efficacy_claims: ["医疗", "医用", "医美", "疗程", "燃脂", "移脂", "脂肪", "丰胸", "根治", "治疗", "立瘦"]
+    no_ad_law_extremes: ["最强", "最好", "最高", "最顶", "最划算", "第一名", "顶级", "绝对", "完美", "彻底", "100%"]
+    no_diversion_or_bait: ["扣1", "评论区留", "点赞", "收藏", "免费送", "免费领", "私信我", "微信", "vx", "加我"]
+    no_comment_or_dm_scripts: "Do NOT generate comment Q&A scripts or DM playbooks (explicitly removed by user)."
+  formatting_limits:
+    title_max_chars: 20
+    body_sweet_spot_chars: "200-340"
+    body_hard_max_chars: 400
+    images_per_post: 1
+    image_resolution: "1080x1440 (3:4)"
+    default_overlay_style: "clean (no text overlay on image; NEVER put medical/price/brand words on image)"
+
+verified_xhs_topics:
+  core: ["体雕", "体雕衣", "背夹", "腰夹"]
+  scenarios_and_body: ["旗袍穿搭", "修身连衣裙", "职场穿搭", "全职妈妈", "宝妈穿搭", "产后穿搭", "久坐", "梨形身材穿搭", "微胖穿搭", "显瘦内搭", "收腹内搭", "内衣分享", "副乳", "大胸显瘦"]
+
+image_generation_and_library:
+  library_dir: "image_library/photos/"
+  manifest: "image_library/manifest.json"
+  seed_photos_count: 5
+  garment_references:
+    - "resources/ref_realshot_champagne.jpg"
+    - "resources/ref_garment_black_corset_3pc.jpg"
+    - "resources/ref_garment_black_teal.jpg"
+    - "resources/ref_detail_black_teal_flatlay.jpg"
+  primary_generator: "scripts/generate_via_codex.py (calls local Codex CLI native image_generation; parallel-safe)"
+  batch_library_manager: "scripts/image_library.py"
+  note_on_antigravity_image_gen: "If built-in Antigravity image-generator hits HTTP 429 quota, use scripts/generate_via_codex.py or scripts/image_library.py generate --count N."
+
+quickstart_commands:
+  step_1_suggest:
+    cmd: "python scripts/history_and_preflight.py suggest"
+    optional_filter: "python scripts/history_and_preflight.py suggest --dimension by_fabric"
+  step_2_audit_with_live_topics:
+    cmd: '& "D:\projects\xhs-all-in-one\venv\Scripts\python.exe" scripts/history_and_preflight.py audit --draft output/draft.json --check-topics'
+  step_3a_pick_existing_library_photo:
+    cmd: "python scripts/image_library.py pick --mark-used"
+  step_3b_generate_new_codex_photos:
+    cmd: "python scripts/image_library.py generate --count 3"
+  step_4_finish_single_photo:
+    cmd: "python scripts/render_single_shot.py --image <raw_img> --style clean --out output/note_single.jpg"
+  step_5_publish_via_xhs_all_in_one:
+    python_executable: "D:/projects/xhs-all-in-one/venv/Scripts/python.exe"
+    media_copy_target: "D:/projects/xhs-all-in-one/backend/app/storage/media/<unique_name>.jpg"
+    api_function: "backend.app.api.publish.create_direct_publish_job"
+    payload_fields:
+      title: "<draft.title>"
+      body: "<draft.body>"
+      topics: "<draft.topics>"
+      location: null
+      is_private: false
+      asset_paths: ["D:/projects/xhs-all-in-one/backend/app/storage/media/<unique_name>.jpg"]
+      auto_publish: true
+      skip_compliance: false
+    verify_call: "XhsCreatorApiAdapter(cookies)._api().get_posted_notes_page()"
+  step_6_record_history:
+    cmd: "python scripts/history_and_preflight.py record --pro-dimension <dim> --writing-format <fmt> --anchor-focus <focus> --garment-style <g> --model-archetype <m> --realshot-scene <sc> --photo-style <st> --pose-angle <po> --overlay-style clean --title <title> --body-len <len> --note-id <note_id>"
+
+approved_golden_sample:
+  dimension: "by_fabric"
+  writing_format: "advisor_notes"
+  title: "选体雕别只看紧！面料刺皮肤穿两天必吃灰"
+  body: |
+    平时帮姐妹挑体雕衣，聊到最后我都会多叮嘱一句：真别光盯着“紧不紧”，舒不舒服才是能不能见效的关键。
+
+    体雕核心就背夹款和腰夹款两种。如果圆肩厚背、副乳明显，选背夹款一定要摸后背是不是细腻的高弹透气网孔，不然大面积裹着后背，闷出一身汗谁也熬不住；如果是腰腹松垮选腰夹款，重点看内衬贴肤软不软、走线会不会刺人，坐下来不卷边不磨皮肤，才不会穿半天就想扯掉。
+
+    衣服说到底要穿得久才有效果。其实效果跟价格并没有直接关系，完全按自己的经济条件来——预算紧选几百块合身款一样能穿，预算宽松就多为亲肤透气的好面料买单，舒服到忘了自己穿着它，体态变化自然就稳了。
+  topics: ["体雕", "体雕衣", "背夹", "腰夹", "内衣分享", "显瘦内搭"]
