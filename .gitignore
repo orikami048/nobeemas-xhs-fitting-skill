@@ -4,3 +4,5 @@ output/
 history/*.jsonl
 .DS_Store
 Thumbs.db
+
+.agents/
