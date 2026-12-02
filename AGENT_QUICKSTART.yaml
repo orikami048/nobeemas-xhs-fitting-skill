@@ -7,9 +7,8 @@ repository:
   branch: "xhs"
   version: "v1.0"
   local_repo_path: "C:/Users/kami/.gemini/antigravity/scratch/nobeemas-xhs-fitting-skill"
-  global_skill_name: "cq-edu-xhs-text"
-  global_skill_path: "C:/Users/kami/.gemini/config/skills/cq-edu-xhs-text"
-  role: "Standalone pure-text altruistic (利他) Xiaohongshu content skill for Chongqing 小升初 & 初升高 school selection, policy explanation, and calm parent guidance."
+  mounted_as_global_skill: false
+  role: "Standalone pure-text altruistic (利他) Xiaohongshu content skill for Chongqing 小升初 & 初升高 school selection, policy explanation, and calm parent guidance (lives on GitHub `xhs` branch only, NOT mounted as a local global skill)."
 
 content_mode:
   text_only: true
