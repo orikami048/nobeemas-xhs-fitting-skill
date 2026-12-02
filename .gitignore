@@ -1,0 +1,7 @@
+.agents/
+__pycache__/
+*.pyc
+output/
+history/
+.DS_Store
+Thumbs.db
