@@ -1,23 +1,18 @@
 #!/usr/bin/env python3
 """
-Reusable 5D Realistic Photo Library Manager & Batch Codex Generator (v4.2).
+Reusable Safe Photo Library Manager & Batch Codex Generator (Pro v1.3).
 
-Manages `image_library/photos/` and `image_library/manifest.json` so every freshly generated
-Codex photo is permanently cataloged with its 5 visual dimensions
-(garment_style x model_archetype x realshot_scene x photo_style x pose_angle) and usage counts.
-
-Subcommands:
-  list     : Show all photos in the library with usage counts and 5D tags
-  pick     : Pick the least-used / unused photo (optional --garment filter, --mark-used)
-  generate : Batch-generate N brand-new 3:4 photos via Codex CLI (5D anti-dup prompt),
-             resize cleanly to 1080x1440 JPG, and register into image_library/manifest.json
-  import   : Import an existing generated PNG/JPG into image_library/photos + manifest.json
+Manages `image_library/photos/` and `image_library/manifest.json`:
+  - Supports Pro v1.3 0-skin / full-outerwear safe visual modes (`mannequin_atelier`,
+    `wardrobe_flatlay`, `full_outerwear_ootd`, `fabric_macro_flatlay`)
+  - Tracks `visual_mode` & `cleavage_blur_box` per photo so `pick --safe-only` selects
+    0-skin/full-outerwear photos first, and legacy try-on photos automatically tell you the
+    exact cleavage-only light motion blur coordinates to pass to `render_single_shot.py`.
 
 Usage:
   python scripts/image_library.py list
-  python scripts/image_library.py pick --mark-used
-  python scripts/image_library.py generate --count 3
-  python scripts/image_library.py generate --count 1 --garment black_corset_3pc
+  python scripts/image_library.py pick --safe-only --mark-used
+  python scripts/image_library.py generate --count 2 --visual-mode mannequin_atelier
 """
 
 from __future__ import annotations
@@ -29,7 +24,6 @@ import sys
 from datetime import datetime
 from pathlib import Path
 from typing import Any
-from PIL import Image
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 LIB_DIR = SKILL_ROOT / "image_library"
@@ -44,14 +38,14 @@ import render_single_shot as single_shot  # noqa: E402
 
 def load_manifest() -> dict[str, Any]:
     if not MANIFEST_FILE.exists():
-        return {"version": "4.2", "updated_at": "", "items": []}
+        return {"version": "1.3", "updated_at": "", "items": []}
     return json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
 
 
 def save_manifest(data: dict[str, Any]) -> None:
     LIB_DIR.mkdir(parents=True, exist_ok=True)
     PHOTOS_DIR.mkdir(parents=True, exist_ok=True)
-    data["version"] = "4.2"
+    data["version"] = "1.3"
     data["updated_at"] = datetime.now().isoformat(timespec="seconds")
     MANIFEST_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -82,13 +76,15 @@ def add_item_to_library(
     photo_style: str,
     pose_angle: str,
     prompt: str,
+    visual_mode: str = "mannequin_atelier",
+    cleavage_blur_box: str = "",
     source: str = "codex_image_generation",
     note: str = "",
 ) -> dict[str, Any]:
     manifest = load_manifest()
     items = manifest.setdefault("items", [])
     item_id = next_id(items)
-    slug = f"{item_id}_{garment_style}_{realshot_scene}.jpg"
+    slug = f"{item_id}_{visual_mode}_{realshot_scene}.jpg"
     dst = PHOTOS_DIR / slug
     normalize_to_library_jpg(src_image, dst)
 
@@ -96,6 +92,9 @@ def add_item_to_library(
         "id": item_id,
         "file": f"image_library/photos/{slug}",
         "source": source,
+        "visual_mode": visual_mode,
+        "requires_cleavage_motion_blur": visual_mode == "legacy_tryon",
+        "cleavage_blur_box": cleavage_blur_box,
         "garment_style": garment_style,
         "model_archetype": model_archetype,
         "realshot_scene": realshot_scene,
@@ -117,16 +116,16 @@ def cmd_list(args: argparse.Namespace) -> None:
     items = manifest.get("items", [])
     summary = {
         "total": len(items),
+        "safe_v13_count": sum(1 for x in items if x.get("visual_mode", "legacy_tryon") != "legacy_tryon"),
         "unused": sum(1 for x in items if x.get("used_count", 0) == 0),
         "items": [
             {
                 "id": x["id"],
                 "file": x["file"],
+                "visual_mode": x.get("visual_mode", "legacy_tryon"),
+                "requires_cleavage_motion_blur": x.get("requires_cleavage_motion_blur", x.get("visual_mode", "legacy_tryon") == "legacy_tryon"),
+                "cleavage_blur_box": x.get("cleavage_blur_box", ""),
                 "garment_style": x.get("garment_style"),
-                "model_archetype": x.get("model_archetype"),
-                "realshot_scene": x.get("realshot_scene"),
-                "photo_style": x.get("photo_style"),
-                "pose_angle": x.get("pose_angle"),
                 "used_count": x.get("used_count", 0),
                 "note": x.get("note", ""),
             }
@@ -139,10 +138,13 @@ def cmd_list(args: argparse.Namespace) -> None:
 def cmd_pick(args: argparse.Namespace) -> None:
     manifest = load_manifest()
     items = manifest.get("items", [])
+    pool = list(items)
+    if args.safe_only:
+        pool = [x for x in pool if x.get("visual_mode", "legacy_tryon") != "legacy_tryon"]
+    if args.visual_mode:
+        pool = [x for x in pool if x.get("visual_mode", "legacy_tryon") == args.visual_mode]
     if args.garment:
-        pool = [x for x in items if x.get("garment_style") == args.garment]
-    else:
-        pool = list(items)
+        pool = [x for x in pool if x.get("garment_style") == args.garment]
     if not pool:
         raise SystemExit("No matching photos in image_library. Run `image_library.py generate --count 1` first.")
 
@@ -171,6 +173,8 @@ def cmd_import(args: argparse.Namespace) -> None:
         photo_style=args.style,
         pose_angle=args.pose,
         prompt=args.prompt,
+        visual_mode=args.visual_mode,
+        cleavage_blur_box=args.cleavage_blur_box,
         source=args.source,
         note=args.note,
     )
@@ -180,55 +184,59 @@ def cmd_import(args: argparse.Namespace) -> None:
 def cmd_generate(args: argparse.Namespace) -> None:
     manifest = load_manifest()
     existing = manifest.get("items", [])
+    recent_vmodes = [x.get("visual_mode", "") for x in existing[-3:]]
     recent_garments = [x.get("garment_style", "") for x in existing[-4:]]
     recent_models = [x.get("model_archetype", "") for x in existing[-4:]]
-    recent_scenes = [x.get("realshot_scene", "") for x in existing[-4:]]
     recent_styles = [x.get("photo_style", "") for x in existing[-4:]]
-    recent_poses = [x.get("pose_angle", "") for x in existing[-4:]]
 
     created = []
     tmp_dir = SKILL_ROOT / "output" / "_codex_tmp"
     tmp_dir.mkdir(parents=True, exist_ok=True)
 
     for i in range(args.count):
+        vmode = args.visual_mode or preflight.pick_fresh(list(preflight.VISUAL_MODES.keys()), recent_vmodes)
         garment = args.garment or preflight.pick_fresh(list(preflight.GARMENT_SPECS.keys()), recent_garments)
         model = preflight.pick_fresh(list(preflight.MODEL_SPECS.keys()), recent_models)
-        scene = preflight.pick_fresh(list(preflight.SCENE_SPECS.keys()), recent_scenes)
         style = preflight.pick_fresh(list(preflight.PHOTO_STYLE_SPECS.keys()), recent_styles)
-        if scene == "bedroom_mirror_selfie" or style == "mirror_casual_snapshot":
-            pose = "mirror_phone_hide_face"
-        else:
-            non_mirror = [p for p in preflight.POSE_SPECS.keys() if p != "mirror_phone_hide_face"]
-            pose = preflight.pick_fresh(non_mirror, recent_poses)
 
-        prompt = preflight.build_dynamic_prompt(garment, model, scene, style, pose, "clean")
-        ref_abs = SKILL_ROOT / preflight.GARMENT_SPECS[garment]["ref"]
+        if vmode == "mannequin_atelier":
+            scene, pose = "atelier_wood_studio", "mannequin_34_back"
+        elif vmode == "wardrobe_flatlay":
+            scene, pose = "walkin_closet_wood", "wardrobe_folded_neat"
+        elif vmode == "fabric_macro_flatlay":
+            scene, pose = "linen_worktable_flatlay", "macro_fabric_detail"
+        else:
+            scene = random.choice(["sunny_balcony_curtain", "fitting_room_warm"])
+            pose = "outerwear_medium_full"
+
+        prompt = preflight.build_dynamic_prompt(garment, model, scene, style, pose, "clean", visual_mode=vmode)
+        ref_abs = None if vmode == "full_outerwear_ootd" else (SKILL_ROOT / preflight.GARMENT_SPECS[garment]["ref"])
         tmp_png = tmp_dir / f"gen_{i+1}_{int(datetime.now().timestamp())}.png"
 
-        print(f"[{i+1}/{args.count}] Generating via Codex: {garment} | {model} | {scene} | {style} | {pose}", flush=True)
+        print(f"[{i+1}/{args.count}] Generating safe v1.3 photo via Codex: {vmode} | {garment} | {scene} | {style}", flush=True)
         codex_gen.generate_via_codex(prompt=prompt, out_path=tmp_png, ref_image=ref_abs, timeout_sec=args.timeout)
 
         entry = add_item_to_library(
             src_image=tmp_png,
             garment_style=garment,
-            model_archetype=model,
+            model_archetype=model if vmode == "full_outerwear_ootd" else "none_no_human",
             realshot_scene=scene,
             photo_style=style,
             pose_angle=pose,
             prompt=prompt,
+            visual_mode=vmode,
             source="codex_image_generation",
-            note=f"{preflight.MODEL_SPECS[model]['cn']} / {preflight.SCENE_SPECS[scene]['cn']}",
+            note=f"{preflight.VISUAL_MODES[vmode]['cn']} / {preflight.SCENE_SPECS[scene]['cn']}",
         )
         try:
             tmp_png.unlink()
         except Exception:
             pass
 
+        recent_vmodes.append(vmode)
         recent_garments.append(garment)
         recent_models.append(model)
-        recent_scenes.append(scene)
         recent_styles.append(style)
-        recent_poses.append(pose)
         created.append(entry)
         print(f"  -> Saved {entry['id']}: {entry['file']}", flush=True)
 
@@ -241,25 +249,30 @@ def main() -> None:
     if hasattr(sys.stderr, "reconfigure"):
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-    parser = argparse.ArgumentParser(description="5D Realistic Photo Library Manager & Batch Codex Generator (v4.2).")
+    parser = argparse.ArgumentParser(description="Safe Photo Library Manager & Batch Codex Generator (Pro v1.3).")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_list = sub.add_parser("list", help="List all photos in image_library/manifest.json")
     p_list.set_defaults(func=cmd_list)
 
     p_pick = sub.add_parser("pick", help="Pick least-used photo from image_library")
+    p_pick.add_argument("--safe-only", action="store_true", help="Pick only Pro v1.3 0-skin/full-outerwear safe photos")
+    p_pick.add_argument("--visual-mode", type=str, default="", help="Filter by visual_mode")
     p_pick.add_argument("--garment", type=str, default="", help="Optional garment_style filter")
     p_pick.add_argument("--mark-used", action="store_true", help="Increment used_count in manifest")
     p_pick.set_defaults(func=cmd_pick)
 
-    p_gen = sub.add_parser("generate", help="Batch-generate N fresh 3:4 photos via Codex CLI into image_library")
+    p_gen = sub.add_parser("generate", help="Batch-generate N fresh safe 3:4 photos via Codex CLI into image_library")
     p_gen.add_argument("--count", type=int, default=1, help="Number of fresh photos to generate")
+    p_gen.add_argument("--visual-mode", type=str, default="", help="Optional fixed safe visual_mode")
     p_gen.add_argument("--garment", type=str, default="", help="Optional fixed garment_style")
     p_gen.add_argument("--timeout", type=int, default=240, help="Per-image Codex timeout in seconds")
     p_gen.set_defaults(func=cmd_generate)
 
     p_imp = sub.add_parser("import", help="Import an existing generated image into image_library")
     p_imp.add_argument("--image", type=Path, required=True)
+    p_imp.add_argument("--visual-mode", default="mannequin_atelier")
+    p_imp.add_argument("--cleavage-blur-box", default="")
     p_imp.add_argument("--garment", required=True)
     p_imp.add_argument("--model", required=True)
     p_imp.add_argument("--scene", required=True)

@@ -1,6 +1,6 @@
 {
-  "version": "4.2",
-  "updated_at": "2026-11-29T17:35:01",
+  "version": "1.3",
+  "updated_at": "2026-12-02T11:53:06",
   "items": [
     {
       "id": "lib_001",
@@ -15,7 +15,10 @@
       "last_used_at": "",
       "created_at": "2026-11-29T17:34:59",
       "note": "28岁阳光衣帽间对镜遮脸自拍 + 披米白开衫 + 纯黑前排扣束腰三件套",
-      "prompt": "Raw unedited filter-free 3:4 candid mirror selfie of 28yo Chinese woman in sunlit cream walk-in closet wearing unbuttoned oatmeal knit cardigan over pure black front-hook corset 3pc shaping innerwear set."
+      "prompt": "Raw unedited filter-free 3:4 candid mirror selfie of 28yo Chinese woman in sunlit cream walk-in closet wearing unbuttoned oatmeal knit cardigan over pure black front-hook corset 3pc shaping innerwear set.",
+      "visual_mode": "legacy_tryon",
+      "requires_cleavage_motion_blur": true,
+      "cleavage_blur_box": "0.43,0.22,0.58,0.32"
     },
     {
       "id": "lib_002",
@@ -30,7 +33,10 @@
       "last_used_at": "",
       "created_at": "2026-11-29T17:35:00",
       "note": "32岁产后妈妈暖光卧室床尾齐下巴单手扶腰 + 香槟米色蕾丝三件套",
-      "prompt": "Raw unedited filter-free 3:4 candid smartphone photo of 32yo Chinese postpartum mom in warm evening bedroom beside cream bed wearing champagne-beige 3pc lace shaping innerwear set."
+      "prompt": "Raw unedited filter-free 3:4 candid smartphone photo of 32yo Chinese postpartum mom in warm evening bedroom beside cream bed wearing champagne-beige 3pc lace shaping innerwear set.",
+      "visual_mode": "legacy_tryon",
+      "requires_cleavage_motion_blur": true,
+      "cleavage_blur_box": "0.43,0.19,0.60,0.29"
     },
     {
       "id": "lib_003",
@@ -45,7 +51,10 @@
       "last_used_at": "",
       "created_at": "2026-11-29T17:35:00",
       "note": "35岁微胖梨形白纱帘窗边 3/4 半侧身 + 披白亚麻衬衫 + 黑底蓝绿刺绣连体款",
-      "prompt": "Raw unedited filter-free 3:4 candid photo of 35yo curvy Chinese woman by white sheer window curtains wearing unbuttoned white linen shirt over black & teal-blue floral embroidered shaping bodysuit."
+      "prompt": "Raw unedited filter-free 3:4 candid photo of 35yo curvy Chinese woman by white sheer window curtains wearing unbuttoned white linen shirt over black & teal-blue floral embroidered shaping bodysuit.",
+      "visual_mode": "legacy_tryon",
+      "requires_cleavage_motion_blur": true,
+      "cleavage_blur_box": "0.44,0.20,0.60,0.30"
     },
     {
       "id": "lib_004",
@@ -60,7 +69,10 @@
       "last_used_at": "",
       "created_at": "2026-11-29T17:35:00",
       "note": "27岁娇小女生浅杏试衣角藤编篮午后侧光 + 抚平侧比 + 黑底蓝绿提花分体套装",
-      "prompt": "Raw unedited filter-free 3:4 candid photo of 27yo petite Chinese woman in warm beige dressing corner with rattan basket wearing black & teal-blue embroidered 2pc shaping innerwear set."
+      "prompt": "Raw unedited filter-free 3:4 candid photo of 27yo petite Chinese woman in warm beige dressing corner with rattan basket wearing black & teal-blue embroidered 2pc shaping innerwear set.",
+      "visual_mode": "legacy_tryon",
+      "requires_cleavage_motion_blur": true,
+      "cleavage_blur_box": "0.58,0.20,0.71,0.30"
     },
     {
       "id": "lib_005",
@@ -75,7 +87,64 @@
       "last_used_at": "",
       "created_at": "2026-11-29T17:35:01",
       "note": "38岁精致轻熟阳光客厅落地镜自拍 + 披浅白衬衫 + 香槟米色蕾丝三件套",
-      "prompt": "Raw unedited filter-free 3:4 candid mirror selfie of graceful 38yo Chinese woman in sunlit apartment living room with oak floor and plant wearing unbuttoned pale-ivory cotton shirt over champagne-beige 3pc lace shaping innerwear set."
+      "prompt": "Raw unedited filter-free 3:4 candid mirror selfie of graceful 38yo Chinese woman in sunlit apartment living room with oak floor and plant wearing unbuttoned pale-ivory cotton shirt over champagne-beige 3pc lace shaping innerwear set.",
+      "visual_mode": "legacy_tryon",
+      "requires_cleavage_motion_blur": true,
+      "cleavage_blur_box": "0.43,0.20,0.59,0.30"
+    },
+    {
+      "id": "lib_006",
+      "file": "image_library/photos/lib_006_mannequin_atelier_atelier_wood_studio.jpg",
+      "source": "codex_image_generation",
+      "visual_mode": "mannequin_atelier",
+      "requires_cleavage_motion_blur": false,
+      "cleavage_blur_box": "",
+      "garment_style": "black_teal_bodysuit",
+      "model_archetype": "none_no_human",
+      "realshot_scene": "atelier_wood_studio",
+      "photo_style": "soft_overcast_pastel",
+      "pose_angle": "mannequin_34_back",
+      "used_count": 0,
+      "last_used_at": "",
+      "created_at": "2026-12-02T11:53:06",
+      "note": "方案 B · 阳光工作室米色无脸亚麻打版人台 3/4 侧背 + 黑底蓝绿刺绣高背网孔样衣 + 软尺色卡（0 真人皮肤）",
+      "prompt": "方案 B · 阳光工作室米色无脸亚麻打版人台 3/4 侧背 + 黑底蓝绿刺绣高背网孔样衣 + 软尺色卡（0 真人皮肤）"
+    },
+    {
+      "id": "lib_007",
+      "file": "image_library/photos/lib_007_wardrobe_flatlay_walkin_closet_wood.jpg",
+      "source": "codex_image_generation",
+      "visual_mode": "wardrobe_flatlay",
+      "requires_cleavage_motion_blur": false,
+      "cleavage_blur_box": "",
+      "garment_style": "champagne_3pc",
+      "model_archetype": "none_no_human",
+      "realshot_scene": "walkin_closet_wood",
+      "photo_style": "morning_sunbeam_crisp",
+      "pose_angle": "wardrobe_folded_neat",
+      "used_count": 0,
+      "last_used_at": "",
+      "created_at": "2026-12-02T11:53:06",
+      "note": "方案 C · 阳光衣帽间原木衣架真丝衬衫/旗袍/针织裙 + 台面静物香槟内搭（0 真人皮肤）",
+      "prompt": "方案 C · 阳光衣帽间原木衣架真丝衬衫/旗袍/针织裙 + 台面静物香槟内搭（0 真人皮肤）"
+    },
+    {
+      "id": "lib_008",
+      "file": "image_library/photos/lib_008_full_outerwear_ootd_sunny_balcony_curtain.jpg",
+      "source": "codex_image_generation",
+      "visual_mode": "full_outerwear_ootd",
+      "requires_cleavage_motion_blur": false,
+      "cleavage_blur_box": "",
+      "garment_style": "champagne_3pc",
+      "model_archetype": "elegant_mature_38",
+      "realshot_scene": "sunny_balcony_curtain",
+      "photo_style": "iphone_raw_daylight",
+      "pose_angle": "outerwear_medium_full",
+      "used_count": 0,
+      "last_used_at": "",
+      "created_at": "2026-12-02T11:53:06",
+      "note": "方案 D · 客厅白纱窗边完整长袖燕麦修身针织连衣裙头到膝中全景（0 露内衣/0 露肤）",
+      "prompt": "方案 D · 客厅白纱窗边完整长袖燕麦修身针织连衣裙头到膝中全景（0 露内衣/0 露肤）"
     }
   ]
 }

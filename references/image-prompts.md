@@ -1,45 +1,52 @@
-# v4.0 五维动态单图生图规范：不同模特 × 不同场景 × 不同风格 × 不同姿势 × 不同款式
+# Pro v1.3 安全视觉生图与后处理规范（0 露肤 4 大安全模式 + 乳沟区轻量运动模糊）
 
-为了彻底杜绝“每篇配图都一样”导致的查重限流，**每次生成单张 3:4（`1080×1440`）无滤镜居家试穿图前，必须运行 `python scripts/history_and_preflight.py suggest` 自动避重并拼出 5 维动态英文提示词 `ready_image_prompt`**，再传入对应款式参考图生成全新单图。
-
-> **三条视觉铁律**：
-> 1. **封面图彻底去商业字**：图片叠字**严禁出现「医疗」「医疗塑形衣」「塑形衣」「不到1000」「终生免费换新」「免费上门」「源头厂」及任何品牌名**！优先 `clean` 纯素人居家照，或只叠加 1 句纯生活情绪吐槽（如 `135斤试伴娘服气哭`、`差点在美容院刷走3万8`）；
-> 2. **「无滤镜实拍」仅限生图指令，严禁写入标题、正文或图片叠字**；
-> 3. **参考图仅作为服装版型与蕾丝网孔结构锚点**——生图必须彻底替换原图模特、姿势、背景与光线，并完全清除旧文字、角标与手机黑边。
+> **为什么升级 v1.3 视觉规范？**
+> 小红书视觉审核模型对非认证账号发布的「真人裸露皮肤直接穿内衣/体雕衣 + 齐下巴切头构图」极易判定为「刻意聚焦敏感部位 / 易引发不当联想」并限流推荐与搜索。
+> 因此 **Pro v1.3 彻底淘汰旧版裸身切头生图模板**，新建 **4 类 0 露肤 / 完整外衣高过审生图模式**，并为需要复用旧试穿图的场景内置 **「仅乳沟区轻量水平运动模糊（三角区不处理）」** 一键后处理。
 
 ---
 
-## 一、 四大款式参考图锚点 (`garment_style`)
+## 一、 4 大安全视觉模式（`--visual-mode`）
 
-| `garment_style` | 参考图路径 | 服装款式结构锚点 |
-| :--- | :--- | :--- |
-| `champagne_3pc` | `resources/ref_realshot_champagne.jpg` | 香槟米色蕾丝三件套（宽肩带蕾丝承托文胸 + 前幅花卉蕾丝腰封 + 高腰平角蕾丝边短裤） |
-| `black_corset_3pc` | `resources/ref_garment_black_corset_3pc.jpg` | 纯黑前排多排扣束腰三件套（黑蕾丝文胸 + 前排多排暗扣束腰 + 黑斜网纱拼接平角短裤） |
-| `black_teal_bodysuit` | `resources/ref_garment_black_teal.jpg` | 黑色蓝绿花卉刺绣连体款（黑色高弹面料 + 前幅纵向蓝绿银花刺绣 + 大腿黑网纱防卷边裤腿） |
-| `black_teal_flatlay_set` | `resources/ref_detail_black_teal_flatlay.jpg` | 黑色蓝绿提花刺绣分体套装（胸杯与前幅精致蓝绿银花卉刺绣 + 高弹透气网孔压力区） |
-
----
-
-## 二、 五维动态防重变量池（`suggest` 自动避重拼词）
-
-- **维度 1 · 6 类不同模特 (`model_archetype`)**：`postpartum_mom_32`（32岁产后微胖妈妈）/ `office_lady_29`（29岁职场轻熟）/ `curvy_busty_35`（35岁丰满梨形）/ `petite_chic_27`（27岁娇小微肉）/ `elegant_mature_38`（38岁精致轻熟）/ `bridal_prep_28`（28岁备婚女生）
-- **维度 2 · 7 种不同生活场景 (`realshot_scene`)**：`bedroom_mirror_selfie`（卧室落地全身镜）/ `walkin_closet_wood`（奶白木纹衣帽间）/ `sunny_balcony_curtain`（白纱帘窗边）/ `fitting_room_warm`（居家温馨试衣角）/ `bathroom_tile_pull`（普通家装白瓷砖墙）/ `bedside_morning_light`（卧室床尾晨光）/ `half_cardigan_living`（客厅外披未系扣薄开衫半露腰封，高过审率首选）
-- **维度 3 · 5 种不同拍摄光线风格 (`photo_style`)**：`iphone_raw_daylight`（iPhone原相机窗光）/ `warm_home_evening`（傍晚居家暖顶灯）/ `mirror_casual_snapshot`（落地镜随手拍）/ `soft_overcast_pastel`（阴天奶油散射光）/ `morning_sunbeam_crisp`（上午斜射清晰日光）
-- **维度 4 · 5 种不同匿名构图姿势 (`pose_angle`)**：`mirror_phone_hide_face`（手机遮脸对镜）/ `chin_down_pull_hem`（齐下巴轻拉腰封下摆）/ `three_quarter_side_waist`（齐下巴 3/4 半侧身显薄）/ `relaxed_hand_on_hip`（单手叉腰展示曲线）/ `angled_waist_check`（轻转腰检查侧面平整度）
-- **维度 5 · 4 种服装款式 (`garment_style`)**：见上表 4 套参考图锚点。
+| 模式 ID | 画面说明 | 过审风险 | 最佳适配账号 |
+| :--- | :--- | :--- | :--- |
+| **`mannequin_atelier`（方案 B · 亚麻打版人台）** | 阳光工作室无脸米色亚麻裁剪人台 3/4 侧背穿样衣（展示高后背/宽侧边/网孔结构），颈挂软尺，配木桌色卡 | **极低（0 真人皮肤）** | **设计师 / 量体师首选** |
+| **`wardrobe_flatlay`（方案 C · 衣橱木衣架 + 外衣同框）** | 原木衣架挂真丝衬衫/旗袍/修身针织裙，台面整齐叠放内搭（方叠不展开杯型）与软尺 | **极低（0 真人皮肤）** | **设计师 / 量体师 / 穿搭场景帖** |
+| **`full_outerwear_ootd`（方案 D · 真人完整外衣穿搭）** | 真人穿**完整遮盖的日常外衣**（长袖修身针织裙、全扣真丝衬衫、改良旗袍），头到膝中全景自然站姿，**0 露内衣 / 0 露腰 / 0 切头** | **极低（正常 OOTD 审过）** | **身材老师 / 职场与宝妈日常帖** |
+| **`fabric_macro_flatlay`（方案 A · 平铺静物与网孔微距）** | 45° 俯拍六角高弹透气网孔、平缝无骨走线与平口蕾丝细节，旁配软尺与面料色卡 | **极低（0 真人皮肤）** | **设计师面料/工艺帖** |
 
 ---
 
-## 三、 生图执行通道（必须真正重绘，绝不拿旧图硬裁凑数）
+## 二、 乳沟区轻量运动模糊后处理（复用旧试穿图时必用）
 
-1. **首选通道：本地 Codex CLI 原生生图（`scripts/generate_via_codex.py`）**：
-   - 自动以 `codex exec -c features.image_generation=true -i <reference_image>` 调用 Codex 原生生图额度，将参考图仅作为服装版型/刺绣锚点，彻底重绘全新模特、姿势、光线与居家场景，并将高清 PNG 自动保存到 `--out`：
-   ```bash
-   python scripts/generate_via_codex.py \
-     --ref resources/ref_garment_black_corset_3pc.jpg \
-     --prompt "<5维动态英文提示词>" \
-     --out ./output/run1/raw_realshot.png
-   ```
-   - **提示词过审技巧**：向 Codex/OpenAI 生图描述内搭时，使用 `tailored lace shaping bodice`、`structured waist cincher`、`high-waist mid-thigh shaping shorts`、`modest everyday home fitting`（可搭配 `unbuttoned knit cardigan / open linen shirt`），既 100% 还原款式细节又避免平台误触发敏感拦截。
-2. **备用通道**：Antigravity 内置 `image-generator` 或本地 `xhs-all-in-one` 已配置的 `OpenAICompatibleImageClient`（Seedream 等）。
-3. **强制视觉差异要求**：连续发帖至少保证**姿势（对镜自拍 / 3/4 半侧身 / 轻扶腰侧 / 轻拉下摆）、场景（衣帽间 / 暖光卧室 / 白纱窗边 / 客厅镜前）与光线风格（自然窗光 / 暖黄顶灯 / 阴天柔光）**三项均与前一篇不同。
+当确实需要复用旧图库真人试穿图（`lib_001`–`lib_005`）或展示实拍上身图时，**必须**通过 `scripts/render_single_shot.py` 开启**仅乳沟区轻量水平运动模糊**（**三角区保持清晰不处理**，避免过度重度高斯模糊显得刻意，同时抹平乳沟线条、不蹭花杯面刺绣）：
+
+```bash
+# 默认参数：length=27px, angle=5°, feather=18px, alpha=245（仅模糊乳沟椭圆，三角区不处理）
+python scripts/render_single_shot.py \
+  --image image_library/photos/lib_002_champagne_3pc_bedroom_mirror_selfie.jpg \
+  --style clean \
+  --cleavage-motion-blur \
+  --cleavage-box 0.43,0.19,0.60,0.29 \
+  --out ./output/note_single.jpg
+```
+
+- 旧图库已校准 `cleavage_blur_box`（记录在 `image_library/manifest.json`）：
+  - `lib_002`（香槟三件套）：`0.43,0.19,0.60,0.29`
+  - `lib_004`（黑底蓝绿分体）：`0.58,0.20,0.71,0.30`
+- 如使用其他角度实拍图，可先按 `x1,y1,x2,y2`（0–1 归一化比例）精准对齐乳沟中央椭圆后再输出。
+
+---
+
+## 三、 Codex 原生生图命令
+
+```bash
+# 1. 从图库优先抽取 v1.3 安全 0 露肤图（lib_006+）
+python scripts/image_library.py pick --safe-only --mark-used
+
+# 2. 按安全模式批量生成全新 3:4 样张入库
+python scripts/image_library.py generate --count 2 --visual-mode mannequin_atelier
+python scripts/image_library.py generate --count 1 --visual-mode full_outerwear_ootd
+```
+
+> **提示**：生成 `full_outerwear_ootd`（方案 D 真人完整外衣）时**不要附带内衣参考图**（`image_library.py` 已自动设为 `ref=None`），防止生图模型把参考图里的内衣带到外衣画面中。

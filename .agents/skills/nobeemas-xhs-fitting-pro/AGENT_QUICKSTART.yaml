@@ -1,0 +1,142 @@
+schema_version: "1.2"
+document_purpose: "Machine-readable quickstart & handoff manifest for AI agents starting a fresh conversation."
+updated_at: "2026-12-01"
+
+repository:
+  github_url: "https://github.com/orikami048/nobeemas-xhs-fitting-skill"
+  visibility: "PUBLIC"
+  local_repo_path: "C:/Users/kami/.gemini/antigravity/scratch/nobeemas-xhs-fitting-skill"
+  recommended_branch: "pro-skill"
+  branches:
+    pro-skill:
+      version: "v1.2"
+      global_skill_name: "nobeemas-xhs-fitting-pro"
+      project_skill_path: "C:/Users/kami/.gemini/antigravity/scratch/nobeemas-xhs-fitting-skill/.agents/skills/nobeemas-xhs-fitting-pro"
+      role: "Primary active Pro branch: multi-persona female body-sculpting (体雕/体雕衣) advisor across 3 account personas (量体师/设计师/身材老师), 24 expanded randomized topics (NOT limited to 背夹款 vs 腰夹款), 10 dimensions, 5 randomized writing formats, and flexible budget philosophy."
+    main:
+      version: "v5.1"
+      global_skill_name: "nobeemas-xhs-fitting"
+      project_skill_path: "C:/Users/kami/.gemini/antigravity/scratch/nobeemas-xhs-fitting-skill/.agents/skills/nobeemas-xhs-fitting"
+      role: "General compliant advisor guide branch with 9-category 139-title bank and 3 mandatory anchors."
+
+local_environment:
+  os: "Windows"
+  xhs_platform_root: "D:/projects/xhs-all-in-one"
+  xhs_launcher: "D:/projects/xhs-all-in-one/start_xhs.bat"
+  xhs_venv_python: "D:/projects/xhs-all-in-one/venv/Scripts/python.exe"
+  xhs_sqlite_db: "D:/projects/xhs-all-in-one/data/spider_xhs.db"
+  xhs_media_storage: "D:/projects/xhs-all-in-one/backend/app/storage/media"
+  xhs_active_creator_account_query: "platform='xhs' AND sub_type='creator' AND status='active'"
+  codex_cli:
+    command: "codex"
+    version_tested: "0.166.0"
+    native_image_gen_flag: "-c features.image_generation=true"
+    generated_images_dir: "C:/Users/kami/.codex/generated_images"
+
+core_rules_pro_v1_2:
+  target_audience: "Female users only (女性用户)"
+  scope: "Nationwide organic traffic (全国自然流, location must be empty/None, NO city names)"
+  wide_topic_policy: "DO NOT restrict every post to '背夹款 vs 腰夹款'. Draw randomly from the expanded 24-topic pool covering sizing/measurements, split vs one-piece, high-waist shaping shorts anti-roll, bra side-panel/cup fit, breathable mesh & flat seams, dress/qipao invisible pairing, wearing tension myths & adjustment techniques, care/washing longevity, postpartum gentle recovery, office sitting, housewife daily comfort, flexible budget, AND back_clip/waist_clip as just one slice."
+  three_account_personas:
+    - id: "measurer"
+      cn: "量体师"
+      voice: "Data-driven, pragmatic measuring-tape authority (下胸围/腰节线/腰臀差/胸底盘/腰长/大腿根围), dismantling 'buying generic sizes by weight'."
+      topic_count: 8
+    - id: "designer"
+      cn: "设计师"
+      voice: "Pattern-making, seam/anti-roll construction, breathable hexagonal mesh craft, invisible outer-dress pairing, care longevity, and transparent material cost breakdown."
+      topic_count: 8
+    - id: "body_coach"
+      cn: "身材老师"
+      voice: "Warm, anxiety-free daily posture & wearing companion (office sitting, parenting/housework, tightness myths, wearing/adjusting order, long-term stick-with-it habits)."
+      topic_count: 8
+  ten_dimensions:
+    - "by_body_type: 体型与围度选款"
+    - "by_fabric: 面料舒适度与透气防卷"
+    - "by_budget: 弹性经济条件（丰俭由人，效果跟价格无直接关系）"
+    - "by_scene: 女性高频穿搭场景（旗袍/修身针织裙/真丝衬衫/礼服/聚餐）"
+    - "by_occupation_sitting: 久坐8小时上班族/伏案/开车"
+    - "by_housewife: 全职家庭主妇/居家带娃做家务"
+    - "by_sizing_fit: 量体配码与尺码避坑（软尺自测/分码/空杯跑杯/卡胯）"
+    - "by_craft_care: 打版结构与洗护保型（平缝走线/防卷剪裁/手洗保型）"
+    - "by_wearing_habits: 穿戴误区与体态习惯（松紧度/拨调手法/产后温和恢复）"
+    - "by_garment_types: 多元单品与组合（文胸/平角裤/连体vs分体/背夹/腰夹）"
+  five_randomized_writing_formats:
+    - "direct_verdict: 3 natural conversational paragraphs, NO numbered 1-2-3 list"
+    - "qa_myth_buster: 2 concise Q&A pairs (问/答)"
+    - "two_column_decision: 2 blocks (👉 适合/强推...)"
+    - "advisor_notes: warm natural daily observation matching current persona voice"
+    - "checklist_3tips: concise 2-3 tips without repeating boilerplate"
+  anti_template_variety:
+    - "NEVER force every post into '背夹款 vs 腰夹款'."
+    - "NEVER force the same 1-2-3 skeleton across consecutive posts."
+    - "NEVER repeat hardcoded price templates like '单件200-300/三件套1000左右' in every article."
+    - "Naturally weave 1-2 insights per post (comfort non-itchy / 1-on-1 teacher guidance / flexible budget)."
+  strict_prohibitions:
+    anti_fake_buyer_redline: "NEVER pretend to be a buyer, fabricate salon visits, tell before/after miracle stories, or ask '姐妹帮选/求推荐' (triggers Xiaohongshu '隐藏卖家/不规范商业营销' throttle). Always write from an open, objective professional persona perspective."
+    no_brand_names: ["璐比玛斯", "nobeemas"]
+    no_off_target_categories: ["西服", "西装"]
+    no_photo_meta_words_in_copy_or_overlay: ["无滤镜实拍", "素颜实拍", "无滤镜", "实拍"]
+    no_medical_or_efficacy_claims: ["医疗", "医用", "医美", "疗程", "燃脂", "移脂", "脂肪", "丰胸", "根治", "治疗", "立瘦"]
+    no_ad_law_extremes: ["最强", "最好", "最高", "最顶", "最划算", "第一名", "顶级", "绝对", "完美", "彻底", "100%"]
+    no_diversion_or_bait: ["扣1", "评论区留", "点赞", "收藏", "免费送", "免费领", "私信我", "微信", "vx", "加我"]
+    no_comment_or_dm_scripts: "Do NOT generate comment Q&A scripts or DM playbooks (explicitly removed by user)."
+  formatting_limits:
+    title_max_chars: 20
+    body_sweet_spot_chars: "200-340"
+    body_hard_max_chars: 400
+    images_per_post: 1
+    image_resolution: "1080x1440 (3:4)"
+    default_overlay_style: "clean (no text overlay on image; NEVER put medical/price/brand words on image)"
+
+verified_xhs_topics:
+  core: ["体雕", "体雕衣", "背夹", "腰夹"]
+  scenarios_and_body: ["旗袍穿搭", "修身连衣裙", "职场穿搭", "全职妈妈", "宝妈穿搭", "产后穿搭", "久坐", "梨形身材穿搭", "微胖穿搭", "显瘦内搭", "收腹内搭", "内衣分享", "副乳", "大胸显瘦"]
+
+image_generation_and_library:
+  library_dir: "image_library/photos/"
+  manifest: "image_library/manifest.json"
+  seed_photos_count: 5
+  garment_references:
+    - "resources/ref_realshot_champagne.jpg"
+    - "resources/ref_garment_black_corset_3pc.jpg"
+    - "resources/ref_garment_black_teal.jpg"
+    - "resources/ref_detail_black_teal_flatlay.jpg"
+  primary_generator: "scripts/generate_via_codex.py (calls local Codex CLI native image_generation; parallel-safe)"
+  batch_library_manager: "scripts/image_library.py"
+  note_on_antigravity_image_gen: "If built-in Antigravity image-generator hits HTTP 429 quota, use scripts/generate_via_codex.py or scripts/image_library.py generate --count N."
+
+quickstart_commands:
+  step_1_suggest_random:
+    cmd: "python scripts/history_and_preflight.py suggest"
+    by_persona: "python scripts/history_and_preflight.py suggest --persona measurer  # or designer | body_coach"
+    strict_persona: "python scripts/history_and_preflight.py suggest --persona designer --strict-persona-pool"
+  step_2_audit_with_live_topics:
+    cmd: '& "D:\projects\xhs-all-in-one\venv\Scripts\python.exe" scripts/history_and_preflight.py audit --draft output/draft.json --check-topics'
+  step_3a_pick_existing_library_photo:
+    cmd: "python scripts/image_library.py pick --mark-used"
+  step_3b_generate_new_codex_photos:
+    cmd: "python scripts/image_library.py generate --count 3"
+  step_4_finish_single_photo:
+    cmd: "python scripts/render_single_shot.py --image <raw_img> --style clean --out output/note_single.jpg"
+  step_5_publish_via_xhs_all_in_one:
+    python_executable: "D:/projects/xhs-all-in-one/venv/Scripts/python.exe"
+    media_copy_target: "D:/projects/xhs-all-in-one/backend/app/storage/media/<unique_name>.jpg"
+    api_function: "backend.app.api.publish.create_direct_publish_job"
+    payload_fields:
+      title: "<draft.title>"
+      body: "<draft.body>"
+      topics: "<draft.topics>"
+      location: null
+      is_private: false
+      asset_paths: ["D:/projects/xhs-all-in-one/backend/app/storage/media/<unique_name>.jpg"]
+      auto_publish: true
+      skip_compliance: false
+    verify_call: "XhsCreatorApiAdapter(cookies)._api().get_posted_notes_page()"
+  step_6_record_history:
+    cmd: "python scripts/history_and_preflight.py record --persona <measurer|designer|body_coach> --topic-id <tid> --pro-dimension <dim> --writing-format <fmt> --anchor-focus <focus> --garment-style <g> --model-archetype <m> --realshot-scene <sc> --photo-style <st> --pose-angle <po> --overlay-style clean --title <title> --body-len <len> --note-id <note_id>"
+
+approved_samples_v1_2:
+  measurer_example: "examples/demo-v12-measurer-pear-sizing.json"
+  designer_example: "examples/demo-v12-designer-fabric-seams.json"
+  body_coach_example: "examples/demo-v12-body-coach-wear-myths.json"

@@ -1,28 +1,27 @@
-# 女性体雕多账号随机顾问 Pro Skill v1.2（`pro-skill` 分支）
+# 女性体雕多账号随机顾问 Pro Skill v1.3（`pro-skill` 分支 · 图文双防敏感版）
 
-> 🤖 **AI Agent / 新对话快速上手（Machine-Readable YAML）**：直接读取仓库根目录的 [AGENT_QUICKSTART.yaml](./AGENT_QUICKSTART.yaml) 即可秒懂分支结构、3 大账号定位、24 主题宽随机池、本地 `xhs-all-in-one` 路径、Codex 图片库命令与过检样板。
+> 🤖 **AI Agent / 新对话快速上手（Machine-Readable YAML）**：直接读取仓库根目录的 [AGENT_QUICKSTART.yaml](./AGENT_QUICKSTART.yaml) 即可秒懂分支结构、v1.3 文案脱敏硬拦截、4 大 0 露肤安全视觉模式、乳沟区轻量运动模糊命令与过检样板。
 
-面向女性用户的 **多账号随机内容体雕专业顾问分支**（v1.2 全面放开“仅限背夹款 vs 腰夹款”的限制），围绕 **3 大账号定位 × 24 个细分主题 × 5 种随机版式** 输出差异化、高信任、零模板味的小红书干货：
+面向女性用户的 **多账号防敏感随机内容体雕专业顾问分支**（**v1.3** 针对小红书「易引发不当联想」图文联合审核做双重加固）：
 
-1. **量体师 (`--persona measurer`)**：软尺数据感——腰臀差分码配平角裤、居家自测3围、大胸空杯跑杯排查、副乳与底围/侧比、产后上腹围防顶胃、腰长选连体/分体、腿围与假胯宽等；
-2. **设计师 (`--persona designer`)**：打版与面料工艺视角——内衬无骨走线防刺人、平角裤/腰头防卷剪裁、六角高弹网孔透气度、文胸宽侧比/U型背力学、真丝/旗袍防透印、洗护保型与价位成本拆解等；
-3. **身材老师 (`--persona body_coach`)**：温柔陪伴与作息视角——“越紧穿越久越管用”误区纠偏、穿戴拨调顺序、久坐8小时不顶胃、全职妈妈带娃无束缚、产后温和恢复、春夏防吃灰与社交穿搭等。
-
-> 仍 100% 坚守：**女性受众（无西服/西装）**、**弹性经济观（效果与价格无直接关系，丰俭由人）**、**严禁伪装买家/品牌名/医疗词/极限词/导流词**、**单张 3:4 居家无字图**。
+1. **文案反敏感脱敏硬拦截**：`audit` 自动拦截 `大胸 / 丰满 / 乳沟 / 副乳 / 软肉 / 肉肉 / 赘肉 / 厚肉 / 空杯 / 压胸 / 跑杯 / 胸底盘 / 卡裆 / 大腿根 / 臀线 / 拨肉` 与高危话题 `#大胸显瘦` `#副乳`，全量改用服装工程与体态安全词；
+2. **图片双重安全机制**：
+   - **默认 4 大 0 露肤安全视觉模式**：`mannequin_atelier`（亚麻打版人台）/ `wardrobe_flatlay`（衣橱挂拍叠放）/ `full_outerwear_ootd`（真人完整外衣中全景）/ `fabric_macro_flatlay`（面料微距）；
+   - **旧试穿图乳沟区轻量运动模糊**：`render_single_shot.py --cleavage-motion-blur` 仅对乳沟椭圆做轻量水平运动模糊（`length=27, angle=5°`），**三角区保持清晰不处理**；
+3. **3 大账号定位 × 24 脱敏随机主题 × 5 种随机版式**：`measurer`（量体师）/ `designer`（设计师）/ `body_coach`（身材老师），完全放开“仅限背夹 vs 腰夹”限制，坚守女性受众、弹性经济观与 100 分合规。
 
 ## 快速命令
 
 ```bash
-# 1. 全随机或按账号定位抽签（人设 × 24主题宽池 × 5版式 × 5锚点 × 5维动态图）
-python scripts/history_and_preflight.py suggest
+# 1. 按账号定位随机抽签（人设 × 24脱敏主题 × 5版式 × 0露肤安全生图提示词）
 python scripts/history_and_preflight.py suggest --persona measurer
 python scripts/history_and_preflight.py suggest --persona designer
 python scripts/history_and_preflight.py suggest --persona body_coach
 
-# 2. 自动化预检（宽主题相关性 + 禁西服/品牌/医疗 + 防伪装买家 + 100分合规 + 实时话题）
-python scripts/history_and_preflight.py audit --draft examples/demo-v12-measurer-pear-sizing.json --check-topics
+# 2. v1.3 自动化预检（含反不当联想敏感词硬拦截 + 100分合规 + 实时话题）
+python scripts/history_and_preflight.py audit --draft examples/demo-v12-designer-fabric-seams.json --check-topics
 
-# 3. 从 Codex 5 维图片库取图或批量扩库
-python scripts/image_library.py pick --mark-used
-python scripts/image_library.py generate --count 3
+# 3. 优先取 v1.3 安全图库照片，或对旧试穿图加乳沟区轻量运动模糊
+python scripts/image_library.py pick --safe-only --mark-used
+python scripts/render_single_shot.py --image image_library/photos/lib_002_champagne_3pc_bedroom_mirror_selfie.jpg --style clean --cleavage-motion-blur --cleavage-box 0.43,0.19,0.60,0.29 --out output/note_single.jpg
 ```
