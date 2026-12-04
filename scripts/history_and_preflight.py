@@ -8,7 +8,7 @@ Upgrades in v1.4 (Real-Person 5D Try-On + Mandatory Cleavage-Only Light Motion B
       (6 realistic Chinese female models x 6 lived-in home scenes x 5 candid phone lighting styles
       x 5 modest anonymous poses x 4 garment reference sets), paired with automatic/mandatory
       CLEAVAGE-ONLY LIGHT MOTION BLUR (`render_single_shot.py --cleavage-motion-blur --pose-preset <pose>`,
-      length=27, angle=5°, feather=18 — strictly leaves the lower pelvic triangle sharp & untouched!).
+      length=41, angle=5°, feather=20, alpha=252 — strictly leaves the lower pelvic triangle sharp & untouched!).
   - Keeps optional non-tryon safe modes (`mannequin_atelier`, `wardrobe_flatlay`, `full_outerwear_ootd`,
     `fabric_macro_flatlay`) selectable via `--visual-mode`.
   - Preserves 100% of v1.3 Anti-Suggestive Copywriting Redlines (`SUGGESTIVE_BODY_REGEX` +
@@ -428,67 +428,80 @@ GARMENT_SPECS: dict[str, dict[str, str]] = {
 
 MODEL_SPECS: dict[str, dict[str, str]] = {
     "postpartum_mom_32": {
-        "cn": "32岁全职宝妈真实日常体型中国女性（162cm/57kg，松散低马尾，自然日常肤感）",
+        "cn": "32岁自律瑜伽产后极佳身材中国女性（166cm/48kg，直角肩精致锁骨、纤细紧致手臂、小蛮腰与流畅沙漏腰臀比、修长紧致大腿）",
         "en": (
-            "a 32-year-old Chinese postpartum mother with a realistic everyday slightly curvy figure "
-            "(162cm, 57kg, soft natural shoulders and arms, loose low ponytail), natural everyday skin texture"
+            "a fit 32-year-old Chinese woman with an enviable sculpted hourglass figure "
+            "(166cm, 48kg, delicate straight shoulders, defined collarbones, slender toned arms, "
+            "narrow cinched waist, flat toned abdomen, smooth shapely rounded hips, and slender straight toned thighs), "
+            "authentic natural skin texture"
         ),
         "outerwear_en": (
-            "a warm 32-year-old Chinese mother with a soft low ponytail, FULLY AND MODESTLY DRESSED in a complete "
+            "a warm fit 32-year-old Chinese mother with a soft low ponytail, FULLY AND MODESTLY DRESSED in a complete "
             "opaque warm-oatmeal crew-neck long-sleeve fitted fine-knit midi dress reaching below the knees"
         ),
     },
     "office_lady_29": {
-        "cn": "29岁职场轻熟中国女性（166cm/53kg，锁骨发，干练修长日常身形）",
+        "cn": "29岁高挑健身职场模特身材中国女性（170cm/50kg，直角肩锁骨、纤细手臂、极细蜂腰与饱满流畅翘臀曲线、笔直修长美腿）",
         "en": (
-            "a 29-year-old Chinese office woman with a realistic slender-but-normal everyday figure "
-            "(166cm, 53kg, shoulder-length dark brown hair), authentic natural skin tone"
+            "a tall, fit 29-year-old Chinese woman with a graceful model-proportioned hourglass silhouette "
+            "(170cm, 50kg, crisp straight shoulders, delicate collarbones, slender toned arms, "
+            "sharply defined slim waist, flat taut tummy, smooth shapely hip curve, and long slender toned thighs), "
+            "authentic natural skin tone"
         ),
         "outerwear_en": (
-            "a poised 29-year-old Chinese office woman with shoulder-length dark brown hair, FULLY AND MODESTLY DRESSED "
+            "a poised fit 29-year-old Chinese office woman with shoulder-length dark brown hair, FULLY AND MODESTLY DRESSED "
             "in a fully buttoned ivory long-sleeve silk blouse tucked cleanly into a tailored high-waist camel midi skirt"
         ),
     },
     "curvy_pear_35": {
-        "cn": "35岁真实梨形身材中国女性（160cm/59kg，自然日常曲线，盘发）",
+        "cn": "35岁黄金腰臀比自律轻熟沙漏身材中国女性（167cm/50kg，纤瘦肩臂、极致纤细腰身、饱满紧致曲线胯臀、匀称修长紧致大腿）",
         "en": (
-            "a 35-year-old Chinese woman with a realistic everyday pear-shaped figure "
-            "(160cm, 59kg, natural curves neatly contoured by the shaping innerwear, hair pinned up casually)"
+            "a fit 35-year-old Chinese woman with a striking high-contrast sculpted hourglass figure "
+            "(167cm, 50kg, narrow graceful shoulders, defined collarbones, slender toned arms, "
+            "tiny cinched waist, flat toned midsection, shapely lifted rounded hip curve, and firm slender thighs), "
+            "authentic natural skin texture"
         ),
         "outerwear_en": (
-            "a graceful 35-year-old Chinese woman with hair pinned up neatly, FULLY AND MODESTLY DRESSED in a complete "
+            "a graceful fit 35-year-old Chinese woman with hair pinned up neatly, FULLY AND MODESTLY DRESSED in a complete "
             "opaque sage-green tailored modern qipao midi dress with modest mandarin collar and three-quarter sleeves"
         ),
     },
     "petite_chic_27": {
-        "cn": "27岁娇小微肉中国女性（157cm/49kg，直发，小基数凸显腰臀比例）",
+        "cn": "27岁精致小骨架黄金比例中国女性（163cm/45kg，精致锁骨直角肩、极细小蛮腰、饱满柔和臀线、纤细紧致大腿）",
         "en": (
-            "a 27-year-old petite Chinese woman (157cm, 49kg, straight black hair resting over one shoulder) "
-            "showing clean waist-to-hip proportion"
+            "a slender 27-year-old Chinese woman with refined petite-model hourglass proportions "
+            "(163cm, 45kg, delicate narrow shoulders, defined collarbones, slim toned arms, "
+            "ultra-trim cinched waist, flat toned tummy, graceful rounded hip proportion, and slender straight thighs), "
+            "authentic natural skin texture"
         ),
         "outerwear_en": (
-            "a 27-year-old petite Chinese woman with straight black hair, FULLY AND MODESTLY DRESSED in a fitted "
+            "a slender 27-year-old petite Chinese woman with straight black hair, FULLY AND MODESTLY DRESSED in a fitted "
             "cream-beige crew-neck long-sleeve knit top paired with tailored high-waist warm-taupe trousers"
         ),
     },
     "elegant_mature_38": {
-        "cn": "38岁精致轻熟女性（165cm/55kg，优雅低丸子头+极简细锁骨链，肩背挺拔）",
+        "cn": "38岁长期普拉提优雅紧致身材中国女性（168cm/49kg，挺拔直角肩+极简细锁骨链、纤细修长手臂、紧致小蛮腰与流畅S曲线）",
         "en": (
-            "a graceful 38-year-old Chinese woman (165cm, 55kg, neat low bun, thin minimalist gold chain "
-            "around her collarbone, upright poised posture)"
+            "a poised, Pilates-toned 38-year-old Chinese woman with an enviable slender hourglass figure "
+            "(168cm, 49kg, upright straight shoulders, thin minimalist gold chain around her collarbone, "
+            "slender sculpted arms, trim cinched waist, flat toned stomach, smooth graceful hip contour, "
+            "and long toned thighs), authentic natural skin texture"
         ),
         "outerwear_en": (
-            "a graceful 38-year-old Chinese woman with a neat low bun, FULLY AND MODESTLY DRESSED in an opaque "
+            "a graceful fit 38-year-old Chinese woman with a neat low bun, FULLY AND MODESTLY DRESSED in an opaque "
             "warm-taupe long-sleeve crew-neck fitted ribbed-knit midi dress holding a ceramic mug casually"
         ),
     },
     "bridal_prep_28": {
-        "cn": "28岁轻熟女生（164cm/52kg，温柔半扎长发，清透自然肤色）",
+        "cn": "28岁备婚纤细紧致模特身材中国女性（169cm/48kg，清透自然肤色、精致锁骨、纤瘦手臂、巴掌腰与饱满沙漏曲线、笔直纤细双腿）",
         "en": (
-            "a 28-year-old Chinese woman (164cm, 52kg, soft half-up dark hair, natural warm skin tone)"
+            "a fit 28-year-old Chinese woman with a sculpted model-like hourglass figure "
+            "(169cm, 48kg, delicate collarbones and straight shoulders, slender toned arms, "
+            "very narrow cinched waist, flat smooth abdomen, graceful shapely hip curve, "
+            "and slender straight toned thighs), natural clear warm skin tone"
         ),
         "outerwear_en": (
-            "a 28-year-old Chinese woman with soft half-up dark hair, FULLY AND MODESTLY DRESSED in a modest "
+            "a graceful fit 28-year-old Chinese woman with soft half-up dark hair, FULLY AND MODESTLY DRESSED in a modest "
             "pale-apricot long-sleeve fitted tea-length dress with clean smooth tailoring"
         ),
     },
@@ -556,10 +569,10 @@ PHOTO_STYLE_SPECS: dict[str, dict[str, str]] = {
         ),
     },
     "mirror_casual_snapshot": {
-        "cn": "落地镜日常随手拍（略带镜面自然微反光与生活环境纵深）",
+        "cn": "落地镜日常随手拍（仅拍脖子以下至大腿中下段，带镜面自然微反光与生活环境纵深）",
         "en": (
-            "casual handheld mirror selfie taken on a smartphone, faint authentic mirror depth and "
-            "everyday room ambiance, slightly imperfect spontaneous composition, zero commercial polish"
+            "casual smartphone torso-to-thighs mirror snapshot strictly cropped below the neck (phone out of frame, "
+            "faint authentic mirror depth and everyday room ambiance, natural spontaneous composition, zero commercial polish)"
         ),
     },
     "soft_overcast_pastel": {
@@ -579,45 +592,55 @@ PHOTO_STYLE_SPECS: dict[str, dict[str, str]] = {
 }
 
 POSE_SPECS: dict[str, dict[str, str]] = {
-    "mirror_phone_hide_face": {
-        "cn": "手持素色手机遮脸对镜正面站立，另一手轻搭腰侧展示收腰线条",
+    "neck_down_mirror_waist": {
+        "cn": "脖子以下（锁骨至大腿中下段）对镜正面站立，绝不露颈部以上，单手轻搭纤腰展示沙漏收腰曲线",
         "en": (
-            "holding a plain minimalist smartphone in front of her face to take a mirror selfie "
-            "(face naturally obscured by the phone), other hand resting lightly on her sculpted waist"
+            "STRICTLY cropped cleanly at the base of the neck / collarbone line (ZERO head, ZERO face, ZERO chin, "
+            "ZERO jawline, ZERO hair, ZERO phone near face), framing from collarbones/shoulders down to mid-thigh/upper knees; "
+            "standing gracefully upright facing a mirror with one slender hand resting lightly on her narrow cinched waist "
+            "to highlight the sculpted hourglass curve"
         ),
-        "cleavage_box": "0.43,0.21,0.59,0.31",
+        "cleavage_box": "0.44,0.09,0.60,0.20",
     },
-    "chin_down_pull_hem": {
-        "cn": "齐下巴匿名正面站立，双手自然轻拉腰夹下摆整理，展示平整贴合不卷边",
+    "neck_down_pull_hem": {
+        "cn": "脖子以下（锁骨至大腿中下段）正面优雅站立，双手自然轻理腰夹下摆，展现纤细小蛮腰与服帖不卷边",
         "en": (
-            "cropped cleanly from the chin/lower lips down (anonymous, no full face), standing naturally "
-            "facing forward while both hands gently smooth the bottom hem of the waist cincher"
+            "STRICTLY cropped cleanly at the base of the neck / collarbone line (ZERO head, ZERO face, ZERO chin, "
+            "ZERO jawline, ZERO hair), framing from collarbones/shoulders down to mid-thigh/upper knees; "
+            "standing upright facing forward while both slender hands gently smooth the bottom hem of the waist cincher "
+            "to showcase the tiny cinched waist and sleek flat fit"
         ),
-        "cleavage_box": "0.43,0.19,0.60,0.29",
+        "cleavage_box": "0.44,0.08,0.60,0.19",
     },
     "three_quarter_side_waist": {
-        "cn": "齐下巴 3/4 半侧身站姿，直观展现平坦腰腹、加宽侧边与薄背效果",
+        "cn": "脖子以下（锁骨至大腿中下段）3/4 优雅半侧身站姿，突出平坦紧致小腹、纤细手臂与沙漏腰臀曲线",
         "en": (
-            "cropped cleanly below the chin (anonymous), modest 3/4 slight-side upright stance clearly "
-            "showing the flattened tummy, smoothed underarm side panel, and slimmed upper back"
+            "STRICTLY cropped cleanly at the base of the neck / collarbone line (ZERO head, ZERO face, ZERO chin, "
+            "ZERO jawline, ZERO hair), framing from collarbones/shoulders down to mid-thigh/upper knees; "
+            "graceful 3/4 slight-side upright stance clearly showing the flat toned tummy, narrow cinched waist, "
+            "slender toned arms, and smooth lifted hip silhouette"
         ),
-        "cleavage_box": "0.44,0.20,0.60,0.30",
+        "cleavage_box": "0.45,0.09,0.61,0.20",
     },
     "relaxed_hand_on_hip": {
-        "cn": "颈部以下自然正面微侧，单手轻叉腰展示顺滑腰臀比例",
+        "cn": "脖子以下（锁骨至大腿中下段）正面微侧，单手轻叉纤腰突出精致直角肩锁骨与迷人沙漏腰臀比",
         "en": (
-            "cropped cleanly from the chin down (anonymous), relaxed natural upright posture angled "
-            "slightly with one hand casually resting on her hip to show smooth waist-to-hip shaping"
+            "STRICTLY cropped cleanly at the base of the neck / collarbone line (ZERO head, ZERO face, ZERO chin, "
+            "ZERO jawline, ZERO hair), framing from collarbones/shoulders down to mid-thigh/upper knees; "
+            "poised natural upright posture angled slightly with one slender hand resting lightly on her hip "
+            "to emphasize the sculpted hourglass waist-to-hip proportion"
         ),
-        "cleavage_box": "0.43,0.19,0.60,0.29",
+        "cleavage_box": "0.45,0.08,0.60,0.19",
     },
     "angled_waist_check": {
-        "cn": "齐下巴轻扭腰检查侧面平整度，手指轻抚腰侧面料",
+        "cn": "脖子以下（锁骨至大腿中下段）轻转身微扭腰，手指轻抚腰侧面料展示纤瘦腰线与流畅曲线",
         "en": (
-            "cropped cleanly below the chin (anonymous), standing casually with a gentle slight torso "
-            "turn as one hand lightly touches the side panel to check smoothness"
+            "STRICTLY cropped cleanly at the base of the neck / collarbone line (ZERO head, ZERO face, ZERO chin, "
+            "ZERO jawline, ZERO hair), framing from collarbones/shoulders down to mid-thigh/upper knees; "
+            "standing gracefully with a gentle torso turn as one slender hand lightly touches the side waist panel "
+            "to showcase the sleek contoured silhouette"
         ),
-        "cleavage_box": "0.52,0.20,0.68,0.30",
+        "cleavage_box": "0.49,0.09,0.65,0.20",
     },
 }
 
@@ -752,14 +775,21 @@ def build_dynamic_prompt(
             f"Use the provided reference image ONLY for the exact garment construction and lace/mesh details, "
             f"completely replacing the original person, pose, lighting, and background (remove all existing text, "
             f"badges, or studio backdrop). "
+            f"HARD FRAMING RULE — NOTHING ABOVE THE NECK: The top edge of this 3:4 vertical photograph MUST cut "
+            f"cleanly at the base of the neck / collarbone line so ONLY the body from collarbones/shoulders down "
+            f"to mid-thigh/upper knees is visible (STRICTLY headless: ZERO head, ZERO face, ZERO chin, ZERO jawline, "
+            f"ZERO mouth, ZERO upper neck, ZERO hair or ponytail in frame). "
             f"Raw, unedited, filter-free 3:4 vertical candid home try-on photograph of {m['en']}, "
             f"wearing the {g['en']}. "
-            f"Pose & framing: {po['en']}, modest natural everyday upright fitting posture (non-suggestive, conservative neckline coverage). "
+            f"Pose & framing: {po['en']}, poised graceful upright fitting posture showcasing a sleek sculpted "
+            f"hourglass waist-to-hip figure (modest natural everyday try-on, non-suggestive, conservative neckline coverage). "
             f"Setting: {sc['en']}. "
             f"Photography & lighting style: {st['en']}. "
-            f"CRITICAL NEGATIVES: NO deep cleavage focus, NO suggestive pose, NO text, NO brand name, NO logo, "
-            f"NO Chinese characters, NO English letters, NO '1/5' or '3/3' badge, NO studio backdrop, "
-            f"NO airbrushed plastic AI skin, NO beauty filter, NO white borders, NO phone UI bars."
+            f"CRITICAL NEGATIVES: NO head, NO face, NO chin, NO jawline, NO mouth, NO lips, NO ears, NO hair, "
+            f"NO ponytail, NO upper neck above collarbones, NO phone held near face, NO thick or heavy arms/thighs/waist, "
+            f"NO deep cleavage focus, NO suggestive pose, NO text, NO brand name, NO logo, NO Chinese characters, "
+            f"NO English letters, NO '1/5' or '3/3' badge, NO studio backdrop, NO airbrushed plastic AI skin, "
+            f"NO beauty filter, NO white borders, NO phone UI bars."
         )
     if visual_mode == "mannequin_atelier":
         return (
@@ -869,9 +899,9 @@ def cmd_suggest(args: argparse.Namespace) -> None:
     photo_style = pick_fresh(list(PHOTO_STYLE_SPECS.keys()), [x.get("photo_style", "") for x in recent_ledger[-4:]])
 
     if scene == "bedroom_mirror_selfie" or photo_style == "mirror_casual_snapshot":
-        pose = "mirror_phone_hide_face"
+        pose = "neck_down_mirror_waist"
     else:
-        non_mirror_poses = [p for p in POSE_SPECS.keys() if p != "mirror_phone_hide_face"]
+        non_mirror_poses = [p for p in POSE_SPECS.keys() if p != "neck_down_mirror_waist"]
         pose = pick_fresh(non_mirror_poses, [x.get("pose_angle", "") for x in recent_ledger[-4:]])
 
     overlay = "clean"
@@ -926,7 +956,7 @@ def cmd_suggest(args: argparse.Namespace) -> None:
             "post_process_cmd_hint": post_cmd,
         },
         "v14_rules": {
-            "real_person_with_cleavage_motion_blur": "生图默认采用 5 维真人居家试穿实拍，出图后必须通过 render_single_shot.py --cleavage-motion-blur 仅对乳沟区做轻量水平运动模糊（length=27, angle=5°, feather=18），下腹三角区保持 100% 清晰不模糊！",
+            "real_person_with_cleavage_motion_blur": "生图默认采用 5 维真人居家试穿实拍（严格脖子以下无头无脸 + 好身材比例），出图后必须通过 render_single_shot.py --cleavage-motion-blur 仅对乳沟区做适度增强的水平运动模糊（length=41, angle=5°, feather=20, alpha=252），下腹三角区保持 100% 清晰不模糊！",
             "no_suggestive_body_words": "严禁出现：大胸/丰满/乳沟/副乳/软肉/肉肉/赘肉/厚肉/空杯/压胸/跑杯/胸底盘/胸部/卡裆/大腿根/臀线/拨肉，及话题 #大胸显瘦 #副乳",
             "safe_replacements": "用服装工程/体态词替代：上身偏厚实、腋下侧边线条、后背轮廓、上身承托移位、下围贴合度、下摆上滑、裤口紧绷、整理贴合",
             "wide_topics": "不再局限于背夹款 vs 腰夹款，按当前账号定位与抽中主题自由展开",

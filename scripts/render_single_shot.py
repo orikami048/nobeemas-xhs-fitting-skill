@@ -4,8 +4,8 @@ Xiaohongshu Pro v1.4 Single-Photo Finisher (1080x1440) with Cleavage-Only Light 
 
 Default workflow for Pro v1.4 real-person try-on photos:
   - Crops & resizes a freshly generated real-person photo to 1080x1440 (3:4)
-  - `--cleavage-motion-blur`: applies a subtle, natural horizontal/slight-angle motion blur
-    ONLY over the feathered cleavage ellipse (`length=27, angle=5°, feather=18, alpha=245`).
+  - `--cleavage-motion-blur`: applies a natural horizontal/slight-angle motion blur
+    ONLY over the feathered cleavage ellipse (`length=41, angle=5°, feather=20, alpha=252`).
     Strictly leaves the lower pelvic triangle, cup embroidery, and waist lace 100% sharp & untouched!
   - Supports pose-calibrated `--pose-preset` boxes OR explicit `--cleavage-box x1,y1,x2,y2`.
   - Subtle smartphone micro-grain for natural candid look; defaults to `clean` zero-text cover.
@@ -48,11 +48,15 @@ W, H = 1080, 1440
 
 # Pose-calibrated normalized cleavage ellipses (x1, y1, x2, y2) — strictly cleavage ONLY, triangle untouched!
 POSE_CLEAVAGE_BOXES: dict[str, tuple[float, float, float, float]] = {
+    # v1.4 strict neck-down / collarbone-down presets
+    "neck_down_mirror_waist": (0.44, 0.09, 0.60, 0.20),
+    "neck_down_pull_hem": (0.44, 0.08, 0.60, 0.19),
+    "three_quarter_side_waist": (0.45, 0.09, 0.61, 0.20),
+    "relaxed_hand_on_hip": (0.45, 0.08, 0.60, 0.19),
+    "angled_waist_check": (0.49, 0.09, 0.65, 0.20),
+    # Legacy aliases preserved for existing library items (lib_001..lib_005)
     "mirror_phone_hide_face": (0.43, 0.21, 0.59, 0.31),
     "chin_down_pull_hem": (0.43, 0.19, 0.60, 0.29),
-    "three_quarter_side_waist": (0.44, 0.20, 0.60, 0.30),
-    "relaxed_hand_on_hip": (0.43, 0.19, 0.60, 0.29),
-    "angled_waist_check": (0.52, 0.20, 0.68, 0.30),
 }
 
 OVERLAY_HARDSELL_BANNED = [
@@ -132,14 +136,14 @@ def parse_box(spec: str) -> tuple[float, float, float, float]:
 
 def apply_cleavage_motion_blur(
     img: Image.Image,
-    box: tuple[float, float, float, float] = (0.43, 0.19, 0.60, 0.29),
-    length: int = 27,
+    box: tuple[float, float, float, float] = (0.45, 0.08, 0.60, 0.19),
+    length: int = 41,
     angle_deg: float = 5.0,
-    feather: int = 18,
-    alpha: int = 245,
+    feather: int = 20,
+    alpha: int = 252,
 ) -> Image.Image:
     """
-    Apply a subtle, natural directional motion blur ONLY inside the feathered cleavage ellipse.
+    Apply a natural directional motion blur ONLY inside the feathered cleavage ellipse.
     Strictly leaves the lower pelvic triangle, cup embroidery, and waist lace sharp and untouched.
     """
     w, h = img.size
@@ -156,9 +160,9 @@ def apply_cleavage_motion_blur(
             sy = int(round(t * dy))
             acc += np.roll(np.roll(arr, sy, axis=0), sx, axis=1)
         motion_img = Image.fromarray(np.clip(acc / len(offsets), 0, 255).astype(np.uint8), mode="RGB")
-        motion_img = motion_img.filter(ImageFilter.GaussianBlur(radius=2.5))
+        motion_img = motion_img.filter(ImageFilter.GaussianBlur(radius=4.5))
     else:
-        motion_img = img.filter(ImageFilter.GaussianBlur(radius=max(6.0, length * 0.35)))
+        motion_img = img.filter(ImageFilter.GaussianBlur(radius=max(8.0, length * 0.4)))
 
     x1, y1, x2, y2 = box
     mask = Image.new("L", (w, h), 0)
@@ -309,11 +313,11 @@ def render_single(
     phone_grain: float = 0.08,
     allow_raw_text: bool = False,
     cleavage_motion_blur: bool = False,
-    cleavage_box: tuple[float, float, float, float] = (0.43, 0.19, 0.60, 0.29),
-    motion_length: int = 27,
+    cleavage_box: tuple[float, float, float, float] = (0.45, 0.08, 0.60, 0.19),
+    motion_length: int = 41,
     motion_angle: float = 5.0,
-    motion_feather: int = 18,
-    motion_alpha: int = 245,
+    motion_feather: int = 20,
+    motion_alpha: int = 252,
 ) -> Path:
     if not allow_raw_text and style != "clean":
         combined_overlay = (headline + " " + subline).lower()
@@ -388,10 +392,10 @@ def main() -> None:
         default="",
         help="Explicit normalized x1,y1,x2,y2 ellipse for cleavage motion blur (overrides --pose-preset)",
     )
-    parser.add_argument("--motion-length", type=int, default=27)
+    parser.add_argument("--motion-length", type=int, default=41)
     parser.add_argument("--motion-angle", type=float, default=5.0)
-    parser.add_argument("--motion-feather", type=int, default=18)
-    parser.add_argument("--motion-alpha", type=int, default=245)
+    parser.add_argument("--motion-feather", type=int, default=20)
+    parser.add_argument("--motion-alpha", type=int, default=252)
     parser.add_argument("--allow-raw-text", action="store_true")
     parser.add_argument("--out", type=Path, default=Path("./output/note_single.jpg"))
     args = parser.parse_args()
@@ -404,7 +408,7 @@ def main() -> None:
     elif args.pose_preset:
         box = POSE_CLEAVAGE_BOXES[args.pose_preset]
     else:
-        box = (0.43, 0.19, 0.60, 0.29)
+        box = (0.45, 0.08, 0.60, 0.19)
 
     out_file = render_single(
         src_image=args.image,

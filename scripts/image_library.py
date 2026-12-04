@@ -4,8 +4,8 @@ Reusable 5D Real-Person Photo Library Manager & Batch Codex Generator (Pro v1.4)
 
 Pro v1.4 Default Workflow:
   - `generate` defaults to `--visual-mode real_person_tryon` (5D real Chinese female home try-on
-    via Codex CLI with garment reference) AND AUTOMATICALLY applies **cleavage-only light horizontal
-    motion blur** (`length=27, angle=5°, feather=18, alpha=245`) calibrated to the drawn pose
+    via Codex CLI with garment reference) AND AUTOMATICALLY applies **cleavage-only horizontal
+    motion blur** (`length=41, angle=5°, feather=20, alpha=252`) calibrated to the drawn pose
     while leaving the lower pelvic triangle 100% sharp & untouched!
   - `pick` defaults to picking real-person try-on photos (with `--real-person-only` or `--visual-mode`),
     and reports whether `cleavage_motion_blur_applied` is already baked in or needs `render_single_shot.py --cleavage-motion-blur`.
@@ -68,13 +68,13 @@ def normalize_to_library_jpg(
     src: Path,
     dst: Path,
     apply_cleavage_blur: bool = False,
-    cleavage_box_str: str = "0.43,0.19,0.60,0.29",
+    cleavage_box_str: str = "0.45,0.08,0.60,0.19",
 ) -> None:
     dst.parent.mkdir(parents=True, exist_ok=True)
     img = single_shot.fit_3_4(src)
     if apply_cleavage_blur:
         box = single_shot.parse_box(cleavage_box_str)
-        img = single_shot.apply_cleavage_motion_blur(img, box=box, length=27, angle_deg=5.0, feather=18, alpha=245)
+        img = single_shot.apply_cleavage_motion_blur(img, box=box, length=41, angle_deg=5.0, feather=20, alpha=252)
     img.save(dst, "JPEG", quality=93, subsampling=0, optimize=True)
 
 
@@ -99,7 +99,7 @@ def add_item_to_library(
     dst = PHOTOS_DIR / slug
 
     is_tryon = visual_mode == "real_person_tryon"
-    box_str = cleavage_blur_box or preflight.POSE_SPECS.get(pose_angle, {}).get("cleavage_box", "0.43,0.19,0.60,0.29")
+    box_str = cleavage_blur_box or preflight.POSE_SPECS.get(pose_angle, {}).get("cleavage_box", "0.45,0.08,0.60,0.19")
     should_blur = is_tryon and apply_cleavage_blur
     normalize_to_library_jpg(src_image, dst, apply_cleavage_blur=should_blur, cleavage_box_str=box_str)
 
@@ -222,9 +222,9 @@ def cmd_generate(args: argparse.Namespace) -> None:
         scene = preflight.pick_fresh(list(preflight.SCENE_SPECS.keys()), recent_scenes)
         style = preflight.pick_fresh(list(preflight.PHOTO_STYLE_SPECS.keys()), recent_styles)
         if scene == "bedroom_mirror_selfie" or style == "mirror_casual_snapshot":
-            pose = "mirror_phone_hide_face"
+            pose = "neck_down_mirror_waist"
         else:
-            non_mirror = [p for p in preflight.POSE_SPECS.keys() if p != "mirror_phone_hide_face"]
+            non_mirror = [p for p in preflight.POSE_SPECS.keys() if p != "neck_down_mirror_waist"]
             pose = preflight.pick_fresh(non_mirror, recent_poses)
 
         prompt = preflight.build_dynamic_prompt(garment, model, scene, style, pose, "clean", visual_mode=vmode)
@@ -245,7 +245,7 @@ def cmd_generate(args: argparse.Namespace) -> None:
             visual_mode=vmode,
             apply_cleavage_blur=not args.no_cleavage_blur,
             source="codex_image_generation",
-            note=f"{preflight.MODEL_SPECS[model]['cn']} / {preflight.SCENE_SPECS[scene]['cn']}（仅乳沟轻量运动模糊）"
+            note=f"{preflight.MODEL_SPECS[model]['cn']} / {preflight.SCENE_SPECS[scene]['cn']}（脖子以下无头无脸·仅乳沟轻量运动模糊）"
             if vmode == "real_person_tryon"
             else f"{preflight.VISUAL_MODES[vmode]['cn']}",
         )

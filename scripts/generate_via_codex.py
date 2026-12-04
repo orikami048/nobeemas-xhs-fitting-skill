@@ -69,6 +69,9 @@ def generate_via_codex(
         "Do NOT write Python code to draw or crop an image; call the native `image_generation` tool directly. "
         "If a reference image is attached, use it ONLY as a visual reference for the garment design/color/embroidery, "
         "and generate a COMPLETELY NEW person, pose, camera angle, lighting, and home room background. "
+        "STRICTLY obey every framing and body-proportion instruction in the IMAGE PROMPT (when neck-down / "
+        "collarbone-down framing is specified, NEVER pull back the camera to show the head, face, chin, jawline, "
+        "upper neck, hair, or a phone held in front of the face). "
         "After generating the image, reply ONLY with the exact local file path of the generated image.\n\n"
         f"IMAGE PROMPT:\n{prompt}\n"
     )
