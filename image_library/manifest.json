@@ -1,0 +1,15 @@
+{
+  "version": "1.1",
+  "updated_at": "2026-12-04",
+  "items": [
+    {
+      "id": "cq_001",
+      "file": "image_library/photos/cq_001_window_desk.jpg",
+      "scene": "cq_window_desk",
+      "lighting": "late_afternoon_golden",
+      "resolution": "1080x1440",
+      "qa_score": "9/10 PASS",
+      "note": "山城窗景书桌（白纱帘阳台外虚化重庆山地高楼绿树 + 空白网格本/莫兰迪标签贴/牛皮纸夹/清茶杯，0 乱码文字）"
+    }
+  ]
+}

@@ -1,48 +1,52 @@
-schema_version: "1.0"
-document_purpose: "Machine-readable quickstart manifest for the Chongqing Xiaoshengchu & Chushenggao pure-text altruistic Xiaohongshu skill (`xhs` branch)."
-updated_at: "2026-12-02"
+schema_version: "1.1"
+document_purpose: "Machine-readable quickstart manifest for the Chongqing Xiaoshengchu & Chushenggao reusable altruistic photo+text Xiaohongshu skill (`xhs` branch v1.1)."
+updated_at: "2026-12-04"
 
 repository:
   github_url: "https://github.com/orikami048/nobeemas-xhs-fitting-skill"
   branch: "xhs"
-  version: "v1.0"
+  version: "v1.1"
   local_repo_path: "C:/Users/kami/.gemini/antigravity/scratch/nobeemas-xhs-fitting-skill"
   mounted_as_global_skill: false
-  role: "Standalone pure-text altruistic (利他) Xiaohongshu content skill for Chongqing 小升初 & 初升高 school selection, policy explanation, and calm parent guidance (lives on GitHub `xhs` branch only, NOT mounted as a local global skill)."
+  role: "Reusable altruistic (利他) photo+text Xiaohongshu skill for Chongqing 小升初 & 初升高 school selection (lives on GitHub `xhs` branch only, NOT mounted as a local global skill)."
 
 content_mode:
-  text_only: true
-  images_required: 0
+  default_mode: "photo_text"
+  supported_modes: ["photo_text", "text_only"]
+  images_per_post_photo_text: 1
+  image_resolution: "1080x1440 (3:4)"
+  default_cover_style: "clean"
   no_comment_or_dm_scripts: true
   location: "重庆（本地垂直升学干货，聚焦重庆中心城区及联招区县政策）"
 
-core_rules_xhs_v1_0:
+three_realshot_scenes:
+  - id: "cq_campus_trees"
+    cn: "重庆校园绿荫道"
+    focus: "黄葛树/香樟林荫坡道 + 虚化教学楼，0 校牌文字、0 人脸隐私"
+  - id: "cq_library_study"
+    cn: "图书馆 / 自习室"
+    focus: "安静原木阅读长桌 + 虚化书架 + 空白方格本/标签贴/荧光笔/台灯，0 乱码文字"
+  - id: "cq_window_desk"
+    cn: "山城窗景书桌"
+    focus: "居家白纱窗边 + 虚化重庆山地高楼绿树 + 空白网格本/牛皮纸夹/清茶杯，0 乱码文字"
+
+four_natural_lighting_styles:
+  - "late_afternoon_golden"
+  - "morning_window_crisp"
+  - "soft_overcast_calm"
+  - "warm_desk_lamp_dusk"
+
+core_rules_xhs_v1_1:
   altruistic_mission: "Genuinely help Chongqing parents and students understand policies, compare schools objectively by child fit, and avoid traps without selling courses or manufacturing anxiety."
   two_stages:
     - id: "xiaoshengchu"
       cn: "重庆小升初"
       topic_count: 12
-      policy_anchors: ["免试就近", "公民同招", "三对口（户口/房产/实际居住）", "超额电脑随机摇号", "未摇中统筹兜底", "严禁密考/面谈/简历选拔", "教育入学一件事平台"]
     - id: "chushenggao"
       cn: "重庆初升高（中考）"
       topic_count: 12
-      policy_anchors: ["联招统考750分（文化700+体育50）", "联招送档线", "平行志愿（分数优先、遵循志愿、一轮投档）", "市级重点与普通联招梯度", "七龙珠直属校（一/三/八/巴/西附/育才/一外）与集团分校辨析", "区重点指标到校", "志愿密码独立保管"]
-  three_voices:
-    - id: "policy_decoder"
-      cn: "政策拆解官"
-      tone: "条理清晰、大白话翻译官方规则、帮家长避开时间点与操作失误"
-    - id: "school_analyst"
-      cn: "择校对比参谋"
-      tone: "客观中立、不拉踩不吹捧、按孩子性格/自律度/抗压能力/通勤距离做匹配分析"
-    - id: "senior_parent"
-      cn: "过来人理性陪伴"
-      tone: "温和接地气、缓解升学焦虑、替家长算清家庭精力/睡眠/住校走读与长期习惯账"
-  five_randomized_writing_formats:
-    - "direct_verdict: 3-4段自然口语大白话，零序号"
-    - "qa_myth_buster: 2-3组「问/答」直接拆解家长常见误区"
-    - "two_column_decision: 2块「👉 适合A / 👉 适合B」清晰对号入座"
-    - "checklist_3tips: 3-4条实操核对清单，方便家长逐项自查"
-    - "warm_notes: 温和理性的过来人随笔，兼顾实用建议与情绪安抚"
+  three_voices: ["policy_decoder", "school_analyst", "senior_parent"]
+  five_randomized_writing_formats: ["direct_verdict", "qa_myth_buster", "two_column_decision", "checklist_3tips", "warm_notes"]
   formatting_limits:
     title_max_chars: 20
     body_sweet_spot_chars: "280-650"
@@ -50,19 +54,21 @@ core_rules_xhs_v1_0:
     wire_desc_max_chars: 1000
     topics_count: "4-6"
   strict_prohibitions:
-    no_school_defamation: ["垃圾校", "垃圾学校", "水校", "千万别去", "毁孩子", "最差学校", "避雷某校"]
-    no_illegal_admission_rumors: ["内部指标", "保进", "保录", "密考包过", "走关系", "买学位", "花钱进", "暗箱操作"]
+    no_school_defamation: ["垃圾校", "垃圾学校", "水校", "千万别去", "毁孩子", "最差学校"]
+    no_illegal_admission_rumors: ["内部指标", "保进", "保录", "密考包过", "走关系进", "花钱买学位", "暗箱操作"]
     no_anxiety_mongering: ["输在起跑线", "一考定终身", "不上重点就完了", "考不上普高就没出路", "彻底废了"]
-    no_diversion_or_sales: ["私信我", "扣1", "评论区留", "评论区扣", "加微信", "加v", "vx", "进群领", "免费送", "报班保进", "点赞", "收藏", "转发领取"]
+    no_diversion_or_sales: ["私信我", "扣1", "评论区留", "加微信", "vx", "进群领", "免费送", "报班保进", "点赞", "收藏"]
     no_ad_law_extremes: ["100%录取", "包上岸", "最好", "最强", "第一名", "顶级", "绝对", "完美", "彻底"]
-    always_remind_official_source: "When referencing specific dates, policies, or admission rules, remind readers to follow the latest official announcements from 重庆市教委 / 各区教育局."
+    no_photo_meta_words: ["无滤镜实拍", "素颜实拍", "AI生成", "Codex生成"]
 
-recommended_xhs_topics:
-  xiaoshengchu: ["重庆小升初", "重庆小升初择校", "重庆初中", "重庆家长", "小升初攻略", "择校避坑"]
-  chushenggao: ["重庆中考", "重庆初升高", "重庆高中", "重庆联招", "志愿填报", "重庆家长"]
+seed_image_library:
+  manifest: "image_library/manifest.json"
+  verified_seed: "image_library/photos/cq_001_window_desk.jpg (9/10 PASS)"
 
 quickstart_commands:
   step_1_suggest: "python scripts/cq_edu_planner.py suggest"
-  step_1_by_stage: "python scripts/cq_edu_planner.py suggest --stage xiaoshengchu --role policy_decoder"
-  step_2_audit: "python scripts/cq_edu_planner.py audit --draft examples/demo-xsc-public-vs-lottery.json"
-  step_3_record: "python scripts/cq_edu_planner.py record --stage <st> --role <r> --topic-id <tid> --writing-format <fmt> --title <t> --body-len <n>"
+  step_1_by_scene: "python scripts/cq_edu_planner.py suggest --stage xiaoshengchu --scene cq_campus_trees"
+  step_2_generate_codex_photo: "python scripts/generate_cq_photo.py --scene cq_window_desk --out output/cq_realshot.jpg"
+  step_3_render_cover: "python scripts/render_cq_cover.py --image output/cq_realshot.jpg --style clean --out output/cq_cover.jpg"
+  step_4_audit: "python scripts/cq_edu_planner.py audit --draft examples/demo-csg-branch-code-paired.json"
+  step_5_record: "python scripts/cq_edu_planner.py record --stage <st> --role <r> --topic-id <tid> --writing-format <fmt> --realshot-scene <sc> --lighting-style <lt> --title <t> --body-len <n>"

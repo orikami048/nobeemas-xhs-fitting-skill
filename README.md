@@ -1,24 +1,31 @@
-# 重庆小升初 / 初升高择校 · 纯文字利他干货 Skill（`xhs` 分支 v1.0）
+# 重庆小升初 / 初升高择校 · 可复用利他图文 Skill（`xhs` 分支 v1.1）
 
-> 🤖 **AI Agent / 新对话快速上手**：直接读取根目录 [AGENT_QUICKSTART.yaml](./AGENT_QUICKSTART.yaml) 即可了解分支定位、重庆升学政策框架、24 主题利他题库与纯文字预检命令。
+> 🤖 **AI Agent / 新对话快速上手**：直接读取根目录 [AGENT_QUICKSTART.yaml](./AGENT_QUICKSTART.yaml) 即可掌握分支定位、3 大重庆实拍场景、Codex 生图脚本与合规预检命令（本分支仅存于 Git 仓库，**不挂载为本地全局 Skill**）。
 
-本分支专注于**重庆本地小升初、初升高择校与升学规划的纯文字小红书干货**，坚持**纯利他、真有用、不制造焦虑、零卖课/零导流/零拉踩**：
+本分支专注于**重庆本地小升初、初升高择校与升学规划的可复用小红书利他图文**，支持 **图文模式（默认）** 与 **纯文字模式（`--mode text_only`）**：
 
-- **先纯文字（`text_only: true`）**：只输出标题 + 高信息密度纯文字正文 + 精准话题标签，不强行配图、不写评论区/私信导流话术；
-- **双阶段全覆盖（24 细分选题池）**：
-  - **重庆小升初（12 题）**：公民同招公办 vs 摇号统筹算账、三对口与落户/学位核查、集团本部 vs 直管分校 vs 挂牌校辨别、走读与住校取舍、普娃“鸡头 vs 凤尾”、随迁子女居住证材料、4–7月时间轴、识破“密考/内部指标”骗局等；
-  - **重庆初升高（12 题）**：联招 750 分与平行志愿“冲稳保”梯度、直属校（七龙珠）与优质区重点适配分析、区重点指标到校要不要签、志愿密码安全与锁档避坑、重点班 vs 平行班、普高线边缘客观路径对比、复读/民办/艺体学费与风险算账等；
-- **3 种利他角色口吻 × 5 种随机版式**：`policy_decoder`（政策拆解官）/ `school_analyst`（择校对比参谋）/ `senior_parent`（过来人理性陪伴），避免千篇一律模板味；
-- **强合规红线**：严禁拉踩学校、严禁保进/密考谣言、严禁贩卖焦虑、严禁私信/微信/扣1导流、严禁编造未公开分数线。
+- **3 大纯净重庆实拍图场景（Codex 原生生成 `1080×1440`）**：
+  1. **重庆校园绿荫道 (`cq_campus_trees`)**：黄葛树/香樟林荫坡道 + 虚化教学楼，0 校牌文字/0 人脸隐私；
+  2. **图书馆 / 自习室 (`cq_library_study`)**：安静原木长桌 + 虚化书架 + 空白网格本/荧光笔/台灯；
+  3. **山城窗景书桌 (`cq_window_desk`)**：白纱帘阳台窗外虚化重庆山地高楼绿树 + 规划笔记本/清茶；
+- **24 个随机利他选题（小升初 12 + 初升高 12）× 3 口吻 × 5 版式**；
+- **强合规红线**：零拉踩学校、零保进/密考谣言、零贩卖焦虑、零私信/微信/扣1导流。
 
 ## 快速命令
 
 ```bash
-# 1. 随机抽取重庆升学主题 + 利他口吻 + 纯文字版式
+# 1. 随机抽取主题 + 重庆实拍场景提示词
 python scripts/cq_edu_planner.py suggest
-python scripts/cq_edu_planner.py suggest --stage xiaoshengchu
-python scripts/cq_edu_planner.py suggest --stage chushenggao --role school_analyst
+python scripts/cq_edu_planner.py suggest --stage xiaoshengchu --scene cq_campus_trees
 
-# 2. 纯文字合规与利他质量预检
-python scripts/cq_edu_planner.py audit --draft examples/demo-xsc-public-vs-lottery.json
+# 2. 调用本地 Codex 生成 3:4 重庆实拍图
+python scripts/generate_cq_photo.py --scene cq_campus_trees --out output/campus.jpg
+python scripts/generate_cq_photo.py --scene cq_library_study --out output/library.jpg
+python scripts/generate_cq_photo.py --scene cq_window_desk --out output/desk.jpg
+
+# 3. 封面轻后期（默认 clean 纯实拍无字；可选 title_bar 简洁标题条）
+python scripts/render_cq_cover.py --image output/desk.jpg --style clean --out output/cover.jpg
+
+# 4. 利他与合规预检
+python scripts/cq_edu_planner.py audit --draft examples/demo-csg-branch-code-paired.json
 ```

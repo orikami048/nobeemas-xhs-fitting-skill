@@ -1,81 +1,89 @@
 ---
 name: cq-edu-xhs-text
 description: >-
-  Chongqing Xiaoshengchu (重庆小升初) and Chushenggao / Zhongkao (重庆初升高) pure-text,
-  altruistic (利他) Xiaohongshu school-selection & admission guide skill (`xhs` branch v1.0).
-  Generates calm, practical, zero-anxiety, zero-sales-pitch pure-text notes covering Chongqing
-  school policies (公民同招, 三对口, 摇号统筹, 联招平行志愿, 七龙珠直属校 vs 分校 vs 区重点,
-  指标到校, 走读/住校, 普高线边缘规划) across 24 randomized topics, 3 helpful voices, and 5 writing
-  formats with automated anti-anxiety/anti-defamation/anti-diversion compliance audit.
-  Use whenever the user asks for 重庆小升初择校文案, 重庆初升高选校文章, 重庆升学纯文字小红书笔记,
+  Chongqing Xiaoshengchu (重庆小升初) and Chushenggao / Zhongkao (重庆初升高) reusable altruistic (利他)
+  Xiaohongshu photo+text skill (`xhs` branch v1.1, repo-only). Generates authentic 3:4 (1080x1440)
+  Chongqing realshot photos via Codex CLI across 3 curated scenes — 重庆校园绿荫道 (cq_campus_trees),
+  图书馆/自习室 (cq_library_study), and 山城窗景书桌 (cq_window_desk) — paired with calm, practical,
+  zero-anxiety, zero-sales-pitch school-selection guides across 24 randomized topics, 3 helpful voices,
+  and 5 writing formats (also supports pure-text mode via `--mode text_only`).
+  Use whenever the user asks for 重庆小升初择校图文, 重庆初升高选校实拍图与文案, 重庆升学利他小红书笔记,
   or invoking the `xhs` branch.
 ---
 
-# 重庆小升初 / 初升高择校 · 纯文字利他干货 Skill（`xhs` 分支 v1.0）
+# 重庆小升初 / 初升高择校 · 可复用利他图文 Skill（`xhs` 分支 v1.1）
 
-本 Skill 位于 `orikami048/nobeemas-xhs-fitting-skill` 仓库的独立 **`xhs` 分支**，定位为**纯文字、真利他、接地气的重庆本地升学择校经验分享**。
-
----
-
-## 核心铁律（纯文字 · 真利他）
-
-1. **先纯文字（`text_only: true`）**：
-   - 仅产出「标题（≤20 字）+ 纯文字干货正文（建议 280–650 字，硬上限 900 字）+ 4–6 个精准重庆升学话题标签」；
-   - 不生图、不配图、不附带任何评论区话术或私信引流脚本。
-2. **100% 利他与去焦虑立场**：
-   - 站在普通重庆家长/学生的真实处境写文章，帮读者**理清政策、看懂取舍、少走弯路、稳住心态**；
-   - 强调**“没有放之四海而皆准的唯一好校，只有更匹配自家孩子性格、通勤、抗压能力和家庭节奏的学校”**；
-   - 涉及历年招生细则、具体时间节点或录取线时，必须客观提醒**“以当年重庆市教委及各区教育局官方公告为准”**。
-3. **24 个随机宽选题 × 3 种口吻 × 5 种版式（绝不机械套模板）**：
-   - **双阶段**：`xiaoshengchu`（重庆小升初 12 题） / `chushenggao`（重庆初升高 12 题）；
-   - **3 种利他口吻 (`--role`)**：`policy_decoder`（政策拆解官）/ `school_analyst`（择校对比参谋）/ `senior_parent`（过来人理性陪伴）；
-   - **5 种纯文字版式 (`writing_format`)**：`direct_verdict`（大白话段体）/ `qa_myth_buster`（高频问答辟谣）/ `two_column_decision`（对号入座分流）/ `checklist_3tips`（实操核对清单）/ `warm_notes`（温和理性随笔）。
-4. **零风控与零恶意红线（`audit` 自动硬拦截）**：
-   - **严禁拉踩/诋毁具体学校**：禁用“垃圾校”“千万别去”“毁孩子”“最差学校”“水校”等情绪拉踩词；
-   - **严禁违规招生谣言**：禁用“内部指标”“保进名校”“密考包过”“走关系进”“花钱买学位”“暗箱操作”；
-   - **严禁贩卖升学焦虑**：禁用“输在起跑线”“一考定终身”“不上重点就完了”“考不上普高就没出路”；
-   - **严禁导流、卖课与诱导互动**：禁用“私信我”“扣1”“评论区留”“加微信”“vx”“进群领资料”“免费送真题”“报班提分”“点赞收藏”；
-   - **严禁广告法极限词与虚假承诺**：禁用“100%录取”“最好”“最强”“第一名”“绝对”“包上岸”。
+本 Skill 仅维护在 `orikami048/nobeemas-xhs-fitting-skill` 仓库的独立 **`xhs` 分支**（**不挂载为本地全局 Skill**），定位为**重庆本地小升初 / 初升高择校的真利他图文复用系统**。
 
 ---
 
-## 3 步极简执行流（纯文字阶段）
+## 核心铁律（v1.1 图文复用升级）
 
-### 第 1 步：随机抽题（升学阶段 × 角色口吻 × 24 主题 × 5 版式）
+1. **双模式复用（默认 `photo_text` 单图实拍 + 利他正文，向下兼容 `--mode text_only`）**：
+   - 每篇图文配 **1 张 `1080×1440`（3:4）重庆生活实拍图**（默认 `clean` 纯无字实拍，零乱码文字、零校牌侵权、零人脸隐私）+ **标题（≤20 字）+ 利他干货正文（280–650 字，硬上限 900 字）+ 4–6 个重庆升学话题**；
+   - 不附带任何评论区话术或私信引流脚本。
+2. **3 大纯净重庆实拍图场景（Codex 原生生图 × 4 种自然光线防重轮换）**：
+   - **`cq_campus_trees`（重庆校园绿荫道）**：黄葛树/香樟林荫坡道 + 虚化教学楼，0 校牌/0 人脸；
+   - **`cq_library_study`（图书馆 / 自习室）**：原木阅读桌 + 虚化书架 + 空白网格本/荧光笔/台灯；
+   - **`cq_window_desk`（山城窗景书桌）**：白纱帘阳台窗外虚化重庆山地高楼绿树 + 原木桌笔记/文件夹/清茶。
+3. **100% 利他与零风控红线（`audit` 自动硬拦截）**：
+   - 24 细分选题（小升初 12 + 初升高 12）× 3 口吻（`policy_decoder` / `school_analyst` / `senior_parent`）× 5 版式随机防重；
+   - 严禁拉踩学校、严禁密考/保进/内部指标谣言、严禁贩卖焦虑、严禁卖课导流与诱导互动（`私信我/扣1/微信/进群/点赞收藏`）、严禁极限词；
+   - 涉及具体政策、招生代码与时间节点，统一提醒**以当年重庆市教委及各区教育局官方公告为准**。
+
+---
+
+## 4 步可复用执行流
+
+### 第 1 步：随机抽签（阶段 × 口吻 × 24 主题 × 版式 × 重庆 3 场景实拍提示词）
 ```bash
-# 全随机抽签（自动按历史防重）
+# 默认图文模式（自动分配场景 + 输出 ready_image_prompt）
 python scripts/cq_edu_planner.py suggest
 
-# 按阶段 / 角色指定抽签
-python scripts/cq_edu_planner.py suggest --stage xiaoshengchu --role policy_decoder
-python scripts/cq_edu_planner.py suggest --stage chushenggao --role school_analyst
-python scripts/cq_edu_planner.py suggest --role senior_parent
+# 按阶段 / 角色 / 实拍场景精准抽签
+python scripts/cq_edu_planner.py suggest --stage xiaoshengchu --scene cq_campus_trees
+python scripts/cq_edu_planner.py suggest --stage chushenggao --role policy_decoder --scene cq_window_desk
+python scripts/cq_edu_planner.py suggest --scene cq_library_study
+
+# 若只需要纯文字模式
+python scripts/cq_edu_planner.py suggest --mode text_only
 ```
 
-### 第 2 步：按抽中主题与版式撰写纯文字干货 + 自动化预检
-1. 参考 [重庆小升初与初升高择校知识矩阵](./references/cq-school-guide-matrix.md) 写出真诚实用的纯文字内容，保存为 `draft.json`；
-2. 运行预检（校验字数、纯文字格式、反焦虑/反拉踩/反谣言/反导流、利他价值点与后端 100 分合规）：
+### 第 2 步：调用 Codex 生成 3:4 重庆实拍图（并可选轻后期）
+```bash
+# 自动按 3 大重庆场景生成并标准化为 1080x1440 JPG
+python scripts/generate_cq_photo.py --scene cq_campus_trees --out output/cq_realshot.jpg
+python scripts/generate_cq_photo.py --scene cq_library_study --out output/cq_realshot.jpg
+python scripts/generate_cq_photo.py --scene cq_window_desk --out output/cq_realshot.jpg
+
+# 轻后期（默认 clean 纯实拍无字；可选 title_bar 简洁标题条）
+python scripts/render_cq_cover.py --image output/cq_realshot.jpg --style clean --out output/cq_cover.jpg
+```
+
+### 第 3 步：撰写利他文案并运行 100 分合规审计
 ```bash
 python scripts/cq_edu_planner.py audit --draft output/draft.json
 ```
 
-### 第 3 步：登记防重台账（可选，用于追踪多篇不重样）
+### 第 4 步：登记台账防重
 ```bash
 python scripts/cq_edu_planner.py record \
-  --stage xiaoshengchu \
+  --stage chushenggao \
   --role policy_decoder \
-  --topic-id xsc_public_vs_lottery \
-  --writing-format two_column_decision \
-  --title "重庆小升初纠结摇号？先算清统筹这笔账" \
-  --body-len 438
+  --topic-id csg_branch_highschool_code \
+  --writing-format warm_notes \
+  --realshot-scene cq_window_desk \
+  --lighting-style late_afternoon_golden \
+  --title "重庆中考填志愿必核：同集团分校代码不同" \
+  --body-len 451
 ```
 
 ---
 
 ## 目录索引
-- [references/cq-school-guide-matrix.md](./references/cq-school-guide-matrix.md) — 重庆小升初/初升高政策基线、24 利他选题库、3 口吻 × 5 版式与避坑红线
-- [scripts/cq_edu_planner.py](./scripts/cq_edu_planner.py) — 纯文字随机抽签器 + 反焦虑/反拉踩/反导流合规审计器 + 防重台账
-- [examples/demo-xsc-public-vs-lottery.json](./examples/demo-xsc-public-vs-lottery.json) — 范例 1（小升初 · 政策拆解 · 对号入座分流）
-- [examples/demo-xsc-branch-school-check.json](./examples/demo-xsc-branch-school-check.json) — 范例 2（小升初 · 择校参谋 · 4步实操清单）
-- [examples/demo-csg-zhibiao-vs-lianzhao.json](./examples/demo-csg-zhibiao-vs-lianzhao.json) — 范例 3（初升高 · 择校参谋 · 高频问答拆解）
-- [examples/demo-csg-parallel-volunteer.json](./examples/demo-csg-parallel-volunteer.json) — 范例 4（初升高 · 过来人陪伴 · 温和实操段体）
+- [references/cq-school-guide-matrix.md](./references/cq-school-guide-matrix.md) — 重庆小升初/初升高政策基线、24 利他选题库、3 口吻 × 5 版式
+- [references/cq-visual-prompts.md](./references/cq-visual-prompts.md) — 重庆 3 大实拍图场景规范（校园绿荫道 / 图书馆自习室 / 山城窗景书桌）
+- [scripts/cq_edu_planner.py](./scripts/cq_edu_planner.py) — 图文/纯文字随机抽签器 + 利他合规预检 + 台账
+- [scripts/generate_cq_photo.py](./scripts/generate_cq_photo.py) — Codex 原生 3:4 重庆实拍图生成器
+- [scripts/render_cq_cover.py](./scripts/render_cq_cover.py) — 3:4 封面轻后期器（`clean` / `title_bar`）
+- [examples/demo-csg-branch-code-paired.json](./examples/demo-csg-branch-code-paired.json) — v1.1 图文成稿范例（含实拍样张 `image_library/photos/cq_001_window_desk.jpg`）
