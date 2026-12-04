@@ -87,10 +87,15 @@ verified_safe_xhs_topics:
 image_generation_and_library:
   library_dir: "image_library/photos/"
   manifest: "image_library/manifest.json"
+  garment_references_mandatory_for_codex:
+    - "champagne_3pc -> resources/ref_realshot_champagne.jpg"
+    - "black_corset_3pc -> resources/ref_garment_black_corset_3pc.jpg"
+    - "black_teal_bodysuit -> resources/ref_garment_black_teal.jpg"
+    - "black_teal_flatlay_set -> resources/ref_detail_black_teal_flatlay.jpg"
   real_person_tryon_photos: ["lib_001", "lib_002", "lib_003", "lib_004", "lib_005"]
   optional_zero_skin_backups: ["lib_006", "lib_007", "lib_008"]
-  primary_generator: "scripts/generate_via_codex.py (parallel-safe)"
-  batch_library_manager: "scripts/image_library.py (auto-applies cleavage-only light motion blur on generate)"
+  primary_generator: "scripts/generate_via_codex.py --ref <reference_image> --prompt <ready_image_prompt> --out <raw.png> (MUST pass --ref so Codex attaches the garment reference via -i)"
+  batch_library_manager: "scripts/image_library.py (automatically passes --ref from resources/ and applies cleavage-only light motion blur on generate)"
 
 quickstart_commands:
   step_1_suggest:
@@ -99,9 +104,11 @@ quickstart_commands:
     cmd: '& "D:\projects\xhs-all-in-one\venv\Scripts\python.exe" scripts/history_and_preflight.py audit --draft output/draft.json --check-topics'
   step_3a_pick_real_person_photo:
     cmd: "python scripts/image_library.py pick --real-person-only --mark-used"
-  step_3b_generate_new_real_person_with_auto_blur:
+  step_3b_generate_single_via_codex_with_ref:
+    cmd: "python scripts/generate_via_codex.py --ref <recommended.reference_image> --prompt \"<ready_image_prompt>\" --out output/raw_codex.png"
+  step_3c_generate_batch_library_with_ref_and_auto_blur:
     cmd: "python scripts/image_library.py generate --count 2"
   step_4_render_with_cleavage_motion_blur:
-    cmd: "python scripts/render_single_shot.py --image <raw_img> --style clean --cleavage-motion-blur --pose-preset <pose> --out output/note_single.jpg"
+    cmd: "python scripts/render_single_shot.py --image output/raw_codex.png --style clean --cleavage-motion-blur --pose-preset <pose> --out output/note_single.jpg"
   step_5_record:
     cmd: "python scripts/history_and_preflight.py record --persona <persona> --topic-id <tid> --visual-mode real_person_tryon --cleavage-motion-blur --pro-dimension <dim> --writing-format <fmt> --anchor-focus <focus> --garment-style <g> --model-archetype <m> --realshot-scene <sc> --photo-style <st> --pose-angle <po> --overlay-style clean --title <title> --body-len <len> --note-id <note_id>"

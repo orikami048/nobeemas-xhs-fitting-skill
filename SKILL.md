@@ -50,13 +50,19 @@ python scripts/history_and_preflight.py suggest --persona body_coach
 python scripts/history_and_preflight.py audit --draft output/draft.json --check-topics
 ```
 
-### 第 3 步：取真人图库照片，或用 Codex 生成全新真人图（自动带仅乳沟轻量运动模糊）
+### 第 3 步：带服装参考图（`resources/ref_*.jpg`）用 Codex 生成全新真人图，或从图库取图
 ```bash
-# 从图库取真人试穿图
-python scripts/image_library.py pick --real-person-only --mark-used
+# A. 单张生图（必须通过 --ref 传入 suggest 返回的 resources/ref_*.jpg 服装参考图，自动以 codex exec -i 附带参考）
+python scripts/generate_via_codex.py \
+  --ref resources/ref_realshot_champagne.jpg \
+  --prompt "<suggest 输出的 ready_image_prompt>" \
+  --out ./output/raw_codex.png
 
-# 或调用 Codex 批量生成全新 5 维真人实拍图（默认自动对乳沟区施加轻量水平运动模糊，三角区不模糊）
+# B. 或一键批量生成新 5 维真人实拍图（自动读取 resources/ref_*.jpg 参考图 + 自动完成仅乳沟轻量运动模糊入库）
 python scripts/image_library.py generate --count 2
+
+# C. 或从现有真人图库抽取
+python scripts/image_library.py pick --real-person-only --mark-used
 ```
 
 ### 第 4 步：单图轻后期（对未模糊的真人原图加 `--cleavage-motion-blur`）
