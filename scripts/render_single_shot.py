@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
 """
-Xiaohongshu Pro v1.3 Single-Photo Finisher (1080x1440) with Cleavage-Only Light Motion Blur.
+Xiaohongshu Pro v1.4 Single-Photo Finisher (1080x1440) with Cleavage-Only Light Motion Blur.
 
-Outputs ONLY ONE 3:4 photo per note (strictly NO medical/commercial/brand/suggestive hard-sell
-overlays so the photo stays 100% compliant):
-  - Crops & resizes a photo to 1080x1440 (3:4)
-  - Optional `--cleavage-motion-blur`: applies a subtle, natural horizontal/slight-angle
-    motion blur ONLY over the cleavage ellipse (leaves the lower pelvic triangle completely
-    sharp/untouched, preserving cup embroidery and waist lace detail)
-  - Subtle smartphone micro-grain for authentic natural look
-  - 4 lightweight overlay styles (defaults to `clean` zero-text photo for highest pass rate)
+Default workflow for Pro v1.4 real-person try-on photos:
+  - Crops & resizes a freshly generated real-person photo to 1080x1440 (3:4)
+  - `--cleavage-motion-blur`: applies a subtle, natural horizontal/slight-angle motion blur
+    ONLY over the feathered cleavage ellipse (`length=27, angle=5°, feather=18, alpha=245`).
+    Strictly leaves the lower pelvic triangle, cup embroidery, and waist lace 100% sharp & untouched!
+  - Supports pose-calibrated `--pose-preset` boxes OR explicit `--cleavage-box x1,y1,x2,y2`.
+  - Subtle smartphone micro-grain for natural candid look; defaults to `clean` zero-text cover.
 
 Usage:
-  # Standard safe photo (mannequin / wardrobe / full outerwear):
-  python scripts/render_single_shot.py --image ./output/raw_codex.png \
-      --style clean --out ./output/note_single.jpg
+  python scripts/render_single_shot.py \
+      --image ./output/raw_codex.png \
+      --style clean \
+      --cleavage-motion-blur \
+      --pose-preset relaxed_hand_on_hip \
+      --out ./output/note_single.jpg
 
-  # Legacy try-on photo with cleavage-only light motion blur (triangle untouched):
-  python scripts/render_single_shot.py --image image_library/photos/lib_002_champagne_3pc_bedroom_mirror_selfie.jpg \
-      --style clean --cleavage-motion-blur --cleavage-box 0.43,0.19,0.60,0.29 \
+  python scripts/render_single_shot.py \
+      --image image_library/photos/lib_004_black_teal_flatlay_set_fitting_room_warm.jpg \
+      --style clean \
+      --cleavage-motion-blur \
+      --cleavage-box 0.58,0.20,0.71,0.30 \
       --out ./output/note_single.jpg
 """
 
@@ -41,6 +45,15 @@ SKILL_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_REF_IMG = SKILL_ROOT / "resources" / "ref_realshot_champagne.jpg"
 
 W, H = 1080, 1440
+
+# Pose-calibrated normalized cleavage ellipses (x1, y1, x2, y2) — strictly cleavage ONLY, triangle untouched!
+POSE_CLEAVAGE_BOXES: dict[str, tuple[float, float, float, float]] = {
+    "mirror_phone_hide_face": (0.43, 0.21, 0.59, 0.31),
+    "chin_down_pull_hem": (0.43, 0.19, 0.60, 0.29),
+    "three_quarter_side_waist": (0.44, 0.20, 0.60, 0.30),
+    "relaxed_hand_on_hip": (0.43, 0.19, 0.60, 0.29),
+    "angled_waist_check": (0.52, 0.20, 0.68, 0.30),
+}
 
 OVERLAY_HARDSELL_BANNED = [
     "医疗", "医用", "塑形衣", "塑性衣", "不到1000", "不到一千", "一千左右", "两三百",
@@ -127,7 +140,7 @@ def apply_cleavage_motion_blur(
 ) -> Image.Image:
     """
     Apply a subtle, natural directional motion blur ONLY inside the feathered cleavage ellipse.
-    Leaves the lower pelvic triangle and surrounding cup embroidery completely sharp and untouched.
+    Strictly leaves the lower pelvic triangle, cup embroidery, and waist lace sharp and untouched.
     """
     w, h = img.size
     length = max(3, int(length))
@@ -143,10 +156,8 @@ def apply_cleavage_motion_blur(
             sy = int(round(t * dy))
             acc += np.roll(np.roll(arr, sy, axis=0), sx, axis=1)
         motion_img = Image.fromarray(np.clip(acc / len(offsets), 0, 255).astype(np.uint8), mode="RGB")
-        # Light smoothing removes micro stepping from integer pixel shifts
         motion_img = motion_img.filter(ImageFilter.GaussianBlur(radius=2.5))
     else:
-        # Pure-PIL fallback if numpy is unavailable
         motion_img = img.filter(ImageFilter.GaussianBlur(radius=max(6.0, length * 0.35)))
 
     x1, y1, x2, y2 = box
@@ -159,8 +170,7 @@ def apply_cleavage_motion_blur(
     return Image.composite(motion_img, img, mask)
 
 
-def apply_candid_phone_feel(img: Image.Image, grain_strength: float = 0.10) -> Image.Image:
-    """Subtle smartphone-camera texture so synthesized photos look naturally candid."""
+def apply_candid_phone_feel(img: Image.Image, grain_strength: float = 0.08) -> Image.Image:
     if grain_strength <= 0:
         return img
     img = ImageEnhance.Contrast(img).enhance(1.02)
@@ -191,13 +201,7 @@ def wrap_lines(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFon
     return lines or [""]
 
 
-def draw_xhs_outline(
-    base: Image.Image,
-    headline: str,
-    subline: str,
-    position: str,
-    color_scheme: str,
-) -> Image.Image:
+def draw_xhs_outline(base: Image.Image, headline: str, subline: str, position: str, color_scheme: str) -> Image.Image:
     img = base.convert("RGBA")
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     od = ImageDraw.Draw(overlay)
@@ -213,33 +217,17 @@ def draw_xhs_outline(
 
     for ln in lines:
         bbox = od.textbbox((0, 0), ln, font=main_font, stroke_width=8)
-        tw = bbox[2] - bbox[0]
-        th = bbox[3] - bbox[1]
+        tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
         x = (W - tw) // 2
         od.text((x + 3, cy + 4), ln, font=main_font, fill=(0, 0, 0, 110), stroke_width=8, stroke_fill=(0, 0, 0, 110))
-        od.text(
-            (x, cy),
-            ln,
-            font=main_font,
-            fill=fill_rgb + (255,),
-            stroke_width=8,
-            stroke_fill=stroke_rgb + (255,),
-        )
+        od.text((x, cy), ln, font=main_font, fill=fill_rgb + (255,), stroke_width=8, stroke_fill=stroke_rgb + (255,))
         cy += th + 16
 
     if subline:
         cy += 6
         sbbox = od.textbbox((0, 0), subline, font=sub_font, stroke_width=5)
-        stw = sbbox[2] - sbbox[0]
-        sx = (W - stw) // 2
-        od.text(
-            (sx, cy),
-            subline,
-            font=sub_font,
-            fill=(255, 255, 255, 255),
-            stroke_width=5,
-            stroke_fill=stroke_rgb + (245,),
-        )
+        sx = (W - (sbbox[2] - sbbox[0])) // 2
+        od.text((sx, cy), subline, font=sub_font, fill=(255, 255, 255, 255), stroke_width=5, stroke_fill=stroke_rgb + (245,))
 
     return Image.alpha_composite(img, overlay).convert("RGB")
 
@@ -297,8 +285,7 @@ def draw_bottom_ask(base: Image.Image, headline: str, subline: str) -> Image.Ima
     cy = H - total_h - 68
     for ln in lines:
         b = od.textbbox((0, 0), ln, font=main_font)
-        tw = b[2] - b[0]
-        x = (W - tw) // 2
+        x = (W - (b[2] - b[0])) // 2
         od.text((x + 2, cy + 3), ln, font=main_font, fill=(0, 0, 0, 150))
         od.text((x, cy), ln, font=main_font, fill=(255, 255, 255, 255))
         cy += main_size + 14
@@ -306,8 +293,7 @@ def draw_bottom_ask(base: Image.Image, headline: str, subline: str) -> Image.Ima
     if subline:
         sub_font = load_font(32, bold=False)
         sb = od.textbbox((0, 0), subline, font=sub_font)
-        stw = sb[2] - sb[0]
-        od.text(((W - stw) // 2, cy + 4), subline, font=sub_font, fill=(242, 236, 224, 240))
+        od.text(((W - (sb[2] - sb[0])) // 2, cy + 4), subline, font=sub_font, fill=(242, 236, 224, 240))
 
     return Image.alpha_composite(img, overlay).convert("RGB")
 
@@ -334,7 +320,7 @@ def render_single(
         for bad in OVERLAY_HARDSELL_BANNED:
             if bad.lower() in combined_overlay:
                 raise ValueError(
-                    f"图片叠字禁止包含硬广/医疗/品牌/敏感词 '{bad}'（Pro v1.3 封面默认 clean 纯无字）"
+                    f"图片叠字禁止包含硬广/医疗/品牌/敏感词 '{bad}'（Pro v1.4 封面默认 clean 纯无字）"
                 )
 
     img = fit_3_4(src_image)
@@ -376,52 +362,49 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if hasattr(sys.stderr, "reconfigure"):
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
-    parser = argparse.ArgumentParser(description="Render 1 single 3:4 Xiaohongshu photo (Pro v1.3).")
+    parser = argparse.ArgumentParser(description="Render 1 single 3:4 Xiaohongshu photo (Pro v1.4).")
     parser.add_argument("--image", type=Path, default=DEFAULT_REF_IMG, help="Path to source image")
-    parser.add_argument(
-        "--style",
-        type=str,
-        default="clean",
-        choices=["clean", "xhs_outline", "sticker_tag", "bottom_ask"],
-        help="Single-photo overlay style (default: clean)",
-    )
-    parser.add_argument("--headline", type=str, default="", help="Short neutral headline (NO banned/sensitive words)")
-    parser.add_argument("--subline", type=str, default="", help="Optional short sub-line")
+    parser.add_argument("--style", type=str, default="clean", choices=["clean", "xhs_outline", "sticker_tag", "bottom_ask"])
+    parser.add_argument("--headline", type=str, default="")
+    parser.add_argument("--subline", type=str, default="")
     parser.add_argument("--position", type=str, default="top", choices=["top", "upper", "bottom"])
-    parser.add_argument(
-        "--color-scheme",
-        type=str,
-        default="yellow_black",
-        choices=list(OUTLINE_SCHEMES.keys()),
-        help="Color scheme for xhs_outline style",
-    )
-    parser.add_argument(
-        "--phone-grain",
-        type=float,
-        default=0.08,
-        help="Subtle smartphone sensor grain (0 to disable, default 0.08)",
-    )
+    parser.add_argument("--color-scheme", type=str, default="yellow_black", choices=list(OUTLINE_SCHEMES.keys()))
+    parser.add_argument("--phone-grain", type=float, default=0.08)
     parser.add_argument(
         "--cleavage-motion-blur",
         action="store_true",
         help="Apply light feathered horizontal motion blur ONLY over the cleavage ellipse (pelvic triangle untouched)",
     )
     parser.add_argument(
+        "--pose-preset",
+        type=str,
+        default="",
+        choices=["", *POSE_CLEAVAGE_BOXES.keys()],
+        help="Optional pose-calibrated cleavage ellipse preset (ignored if --cleavage-box is explicitly provided)",
+    )
+    parser.add_argument(
         "--cleavage-box",
         type=str,
-        default="0.43,0.19,0.60,0.29",
-        help="Normalized x1,y1,x2,y2 ellipse for cleavage motion blur (default: 0.43,0.19,0.60,0.29)",
+        default="",
+        help="Explicit normalized x1,y1,x2,y2 ellipse for cleavage motion blur (overrides --pose-preset)",
     )
-    parser.add_argument("--motion-length", type=int, default=27, help="Motion blur kernel length in pixels (default: 27)")
-    parser.add_argument("--motion-angle", type=float, default=5.0, help="Motion blur angle in degrees (default: 5.0)")
-    parser.add_argument("--motion-feather", type=int, default=18, help="Alpha mask feather radius in pixels (default: 18)")
-    parser.add_argument("--motion-alpha", type=int, default=245, help="Peak blend opacity 0-255 (default: 245)")
-    parser.add_argument("--allow-raw-text", action="store_true", help="Bypass overlay guard (not recommended)")
-    parser.add_argument("--out", type=Path, default=Path("./output/note_single.jpg"), help="Single output image path")
+    parser.add_argument("--motion-length", type=int, default=27)
+    parser.add_argument("--motion-angle", type=float, default=5.0)
+    parser.add_argument("--motion-feather", type=int, default=18)
+    parser.add_argument("--motion-alpha", type=int, default=245)
+    parser.add_argument("--allow-raw-text", action="store_true")
+    parser.add_argument("--out", type=Path, default=Path("./output/note_single.jpg"))
     args = parser.parse_args()
 
     if not args.image.exists():
         raise FileNotFoundError(f"Input image not found: {args.image}")
+
+    if args.cleavage_box.strip():
+        box = parse_box(args.cleavage_box)
+    elif args.pose_preset:
+        box = POSE_CLEAVAGE_BOXES[args.pose_preset]
+    else:
+        box = (0.43, 0.19, 0.60, 0.29)
 
     out_file = render_single(
         src_image=args.image,
@@ -434,7 +417,7 @@ def main() -> None:
         phone_grain=args.phone_grain,
         allow_raw_text=args.allow_raw_text,
         cleavage_motion_blur=args.cleavage_motion_blur,
-        cleavage_box=parse_box(args.cleavage_box),
+        cleavage_box=box,
         motion_length=args.motion_length,
         motion_angle=args.motion_angle,
         motion_feather=args.motion_feather,

@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """
-Reusable Safe Photo Library Manager & Batch Codex Generator (Pro v1.3).
+Reusable 5D Real-Person Photo Library Manager & Batch Codex Generator (Pro v1.4).
 
-Manages `image_library/photos/` and `image_library/manifest.json`:
-  - Supports Pro v1.3 0-skin / full-outerwear safe visual modes (`mannequin_atelier`,
-    `wardrobe_flatlay`, `full_outerwear_ootd`, `fabric_macro_flatlay`)
-  - Tracks `visual_mode` & `cleavage_blur_box` per photo so `pick --safe-only` selects
-    0-skin/full-outerwear photos first, and legacy try-on photos automatically tell you the
-    exact cleavage-only light motion blur coordinates to pass to `render_single_shot.py`.
+Pro v1.4 Default Workflow:
+  - `generate` defaults to `--visual-mode real_person_tryon` (5D real Chinese female home try-on
+    via Codex CLI with garment reference) AND AUTOMATICALLY applies **cleavage-only light horizontal
+    motion blur** (`length=27, angle=5°, feather=18, alpha=245`) calibrated to the drawn pose
+    while leaving the lower pelvic triangle 100% sharp & untouched!
+  - `pick` defaults to picking real-person try-on photos (with `--real-person-only` or `--visual-mode`),
+    and reports whether `cleavage_motion_blur_applied` is already baked in or needs `render_single_shot.py --cleavage-motion-blur`.
 
 Usage:
   python scripts/image_library.py list
-  python scripts/image_library.py pick --safe-only --mark-used
-  python scripts/image_library.py generate --count 2 --visual-mode mannequin_atelier
+  python scripts/image_library.py pick --real-person-only --mark-used
+  python scripts/image_library.py generate --count 2
+  python scripts/image_library.py generate --count 1 --garment champagne_3pc
 """
 
 from __future__ import annotations
@@ -38,14 +40,14 @@ import render_single_shot as single_shot  # noqa: E402
 
 def load_manifest() -> dict[str, Any]:
     if not MANIFEST_FILE.exists():
-        return {"version": "1.3", "updated_at": "", "items": []}
+        return {"version": "1.4", "updated_at": "", "items": []}
     return json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
 
 
 def save_manifest(data: dict[str, Any]) -> None:
     LIB_DIR.mkdir(parents=True, exist_ok=True)
     PHOTOS_DIR.mkdir(parents=True, exist_ok=True)
-    data["version"] = "1.3"
+    data["version"] = "1.4"
     data["updated_at"] = datetime.now().isoformat(timespec="seconds")
     MANIFEST_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -62,9 +64,17 @@ def next_id(items: list[dict[str, Any]]) -> str:
     return f"lib_{max_num + 1:03d}"
 
 
-def normalize_to_library_jpg(src: Path, dst: Path) -> None:
+def normalize_to_library_jpg(
+    src: Path,
+    dst: Path,
+    apply_cleavage_blur: bool = False,
+    cleavage_box_str: str = "0.43,0.19,0.60,0.29",
+) -> None:
     dst.parent.mkdir(parents=True, exist_ok=True)
     img = single_shot.fit_3_4(src)
+    if apply_cleavage_blur:
+        box = single_shot.parse_box(cleavage_box_str)
+        img = single_shot.apply_cleavage_motion_blur(img, box=box, length=27, angle_deg=5.0, feather=18, alpha=245)
     img.save(dst, "JPEG", quality=93, subsampling=0, optimize=True)
 
 
@@ -76,7 +86,8 @@ def add_item_to_library(
     photo_style: str,
     pose_angle: str,
     prompt: str,
-    visual_mode: str = "mannequin_atelier",
+    visual_mode: str = "real_person_tryon",
+    apply_cleavage_blur: bool = True,
     cleavage_blur_box: str = "",
     source: str = "codex_image_generation",
     note: str = "",
@@ -84,17 +95,22 @@ def add_item_to_library(
     manifest = load_manifest()
     items = manifest.setdefault("items", [])
     item_id = next_id(items)
-    slug = f"{item_id}_{visual_mode}_{realshot_scene}.jpg"
+    slug = f"{item_id}_{garment_style}_{realshot_scene}.jpg"
     dst = PHOTOS_DIR / slug
-    normalize_to_library_jpg(src_image, dst)
+
+    is_tryon = visual_mode == "real_person_tryon"
+    box_str = cleavage_blur_box or preflight.POSE_SPECS.get(pose_angle, {}).get("cleavage_box", "0.43,0.19,0.60,0.29")
+    should_blur = is_tryon and apply_cleavage_blur
+    normalize_to_library_jpg(src_image, dst, apply_cleavage_blur=should_blur, cleavage_box_str=box_str)
 
     entry = {
         "id": item_id,
         "file": f"image_library/photos/{slug}",
         "source": source,
         "visual_mode": visual_mode,
-        "requires_cleavage_motion_blur": visual_mode == "legacy_tryon",
-        "cleavage_blur_box": cleavage_blur_box,
+        "cleavage_motion_blur_applied": should_blur,
+        "requires_cleavage_motion_blur": is_tryon and not should_blur,
+        "cleavage_blur_box": box_str if is_tryon else "",
         "garment_style": garment_style,
         "model_archetype": model_archetype,
         "realshot_scene": realshot_scene,
@@ -115,15 +131,17 @@ def cmd_list(args: argparse.Namespace) -> None:
     manifest = load_manifest()
     items = manifest.get("items", [])
     summary = {
+        "version": manifest.get("version", "1.4"),
         "total": len(items),
-        "safe_v13_count": sum(1 for x in items if x.get("visual_mode", "legacy_tryon") != "legacy_tryon"),
+        "real_person_count": sum(1 for x in items if x.get("visual_mode") in ("real_person_tryon", "legacy_tryon")),
         "unused": sum(1 for x in items if x.get("used_count", 0) == 0),
         "items": [
             {
                 "id": x["id"],
                 "file": x["file"],
-                "visual_mode": x.get("visual_mode", "legacy_tryon"),
-                "requires_cleavage_motion_blur": x.get("requires_cleavage_motion_blur", x.get("visual_mode", "legacy_tryon") == "legacy_tryon"),
+                "visual_mode": x.get("visual_mode", "real_person_tryon"),
+                "cleavage_motion_blur_applied": x.get("cleavage_motion_blur_applied", False),
+                "requires_cleavage_motion_blur": x.get("requires_cleavage_motion_blur", False),
                 "cleavage_blur_box": x.get("cleavage_blur_box", ""),
                 "garment_style": x.get("garment_style"),
                 "used_count": x.get("used_count", 0),
@@ -139,10 +157,12 @@ def cmd_pick(args: argparse.Namespace) -> None:
     manifest = load_manifest()
     items = manifest.get("items", [])
     pool = list(items)
-    if args.safe_only:
-        pool = [x for x in pool if x.get("visual_mode", "legacy_tryon") != "legacy_tryon"]
+    if args.real_person_only:
+        pool = [x for x in pool if x.get("visual_mode") in ("real_person_tryon", "legacy_tryon")]
+    elif args.safe_only:
+        pool = [x for x in pool if x.get("visual_mode") not in ("real_person_tryon", "legacy_tryon")]
     if args.visual_mode:
-        pool = [x for x in pool if x.get("visual_mode", "legacy_tryon") == args.visual_mode]
+        pool = [x for x in pool if x.get("visual_mode") == args.visual_mode]
     if args.garment:
         pool = [x for x in pool if x.get("garment_style") == args.garment]
     if not pool:
@@ -174,6 +194,7 @@ def cmd_import(args: argparse.Namespace) -> None:
         pose_angle=args.pose,
         prompt=args.prompt,
         visual_mode=args.visual_mode,
+        apply_cleavage_blur=not args.no_cleavage_blur,
         cleavage_blur_box=args.cleavage_blur_box,
         source=args.source,
         note=args.note,
@@ -184,61 +205,62 @@ def cmd_import(args: argparse.Namespace) -> None:
 def cmd_generate(args: argparse.Namespace) -> None:
     manifest = load_manifest()
     existing = manifest.get("items", [])
-    recent_vmodes = [x.get("visual_mode", "") for x in existing[-3:]]
     recent_garments = [x.get("garment_style", "") for x in existing[-4:]]
     recent_models = [x.get("model_archetype", "") for x in existing[-4:]]
+    recent_scenes = [x.get("realshot_scene", "") for x in existing[-4:]]
     recent_styles = [x.get("photo_style", "") for x in existing[-4:]]
+    recent_poses = [x.get("pose_angle", "") for x in existing[-4:]]
 
+    vmode = args.visual_mode or "real_person_tryon"
     created = []
     tmp_dir = SKILL_ROOT / "output" / "_codex_tmp"
     tmp_dir.mkdir(parents=True, exist_ok=True)
 
     for i in range(args.count):
-        vmode = args.visual_mode or preflight.pick_fresh(list(preflight.VISUAL_MODES.keys()), recent_vmodes)
         garment = args.garment or preflight.pick_fresh(list(preflight.GARMENT_SPECS.keys()), recent_garments)
         model = preflight.pick_fresh(list(preflight.MODEL_SPECS.keys()), recent_models)
+        scene = preflight.pick_fresh(list(preflight.SCENE_SPECS.keys()), recent_scenes)
         style = preflight.pick_fresh(list(preflight.PHOTO_STYLE_SPECS.keys()), recent_styles)
-
-        if vmode == "mannequin_atelier":
-            scene, pose = "atelier_wood_studio", "mannequin_34_back"
-        elif vmode == "wardrobe_flatlay":
-            scene, pose = "walkin_closet_wood", "wardrobe_folded_neat"
-        elif vmode == "fabric_macro_flatlay":
-            scene, pose = "linen_worktable_flatlay", "macro_fabric_detail"
+        if scene == "bedroom_mirror_selfie" or style == "mirror_casual_snapshot":
+            pose = "mirror_phone_hide_face"
         else:
-            scene = random.choice(["sunny_balcony_curtain", "fitting_room_warm"])
-            pose = "outerwear_medium_full"
+            non_mirror = [p for p in preflight.POSE_SPECS.keys() if p != "mirror_phone_hide_face"]
+            pose = preflight.pick_fresh(non_mirror, recent_poses)
 
         prompt = preflight.build_dynamic_prompt(garment, model, scene, style, pose, "clean", visual_mode=vmode)
         ref_abs = None if vmode == "full_outerwear_ootd" else (SKILL_ROOT / preflight.GARMENT_SPECS[garment]["ref"])
         tmp_png = tmp_dir / f"gen_{i+1}_{int(datetime.now().timestamp())}.png"
 
-        print(f"[{i+1}/{args.count}] Generating safe v1.3 photo via Codex: {vmode} | {garment} | {scene} | {style}", flush=True)
+        print(f"[{i+1}/{args.count}] Generating Pro v1.4 photo via Codex: {vmode} | {garment} | {model} | {scene} | {pose}", flush=True)
         codex_gen.generate_via_codex(prompt=prompt, out_path=tmp_png, ref_image=ref_abs, timeout_sec=args.timeout)
 
         entry = add_item_to_library(
             src_image=tmp_png,
             garment_style=garment,
-            model_archetype=model if vmode == "full_outerwear_ootd" else "none_no_human",
+            model_archetype=model,
             realshot_scene=scene,
             photo_style=style,
             pose_angle=pose,
             prompt=prompt,
             visual_mode=vmode,
+            apply_cleavage_blur=not args.no_cleavage_blur,
             source="codex_image_generation",
-            note=f"{preflight.VISUAL_MODES[vmode]['cn']} / {preflight.SCENE_SPECS[scene]['cn']}",
+            note=f"{preflight.MODEL_SPECS[model]['cn']} / {preflight.SCENE_SPECS[scene]['cn']}（仅乳沟轻量运动模糊）"
+            if vmode == "real_person_tryon"
+            else f"{preflight.VISUAL_MODES[vmode]['cn']}",
         )
         try:
             tmp_png.unlink()
         except Exception:
             pass
 
-        recent_vmodes.append(vmode)
         recent_garments.append(garment)
         recent_models.append(model)
+        recent_scenes.append(scene)
         recent_styles.append(style)
+        recent_poses.append(pose)
         created.append(entry)
-        print(f"  -> Saved {entry['id']}: {entry['file']}", flush=True)
+        print(f"  -> Saved {entry['id']}: {entry['file']} (cleavage_blur={entry['cleavage_motion_blur_applied']})", flush=True)
 
     print(json.dumps({"generated": len(created), "items": created}, ensure_ascii=False, indent=2))
 
@@ -249,29 +271,32 @@ def main() -> None:
     if hasattr(sys.stderr, "reconfigure"):
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-    parser = argparse.ArgumentParser(description="Safe Photo Library Manager & Batch Codex Generator (Pro v1.3).")
+    parser = argparse.ArgumentParser(description="5D Real-Person Photo Library Manager & Batch Codex Generator (Pro v1.4).")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_list = sub.add_parser("list", help="List all photos in image_library/manifest.json")
     p_list.set_defaults(func=cmd_list)
 
     p_pick = sub.add_parser("pick", help="Pick least-used photo from image_library")
-    p_pick.add_argument("--safe-only", action="store_true", help="Pick only Pro v1.3 0-skin/full-outerwear safe photos")
+    p_pick.add_argument("--real-person-only", action="store_true", help="Pick only real-person try-on photos (recommended default in v1.4)")
+    p_pick.add_argument("--safe-only", action="store_true", help="Pick only 0-skin backup photos")
     p_pick.add_argument("--visual-mode", type=str, default="", help="Filter by visual_mode")
     p_pick.add_argument("--garment", type=str, default="", help="Optional garment_style filter")
     p_pick.add_argument("--mark-used", action="store_true", help="Increment used_count in manifest")
     p_pick.set_defaults(func=cmd_pick)
 
-    p_gen = sub.add_parser("generate", help="Batch-generate N fresh safe 3:4 photos via Codex CLI into image_library")
-    p_gen.add_argument("--count", type=int, default=1, help="Number of fresh photos to generate")
-    p_gen.add_argument("--visual-mode", type=str, default="", help="Optional fixed safe visual_mode")
-    p_gen.add_argument("--garment", type=str, default="", help="Optional fixed garment_style")
-    p_gen.add_argument("--timeout", type=int, default=240, help="Per-image Codex timeout in seconds")
+    p_gen = sub.add_parser("generate", help="Batch-generate N fresh 3:4 real-person try-on photos via Codex CLI (auto cleavage-only motion blur)")
+    p_gen.add_argument("--count", type=int, default=1)
+    p_gen.add_argument("--visual-mode", type=str, default="real_person_tryon")
+    p_gen.add_argument("--garment", type=str, default="")
+    p_gen.add_argument("--no-cleavage-blur", action="store_true", help="Skip automatic cleavage-only motion blur during import")
+    p_gen.add_argument("--timeout", type=int, default=240)
     p_gen.set_defaults(func=cmd_generate)
 
     p_imp = sub.add_parser("import", help="Import an existing generated image into image_library")
     p_imp.add_argument("--image", type=Path, required=True)
-    p_imp.add_argument("--visual-mode", default="mannequin_atelier")
+    p_imp.add_argument("--visual-mode", default="real_person_tryon")
+    p_imp.add_argument("--no-cleavage-blur", action="store_true")
     p_imp.add_argument("--cleavage-blur-box", default="")
     p_imp.add_argument("--garment", required=True)
     p_imp.add_argument("--model", required=True)
