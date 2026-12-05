@@ -1,11 +1,13 @@
-# Pro v1.4 真人 5 维居家实拍 + 仅乳沟区轻量运动模糊规范
+# Pro v1.5 脖子以下好身材 5 维实拍 + 仅乳沟区运动模糊 + 封面随笔/价格锚点叠字规范
 
-> **v1.4 核心视觉策略**：
+> **v1.5 核心视觉策略**：
 > 1. **默认生图模式回归「真人 5 维居家试穿实拍 (`real_person_tryon`)」+ 严格脖子以下构图 + 好身材比例**：
 >    - **绝不露脖子以上**：3:4 画面上沿强制从**颈根/锁骨线**开始裁切至大腿中下段/膝上，严禁露出头、脸、下巴、下颌线、颈部以上、发丝或举手机遮脸；
 >    - **高转化好身材模型**：6 类模特统一升级为直角肩锁骨、纤细紧致手臂、小蛮腰、平坦腰腹、饱满流畅沙漏腰臀比与修长紧致大腿（保持自然真实肤质与手机自然光，拒绝塑料磨皮感）；
 > 2. **强制后处理：仅对乳沟区做水平运动模糊（三角区完全不模糊）**：所有真人试穿图必须经过 `scripts/render_single_shot.py --cleavage-motion-blur` 处理（默认 `length=41px, angle=5°, gaussian=4.5, feather=20px, alpha=252`），充分柔化乳沟沟线、不糊成一团、不蹭花杯面刺绣与腰封蕾丝，**下腹三角区保持 100% 清晰**；
-> 3. **自动内置于图库生成**：运行 `python scripts/image_library.py generate --count N` 生成全新真人实拍图时，会自动按抽中姿势对应的 `cleavage_box` 完成仅乳沟区轻量运动模糊并入库。
+> 3. **新增 v1.5 封面随机随笔 / 价格锚点叠字（拉高点击率与观看率）**：
+>    - 图库底图（`image_library/photos/lib_*.jpg`）保持无字复用；发帖前通过 `render_single_shot.py` 默认在下三分之一安全区（`--position lower`）叠加随机随笔感/价格锚点提问文案（如 **`6980是智商税吗？`**、**`3980和几百块差在哪？`**、**`300和3000差在哪？`**），不遮挡锁骨、腰线与三角区；
+>    - 支持 5 种封面叠字样式：`casual_note`（小红书原生微倾随笔便签）、`price_hook_card`（磨砂玻璃价格锚点提问卡，自动高亮数字）、`xhs_outline`、`sticker_tag`、`bottom_ask`，以及 `--random-overlay` 一键随机。
 
 ---
 
@@ -25,26 +27,36 @@
 
 ---
 
-## 二、 仅乳沟区轻量运动模糊命令（三角区完全不处理）
+## 二、 仅乳沟区运动模糊 + 封面随笔/价格锚点叠字命令（三角区完全不处理）
 
 ```bash
-# 1. 对 Codex 生成的新真人实拍图按姿势预设一键后处理
+# 1. 对已模糊的图库底图（如 lib_009）叠加价格锚点提问卡（推荐默认下三分之一安全区）
+python scripts/render_single_shot.py \
+  --image image_library/photos/lib_009_black_corset_3pc_fitting_room_warm.jpg \
+  --style price_hook_card \
+  --headline "6980是智商税吗？" \
+  --subline "体雕价位拆解 · 做攻略必看" \
+  --position lower \
+  --out ./output/note_single.jpg
+
+# 2. 对已模糊底图叠加小红书随笔感微倾便签
+python scripts/render_single_shot.py \
+  --image image_library/photos/lib_009_black_corset_3pc_fitting_room_warm.jpg \
+  --style casual_note \
+  --headline "3980和几百块差在哪？" \
+  --subline "设计师算笔成本账" \
+  --position lower \
+  --out ./output/note_single.jpg
+
+# 3. 对 Codex 新生原图一键完成「仅乳沟运动模糊 + 随机随笔/价格锚点叠字」
 python scripts/render_single_shot.py \
   --image ./output/raw_codex.png \
-  --style clean \
   --cleavage-motion-blur \
   --pose-preset relaxed_hand_on_hip \
+  --random-overlay \
   --out ./output/note_single.jpg
 
-# 2. 对已有真人图库照片按精准坐标后处理（如 lib_004）
-python scripts/render_single_shot.py \
-  --image image_library/photos/lib_004_black_teal_flatlay_set_fitting_room_warm.jpg \
-  --style clean \
-  --cleavage-motion-blur \
-  --cleavage-box 0.58,0.20,0.71,0.30 \
-  --out ./output/note_single.jpg
-
-# 3. 批量生成全新真人图并自动完成仅乳沟轻量运动模糊入库
+# 4. 批量生成全新真人无字底图并自动完成仅乳沟运动模糊入库（便于多帖复用不同封面文字）
 python scripts/image_library.py generate --count 2
 ```
 

@@ -1,6 +1,6 @@
-schema_version: "1.4"
+schema_version: "1.5"
 document_purpose: "Machine-readable quickstart & handoff manifest for AI agents starting a fresh conversation."
-updated_at: "2026-12-04"
+updated_at: "2026-12-05"
 
 repository:
   github_url: "https://github.com/orikami048/nobeemas-xhs-fitting-skill"
@@ -9,10 +9,10 @@ repository:
   recommended_branch: "pro-skill"
   branches:
     pro-skill:
-      version: "v1.4"
+      version: "v1.5"
       global_skill_name: "nobeemas-xhs-fitting-pro"
       global_skill_path: "C:/Users/kami/.gemini/config/skills/nobeemas-xhs-fitting-pro"
-      role: "Primary active Pro branch: multi-persona female body-sculpting (体雕/体雕衣) advisor using 5D REAL-PERSON home try-on photography + mandatory CLEAVAGE-ONLY LIGHT MOTION BLUR (pelvic triangle untouched) + v1.3 hard-blocked anti-suggestive copy redline across 3 personas (量体师/设计师/身材老师), 24 desensitized topics, 5 writing formats, and flexible budget philosophy."
+      role: "Primary active Pro branch: multi-persona female body-sculpting (体雕/体雕衣) advisor featuring (1) multi-tier Price Anchors & Value Comparisons for XHS shopping-guide readers, (2) airy Short-Paragraph + Break-Symbol formatting audited against walls of text, (3) Randomized Casual & Price-Anchor Cover Text Overlays (e.g. '6980是智商税吗？') in non-blocking lower safe areas, plus strict neck-down sculpted-figure 5D real-person photography, mandatory cleavage-only motion blur, and v1.3 anti-suggestive copy redlines across 3 personas (量体师/设计师/身材老师) and 30 desensitized topics."
     main:
       version: "v5.1"
       global_skill_name: "nobeemas-xhs-fitting"
@@ -37,10 +37,22 @@ local_environment:
     native_image_gen_flag: "-c features.image_generation=true"
     generated_images_dir: "C:/Users/kami/.codex/generated_images"
 
-core_rules_pro_v1_4:
+core_rules_pro_v1_5:
   target_audience: "Female users only (女性用户)"
   scope: "Nationwide organic traffic (全国自然流, location must be empty/None, NO city names)"
-  wide_topic_policy: "DO NOT restrict every post to '背夹款 vs 腰夹款'. Draw randomly from the 24 desensitized topics across 3 account personas."
+  wide_topic_policy: "Draw randomly from 30 desensitized topics across 3 account personas (10 per persona), prioritizing concrete price-anchor & cost-performance shopping guides (~85% weight)."
+  price_anchor_policy:
+    low_tier: "几十元–99元通码：面料偏硬刺肤、易卷边变形，反复踩雷吃灰更浪费钱"
+    value_tier: "单件 200–400 元 / 三件套千元档（800–1200 元）：透气网孔 + 平缝防卷 + 精准配码，高性价比稳穿区间"
+    high_markup_tier: "线下门店/美容院 3980–6980 元甚至上万：核心差价多在门店房租、提成与营销溢价，非高预算没必要盲冲"
+  paragraph_and_symbol_policy:
+    structure: "Split body (200–340 chars) into 4–6 airy short paragraphs separated by blank lines (<=75 chars/paragraph recommended; >130 chars/line or zero blank lines is blocked by audit)."
+    break_symbols: "Use light clean visual anchors (💰/▪️/👉/💡/📌/✔️/⚠️/①②③/｜/——) to avoid reading fatigue."
+  cover_text_overlay_policy:
+    default_styles: ["casual_note", "price_hook_card", "xhs_outline", "sticker_tag", "bottom_ask"]
+    default_position: "lower"
+    examples: ["6980是智商税吗？", "3980和几百块差在哪？", "300和3000差在哪？", "做体雕攻略必看这3档价", "单件两三百 vs 千元套装"]
+    reusable_base_photos: "Keep image_library/photos/lib_*.jpg text-free (cleavage-only blur baked in) and apply fresh cover text per post via render_single_shot.py."
   default_visual_policy:
     visual_mode: "real_person_tryon"
     description: "Generate realistic 5D Chinese female home try-on photos via Codex CLI (6 fit sculpted hourglass-figure models x 6 home scenes x 5 phone lighting styles x 5 strict neck-down/collarbone-down headless poses x 4 garment references — STRICTLY NOTHING ABOVE THE NECK: zero head/face/chin/jawline/hair/phone-near-face), and ALWAYS apply horizontal motion blur ONLY over the cleavage ellipse (length=41, angle=5 deg, gaussian=4.5, feather=20, alpha=252). NEVER blur the lower pelvic triangle."
@@ -48,19 +60,19 @@ core_rules_pro_v1_4:
   three_account_personas:
     - id: "measurer"
       cn: "量体师"
-      voice: "Data-driven measuring-tape authority (下围/腰节线/腰臀差/肩宽/躯干腰长), dismantling 'buying generic sizes by weight'."
+      voice: "Data-driven measuring-tape authority (下围/腰节线/腰臀差/肩宽/躯干腰长), pairing price-tier comparisons with accurate sizing."
     - id: "designer"
       cn: "设计师"
-      voice: "Pattern-making, seam/anti-roll construction, breathable hexagonal mesh craft, invisible outer-dress pairing, care longevity, and transparent cost breakdown."
+      voice: "Pattern-making, fabric cost breakdown (6980/3980 markup vs 200-400 single / ~1000 set), seam/anti-roll construction, and breathable hexagonal mesh craft."
     - id: "body_coach"
       cn: "身材老师"
-      voice: "Warm, anxiety-free daily posture & wearing companion (office sitting, parenting/housework, tightness myths, gentle wear-and-adjust habits)."
+      voice: "Warm, anxiety-free daily posture & high-value shopping-guide companion (avoiding cheap unused buys & 6980 overpaying)."
   five_randomized_writing_formats:
-    - "direct_verdict: 3 natural conversational paragraphs, NO numbered 1-2-3 list"
-    - "qa_myth_buster: 2 concise Q&A pairs (问/答)"
-    - "two_column_decision: 2 blocks (👉 适合/强推...)"
-    - "advisor_notes: warm natural daily observation matching current persona voice"
-    - "checklist_3tips: concise 2-3 tips without repeating boilerplate"
+    - "price_tier_guide: 4–6 short paragraphs with 💰/▪️/👉 comparing 3 price tiers + concise rational takeaway"
+    - "qa_myth_buster: 2 concise Q&A pairs (❓/💡 or 问/答) split into short lines with blank-line breaks"
+    - "two_column_decision: 2–3 blocks (👉/✔️/⚠️) separated by blank lines with ｜ or —— breaks"
+    - "advisor_notes: 4–5 light conversational paragraphs (<=65 chars each) highlighted with 📌/▫️"
+    - "checklist_3tips: hook + 3 blank-line-separated tips (①②③ or ▪️/✦) + crisp closing line"
   strict_prohibitions:
     anti_suggestive_copy_redline: "NEVER use Xiaohongshu '易引发不当联想' body/flesh words: 大胸, 丰满, 乳沟, 事业线, 深V, 胸型, 胸底盘, 胸部, 压胸, 空杯, 跑杯, 副乳, 软肉, 肉肉, 赘肉, 厚肉, 卡裆, 勒大腿, 大腿根, 压扁臀, 臀线, 拨肉, 挤出肉; and NEVER use risky topics #大胸显瘦 or #副乳. Replace with fashion-engineering/posture terms: 上身偏厚实, 腋下侧边线条, 后背轮廓, 上身承托移位, 下围贴合度, 下摆上滑, 裤口紧绷, 整理贴合."
     anti_fake_buyer_redline: "NEVER pretend to be a buyer, fabricate salon visits, tell before/after miracle stories, or ask '姐妹帮选/求推荐'."
@@ -77,7 +89,7 @@ core_rules_pro_v1_4:
     body_hard_max_chars: 400
     images_per_post: 1
     image_resolution: "1080x1440 (3:4)"
-    default_overlay_style: "clean"
+    default_overlay_style: "casual_note | price_hook_card (randomized non-blocking lower safe band; clean optional)"
 
 verified_safe_xhs_topics:
   core: ["体雕", "体雕衣", "背夹", "腰夹"]
@@ -108,7 +120,9 @@ quickstart_commands:
     cmd: "python scripts/generate_via_codex.py --ref <recommended.reference_image> --prompt \"<ready_image_prompt>\" --out output/raw_codex.png"
   step_3c_generate_batch_library_with_ref_and_auto_blur:
     cmd: "python scripts/image_library.py generate --count 2"
-  step_4_render_with_cleavage_motion_blur:
-    cmd: "python scripts/render_single_shot.py --image output/raw_codex.png --style clean --cleavage-motion-blur --pose-preset <pose> --out output/note_single.jpg"
+  step_4_render_with_overlay_on_library_photo:
+    cmd: 'python scripts/render_single_shot.py --image image_library/photos/lib_009_black_corset_3pc_fitting_room_warm.jpg --style price_hook_card --headline "6980是智商税吗？" --subline "体雕价位拆解 · 做攻略必看" --position lower --out output/note_single.jpg'
+  step_4b_render_raw_with_cleavage_blur_and_random_overlay:
+    cmd: "python scripts/render_single_shot.py --image output/raw_codex.png --cleavage-motion-blur --pose-preset <pose> --random-overlay --out output/note_single.jpg"
   step_5_record:
-    cmd: "python scripts/history_and_preflight.py record --persona <persona> --topic-id <tid> --visual-mode real_person_tryon --cleavage-motion-blur --pro-dimension <dim> --writing-format <fmt> --anchor-focus <focus> --garment-style <g> --model-archetype <m> --realshot-scene <sc> --photo-style <st> --pose-angle <po> --overlay-style clean --title <title> --body-len <len> --note-id <note_id>"
+    cmd: "python scripts/history_and_preflight.py record --persona <persona> --topic-id <tid> --visual-mode real_person_tryon --cleavage-motion-blur --pro-dimension <dim> --writing-format <fmt> --anchor-focus <focus> --garment-style <g> --model-archetype <m> --realshot-scene <sc> --photo-style <st> --pose-angle <po> --overlay-style <ov_style> --title <title> --body-len <len> --note-id <note_id>"

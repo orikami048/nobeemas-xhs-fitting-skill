@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """
-Body-Sculpting Pro Advisor Skill Planner & Compliance Auditor (Pro Branch v1.4).
+Body-Sculpting Pro Advisor Skill Planner & Compliance Auditor (Pro Branch v1.5).
 
-Upgrades in v1.4 (Real-Person 5D Try-On + Mandatory Cleavage-Only Light Motion Blur + v1.3 Desensitized Copy):
-  - Default Visual Mode = `real_person_tryon`:
-      Restores authentic 5D real-person Chinese female home try-on photography via Codex CLI
-      (6 realistic Chinese female models x 6 lived-in home scenes x 5 candid phone lighting styles
-      x 5 modest anonymous poses x 4 garment reference sets), paired with automatic/mandatory
-      CLEAVAGE-ONLY LIGHT MOTION BLUR (`render_single_shot.py --cleavage-motion-blur --pose-preset <pose>`,
-      length=41, angle=5°, feather=20, alpha=252 — strictly leaves the lower pelvic triangle sharp & untouched!).
-  - Keeps optional non-tryon safe modes (`mannequin_atelier`, `wardrobe_flatlay`, `full_outerwear_ootd`,
-    `fabric_macro_flatlay`) selectable via `--visual-mode`.
-  - Preserves 100% of v1.3 Anti-Suggestive Copywriting Redlines (`SUGGESTIVE_BODY_REGEX` +
-    `SUGGESTIVE_TOPIC_BANNED`), 3 Account Personas (`measurer` 量体师 / `designer` 设计师 /
-    `body_coach` 身材老师), 24 desensitized randomized topics, 5 randomized writing formats,
-    flexible budget philosophy, anti-fake-buyer guard, female-only audience, and live topic audit.
+Upgrades in v1.5 (Price Anchors & Comparisons + Paragraph/Symbol Rhythm + Casual/Price-Anchor Cover Text):
+  1. **Price Anchors & Value-Comparison Strategy (价格锚点 · 多做价位对比攻略)**:
+     - Recognizes that Xiaohongshu readers come to do high cost-performance shopping research (做性价比攻略);
+     - Expands TOPIC_POOL to 30 desensitized topics (adds 6 dedicated price-anchor/comparison topics across
+       量体师/设计师/身材老师) and elevates multi-tier price comparisons (e.g. 百元通码 vs 两三百单件 / 千元档套装
+       vs 线下 3980–6980 高溢价) as primary anchor focuses while preserving flexible-budget tone.
+  2. **Strong Paragraph Rhythm & Symbol Break Formatting (强段落感 · 符号断句防阅读疲劳)**:
+     - All 5 randomized writing formats enforce airy short paragraphs (4–6 short blocks separated by blank lines,
+       <=75 chars/paragraph) paired with clean visual break symbols (`💰`/`▪️`/`👉`/`💡`/`📌`/`✔️`/`⚠️`/`｜`/`——`);
+     - `audit` automatically checks paragraph count, max single-paragraph length, and visual break symbols.
+  3. **Randomized Casual & Price-Anchor Cover Text Overlays (图片加随机随笔/价格锚点文字提点击率)**:
+     - `suggest` recommends high-CTR non-blocking cover overlays (e.g. `6980是智商税吗？`, `3980和几百块差在哪？`)
+       using `render_single_shot.py` (`casual_note` / `price_hook_card` / `xhs_outline` / `sticker_tag` / `bottom_ask`).
+  4. **Preserves 100% of v1.4 Visual & v1.3 Anti-Suggestive Compliance Redlines**:
+     - Strict neck-down sculpted-figure 5D real-person photography + cleavage-only horizontal motion blur
+       (`length=41, angle=5°, gaussian=4.5, feather=20, alpha=252`, pelvic triangle 100% untouched);
+     - Strict anti-suggestive body/flesh word blocking (`SUGGESTIVE_BODY_REGEX`), anti-fake-buyer guard,
+       brand-zero, medical-zero, ad-law-zero, female-only audience, and live XHS topic audit.
 """
 
 from __future__ import annotations
@@ -41,22 +46,22 @@ DEFAULT_XHS_ROOT = Path(r"D:\projects\xhs-all-in-one")
 PERSONAS: dict[str, dict[str, Any]] = {
     "measurer": {
         "cn": "量体师",
-        "tone": "严谨务实、数据感强、拿软尺说话（下围/腰节线/腰臀差/肩宽/躯干腰长），直击按体重盲买通码的痛点",
-        "preferred_anchors": ["service_only", "comfort_and_service", "comfort_only"],
+        "tone": "严谨务实、数据感强、拿软尺说话（下围/腰节线/腰臀差/肩宽/躯干腰长），善用清晰价位对比帮做攻略的姐妹避开按体重盲买通码与虚高门店溢价",
+        "preferred_anchors": ["price_tier_compare", "price_and_service", "budget_flexible_anchor"],
         "preferred_visual_modes": ["real_person_tryon"],
         "default_tags": ["体雕", "体雕衣", "梨形身材穿搭", "显瘦内搭", "内衣分享", "收腹内搭"],
     },
     "designer": {
         "cn": "设计师",
-        "tone": "内衣打版与面料工艺视角、理性审美，擅长拆解剪裁受力分区、无骨平缝走线、防卷边工艺、六角透气网孔与价位成本真相",
-        "preferred_anchors": ["comfort_and_budget", "budget_flexible", "comfort_only"],
+        "tone": "内衣打版与面料工艺视角、理性审美，擅长算清成本账（对比百元通码/两三百单件/千元档套装/线下3980–6980溢价）并拆解剪裁受力分区、无骨平缝走线、防卷边与六角透气网孔",
+        "preferred_anchors": ["price_tier_compare", "price_and_comfort", "budget_flexible_anchor"],
         "preferred_visual_modes": ["real_person_tryon"],
         "default_tags": ["体雕", "体雕衣", "内衣分享", "显瘦内搭", "收腹内搭", "旗袍穿搭"],
     },
     "body_coach": {
         "cn": "身材老师",
-        "tone": "温柔有温度、无焦虑感、懂女性日常作息（上班伏案/居家带娃/聚餐穿搭），强调穿得住、松紧适度、整理贴合手法与长期陪伴",
-        "preferred_anchors": ["comfort_and_service", "comfort_only", "comfort_and_budget"],
+        "tone": "温柔有温度、无焦虑感、懂女性日常作息与做性价比攻略的顾虑，善用通俗价位锚点对比强调穿得住、松紧适度、整理贴合手法与少花试错冤枉钱",
+        "preferred_anchors": ["price_and_comfort", "price_and_service", "price_tier_compare"],
         "preferred_visual_modes": ["real_person_tryon"],
         "default_tags": ["体雕", "体雕衣", "久坐", "全职妈妈", "产后穿搭", "职场穿搭"],
     },
@@ -77,8 +82,8 @@ PRO_DIMENSIONS: dict[str, dict[str, Any]] = {
         "tags": ["体雕", "体雕衣", "内衣分享", "显瘦内搭", "收腹内搭", "微胖穿搭"],
     },
     "by_budget": {
-        "cn": "从经济条件角度选款（丰俭由人：效果与价格无直接关系）",
-        "guidance": "经济条件一般选几百块剪裁合身的款一样能穿；预算宽裕优先为更亲肤柔软、透气不刺人的好面料买单",
+        "cn": "从价格锚点与性价比攻略选款（百元通码 vs 两三百单件/千元档套装 vs 3980/6980线下溢价）",
+        "guidance": "小红书姐妹都是来做性价比攻略的：多做清晰多档价位对比，拆解6980/3980高价溢价真相，说明单件两三百/套装千元档把版型与舒适度兼顾好就很有性价比，丰俭由人不交智商税",
         "tags": ["体雕", "体雕衣", "内衣分享", "收腹内搭", "显瘦内搭", "腰夹"],
     },
     "by_scene": {
@@ -195,6 +200,24 @@ TOPIC_POOL: list[dict[str, Any]] = [
         "titles": ["穿修身裙露裤痕显紧绷？量体师看漏了腿围", "假胯宽挑高腰平角裤：这2个围度要对齐"],
         "tags": ["体雕", "体雕衣", "梨形身材穿搭", "修身连衣裙", "显瘦内搭", "内衣分享"],
     },
+    {
+        "id": "m_price_tier_guide",
+        "persona": "measurer",
+        "dimension": "by_budget",
+        "cn": "做攻略必看：百元通码、两三百单件、6980体雕的尺码与成本差在哪",
+        "angle": "按价位梯队用软尺与版型数据对比：百元通码难贴合易吃灰，两三百单件/千元档套装配准围度就足够稳，线下3980–6980多半贵在门店与层层提成。",
+        "titles": ["体雕卖6980是智商税吗？量体师拆解3档价", "做体雕攻略必看：百元、千元和6980差在哪"],
+        "tags": ["体雕", "体雕衣", "内衣分享", "显瘦内搭", "收腹内搭", "梨形身材穿搭"],
+    },
+    {
+        "id": "m_budget_split_buy",
+        "persona": "measurer",
+        "dimension": "by_budget",
+        "cn": "预算几百到一千怎么配码？量体师教你先挑合身单件不花冤枉钱",
+        "angle": "帮理性做攻略的姐妹算性价比账：预算有限不用硬冲大几千套餐，按围度痛点先配两三百核心单件或千元档合身套装，配合1对1量体一次穿对更省钱。",
+        "titles": ["买体雕花几百就够了吗？量体师教你省钱配码", "避开大几千溢价！几百到千元体雕怎么挑更值"],
+        "tags": ["体雕", "体雕衣", "腰夹", "背夹", "内衣分享", "收腹内搭"],
+    },
     # --- Persona 2: 设计师 (designer) ---
     {
         "id": "d_anti_roll_seams",
@@ -267,6 +290,24 @@ TOPIC_POOL: list[dict[str, Any]] = [
         "angle": "分享设计师保养经验：温凉水轻揉、忌机洗暴晒与拧干，保护高弹纤维回弹力，一件合身好内搭能舒服穿很久。",
         "titles": ["塑形内搭洗几次就松了？设计师教正确洗护", "设计师提醒：高弹体雕衣这样洗晒不易变形"],
         "tags": ["体雕", "体雕衣", "内衣分享", "显瘦内搭", "收腹内搭", "职场穿搭"],
+    },
+    {
+        "id": "d_6980_tax_breakdown",
+        "persona": "designer",
+        "dimension": "by_budget",
+        "cn": "6980体雕是智商税吗？设计师拆解线下高溢价 vs 千元档面料成本",
+        "angle": "从打版与纱线供应链说大实话：线下动辄3980/6980甚至上万，溢价主要在房租和营销；同等高弹透气网孔和平缝剪裁，千元档套装或两三百单件就能做到亲肤耐穿。",
+        "titles": ["6980体雕是智商税吗？设计师算笔成本账", "3980和千元档体雕差在哪？设计师拆解溢价"],
+        "tags": ["体雕", "体雕衣", "内衣分享", "显瘦内搭", "收腹内搭", "腰夹"],
+    },
+    {
+        "id": "d_300_vs_3000_fabric",
+        "persona": "designer",
+        "dimension": "by_budget",
+        "cn": "300块和3000块体雕面料差在哪？看懂这3处不交智商税",
+        "angle": "对比几十块廉价密织、300元左右高弹透气单件与3000元高价款的面料网孔、内衬平缝与防卷工艺，教做攻略的姐妹把每一分预算都花在舒适度与版型上。",
+        "titles": ["300和3000体雕差在哪？看懂3处不交智商税", "体雕价位差十倍？设计师带你对比面料和剪裁"],
+        "tags": ["体雕", "体雕衣", "内衣分享", "显瘦内搭", "修身连衣裙", "收腹内搭"],
     },
     # --- Persona 3: 身材老师 (body_coach) ---
     {
@@ -341,22 +382,46 @@ TOPIC_POOL: list[dict[str, Any]] = [
         "titles": ["穿礼服和聚餐吃席，内搭这样选才自在显利落", "身材老师聊穿搭：旗袍聚餐内搭这么选自在"],
         "tags": ["体雕", "体雕衣", "旗袍穿搭", "修身连衣裙", "显瘦内搭", "职场穿搭"],
     },
+    {
+        "id": "c_cost_perf_guide",
+        "persona": "body_coach",
+        "dimension": "by_budget",
+        "cn": "小红书高性价比体雕攻略：避开百元吃灰款和6980门店溢价坑",
+        "angle": "站在陪伴日常穿戴的角度做实用性价比攻略：百元通码刺皮肤穿两天必吃灰，6980高价门槛太高没必要硬冲；两三百单件或千元档套装挑亲肤透气+有人指导配码才真省心。",
+        "titles": ["做体雕攻略别踩坑：避开百元吃灰和6980溢价", "高性价比体雕怎么选？身材老师讲透3档预算"],
+        "tags": ["体雕", "体雕衣", "内衣分享", "收腹内搭", "职场穿搭", "产后穿搭"],
+    },
+    {
+        "id": "c_value_wear_choice",
+        "persona": "body_coach",
+        "dimension": "by_budget",
+        "cn": "花几百块穿出好体态：日常单件 vs 千元档套装怎么搭更值",
+        "angle": "帮上班族和宝妈把钱花在刀刃上：单件两三百先解决最在意的腰腹或肩背痛点，预算够再配千元档三件套，丰俭由人、穿得住才是真划算。",
+        "titles": ["体雕真要花大几千吗？身材老师给你算笔账", "单件两三百vs千元套装，日常怎么选更值？"],
+        "tags": ["体雕", "体雕衣", "背夹", "腰夹", "职场穿搭", "全职妈妈"],
+    },
 ]
 
 WRITING_FORMATS: dict[str, str] = {
-    "direct_verdict": "直给大白话段体（3个自然口语短段，绝不用 1️⃣2️⃣3️⃣ 序号列表）",
-    "qa_myth_buster": "高频问答辟谣体（用 2 组「问：… / 答：…」直接拆解误区，利落清爽）",
-    "two_column_decision": "对号入座分流体（用 2 块「👉 适合/强推……」直观分流，一眼看懂自己怎么选）",
-    "advisor_notes": "职业日常随笔体（按当前账号定位发一条有温度的真实工作观察，自然口语）",
-    "checklist_3tips": "精炼要点体（短平快 2-3 条干货，不机械套用固定三句话）",
+    "price_tier_guide": "价位梯队符号对比体（4–6个呼吸感短段，空行隔开，用 💰/▪️/👉 拆解3档价位对比 + 1句理性性价比总结，绝不写大段文字墙）",
+    "qa_myth_buster": "短行符号问答体（用 ❓/💡 或 问/答 分2组问答，每组答复拆为短句换行 + 空行隔开，一眼扫完不累眼）",
+    "two_column_decision": "对号分流呼吸感体（用 👉/✔️/⚠️ 直观分2–3块，每块独立空行 + 用「｜」或「——」做句内断句）",
+    "advisor_notes": "职业随笔短段体（4–5个轻盈口语短段，每段≤65字且空行隔开，用 📌/▫️ 点出价格对比与选款核心）",
+    "checklist_3tips": "符号要点攻略体（开篇1句钩子 + 空行 + 用 ①②③ 或 ▪️/✦ 列3条短要点，每条之间留空行 + 结尾1句点题）",
 }
 
 ANCHOR_FOCUS_OPTIONS: dict[str, str] = {
-    "comfort_only": "本篇重点讲【舒适度不刺人、穿得久才有效】（不必硬塞价位数字）",
-    "service_only": "本篇重点讲【1对1 老师指导量体配码与穿戴，避免自己盲买拉长改变周期】（不必硬塞价位数字）",
-    "budget_flexible": "本篇重点讲【按自己经济条件来，效果跟价格没有直接关系：几百块合身款也能穿，条件好选更舒适亲肤的面料】",
-    "comfort_and_service": "自然带出【舒适不刺人穿得久】+【1对1 老师指导少走弯路】",
-    "comfort_and_budget": "自然带出【按经济条件选、效果不唯价格论】+【条件允许选更舒适亲肤不刺人的款】",
+    "price_tier_compare": "【主力价格锚点对比】用清晰价位梯队做性价比对比（如：几十元百元通码易刺肤卷边吃灰 vs 两三百单件/千元档套装剪裁舒适性价比超高 vs 线下3980–6980门店高溢价）",
+    "price_and_comfort": "【价格锚点 + 舒适度】拆解3980/6980高价多花在门店营销，点明衣服要穿得久才有效，几百元单件或千元档套装把亲肤透气不刺人做到位就非常值",
+    "price_and_service": "【价格锚点 + 1对1老师指导】对比自己盲买通码反复踩雷花冤枉钱 vs 合理预算（单件两三百/套装千元档）配1对1老师量体配码一次穿合身，少交试错学费",
+    "budget_flexible_anchor": "【丰俭由人 + 具体价位带攻略】线条修饰效果与价格无直接关系：入门单件200–400元、成套千元档、预算宽裕升级高支亲肤网纱，拒绝盲冲6980虚高溢价",
+    "comfort_and_service": "【舒适度 + 1对1指导（轻价格调剂）】自然带出亲肤不刺人穿得久 + 1对1老师量体少走弯路，可顺带一句别盲买高溢价或低质通码",
+}
+
+PRICE_ANCHOR_TIERS: dict[str, str] = {
+    "low_tier": "几十元–99元通码：面料偏硬易刺皮肤、一坐就卷边变形，买两三条吃灰反而花冤枉钱",
+    "value_tier": "单件200–400元 / 三件套千元档（800–1200元）：透气六角网孔 + 平缝防卷剪裁 + 精准配码，日常穿得住、高性价比稳妥区间",
+    "high_markup_tier": "线下门店/美容院 3980–6980元甚至上万：核心差价多在门店房租、层层提成与包装溢价，非高预算没必要硬冲",
 }
 
 # ==============================================================================
@@ -644,10 +709,27 @@ POSE_SPECS: dict[str, dict[str, str]] = {
     },
 }
 
-OVERLAY_STYLES = ["clean", "clean", "clean", "sticker_tag"]
+OVERLAY_STYLES = ["casual_note", "price_hook_card", "xhs_outline", "sticker_tag", "bottom_ask"]
+
+COVER_OVERLAY_POOL: list[dict[str, str]] = [
+    {"headline": "6980是智商税吗？", "subline": "体雕价位拆解 · 做攻略必看", "position": "lower"},
+    {"headline": "3980和几百块差在哪？", "subline": "设计师算笔成本账", "position": "lower"},
+    {"headline": "体雕真要花大几千吗？", "subline": "理性性价比攻略", "position": "lower"},
+    {"headline": "300和3000差在哪？", "subline": "别为门店溢价买单", "position": "lower"},
+    {"headline": "花几百块就够穿了吗？", "subline": "量体师说句大实话", "position": "lower"},
+    {"headline": "6980的体雕到底值不值？", "subline": "看懂面料版型再下手", "position": "lower"},
+    {"headline": "百元和千元档怎么选？", "subline": "避开吃灰款和溢价坑", "position": "lower"},
+    {"headline": "做体雕攻略必看这3档价", "subline": "把钱花在刀刃上", "position": "lower"},
+    {"headline": "单件两三百 vs 千元套装", "subline": "按预算怎么搭更省心", "position": "lower"},
+    {"headline": "几百块能穿出好线条吗？", "subline": "关键看尺码与贴合度", "position": "lower"},
+    {"headline": "体雕越贵越管用吗？", "subline": "丰俭由人理性避坑", "position": "lower"},
+    {"headline": "买回家总吃灰太亏了！", "subline": "舒服穿得住才算高性价比", "position": "bottom"},
+    {"headline": "别再按体重盲买通码！", "subline": "省下试错冤枉钱", "position": "lower"},
+    {"headline": "一坐就卷边还花大几千？", "subline": "挑款盯紧这3处细节", "position": "lower"},
+]
 
 # ==============================================================================
-# 5. Pro Branch v1.4 Compliance & Anti-Suggestive Redlines (100% Preserved from v1.3)
+# 5. Pro Branch v1.5 Compliance & Anti-Suggestive Redlines (100% Preserved from v1.3/v1.4)
 # ==============================================================================
 BRAND_BANNED = ["璐比玛斯", "nobeemas"]
 PHOTO_META_BANNED = ["无滤镜实拍", "素颜实拍", "无滤镜", "实拍"]
@@ -671,11 +753,12 @@ MEDICAL_EFFICACY_REGEX = (
 )
 
 OVERLAY_BANNED = [
-    "医疗", "医用", "塑形衣", "塑性衣", "不到1000", "不到一千", "一千左右", "两三百",
+    "医疗", "医用", "医美", "塑形衣", "塑性衣", "燃脂", "脂肪", "立瘦", "治疗", "丰胸",
     "终生免费换新", "终身免费换新", "终生换新", "免费上门", "源头厂",
+    "加微信", "私信我", "扣1", "最划算", "最好", "最高", "第一名",
     "璐比玛斯", "nobeemas", "无滤镜", "实拍", "西服", "西装",
     "大胸", "丰满", "乳沟", "副乳", "软肉", "肉肉", "赘肉", "厚肉",
-    "空杯", "压胸", "跑杯", "胸底盘", "卡裆", "大腿根", "拨肉",
+    "空杯", "压胸", "跑杯", "胸底盘", "胸部", "卡裆", "大腿根", "拨肉",
 ]
 
 GENERAL_BANNED = [
@@ -699,7 +782,9 @@ STYLE_TELEMETRY_PATTERNS: dict[str, str] = {
 
 INSIGHT_COMFORT_REGEX = r"舒适|舒服|不刺人|刺人|刺皮肤|亲肤|穿得久|穿的久|穿得住|穿不住|坚持|透气|卷边"
 INSIGHT_SERVICE_REGEX = r"1对1|一对一|老师指导|专业指导|量体指导|老师手把手|老师帮|量体配码|老师带"
-INSIGHT_BUDGET_REGEX = r"经济条件|预算|几百块|丰俭由人|价格"
+INSIGHT_BUDGET_REGEX = r"经济条件|预算|几百块|几百|两三百|丰俭由人|价格|价位|性价比|溢价|智商税|千元|百元|3980|6980|\d{3,4}元?"
+INSIGHT_PRICE_ANCHOR_REGEX = r"几百|两三百|200|300|400|500|800|千元|1000|3000|3980|6980|几千|上万|百元|性价比|溢价|智商税|价位"
+FORMATTING_SYMBOL_REGEX = r"[▪▫▸▹✦•●◆◇🔹🔸📌💡👉👇✅✔️⚠️💰❓①②③④⑤⑥｜]|——"
 
 
 def load_jsonl_history() -> list[dict[str, Any]]:
@@ -877,14 +962,19 @@ def cmd_suggest(args: argparse.Namespace) -> None:
     w_format = pick_fresh(list(WRITING_FORMATS.keys()), recent_formats)
 
     if dim == "by_budget":
-        a_focus = random.choice(["budget_flexible", "comfort_and_budget"])
+        a_focus = random.choice(["price_tier_compare", "price_and_comfort", "budget_flexible_anchor"])
     elif dim == "by_fabric":
-        a_focus = random.choice(["comfort_only", "comfort_and_budget"])
+        a_focus = random.choice(["price_and_comfort", "price_tier_compare"])
     else:
         recent_anchors = [x.get("anchor_focus", "") for x in (persona_history[-3:] or recent_ledger[-3:])]
-        a_focus = pick_fresh(list(ANCHOR_FOCUS_OPTIONS.keys()), recent_anchors)
+        # ~85% prioritize price-anchor & comparison focuses for XHS shopping-guide intent
+        primary_price_anchors = ["price_tier_compare", "price_and_comfort", "price_and_service", "budget_flexible_anchor"]
+        if random.random() < 0.85:
+            a_focus = pick_fresh(primary_price_anchors, recent_anchors)
+        else:
+            a_focus = pick_fresh(list(ANCHOR_FOCUS_OPTIONS.keys()), recent_anchors)
 
-    # Pro v1.4 Default Visual Mode = real_person_tryon (+ mandatory cleavage-only light motion blur!)
+    # Pro v1.5 Default Visual Mode = real_person_tryon (+ mandatory cleavage-only motion blur + casual/price cover text!)
     valid_vmodes = list(VISUAL_MODES.keys())
     if args.visual_mode:
         if args.visual_mode not in VISUAL_MODES:
@@ -904,22 +994,40 @@ def cmd_suggest(args: argparse.Namespace) -> None:
         non_mirror_poses = [p for p in POSE_SPECS.keys() if p != "neck_down_mirror_waist"]
         pose = pick_fresh(non_mirror_poses, [x.get("pose_angle", "") for x in recent_ledger[-4:]])
 
-    overlay = "clean"
+    if args.no_overlay:
+        overlay = "clean"
+        overlay_headline = ""
+        overlay_subline = ""
+        overlay_position = "lower"
+    else:
+        recent_overlays = [x.get("overlay_style", "") for x in recent_ledger[-3:]]
+        overlay = pick_fresh(OVERLAY_STYLES, recent_overlays)
+        ov_pick = random.choice(COVER_OVERLAY_POOL)
+        overlay_headline = ov_pick["headline"]
+        overlay_subline = ov_pick["subline"]
+        overlay_position = ov_pick["position"]
+
     ready_prompt = build_dynamic_prompt(garment, model, scene, photo_style, pose, overlay, visual_mode=visual_mode)
     needs_ref = visual_mode != "full_outerwear_ootd"
     needs_cleavage_blur = visual_mode == "real_person_tryon"
     cleavage_box = POSE_SPECS[pose]["cleavage_box"] if needs_cleavage_blur else ""
+
+    overlay_args = (
+        f'--style {overlay} --headline "{overlay_headline}" --subline "{overlay_subline}" --position {overlay_position}'
+        if overlay != "clean"
+        else "--style clean"
+    )
     post_cmd = (
-        f"python scripts/render_single_shot.py --image <raw_img> --style clean "
+        f"python scripts/render_single_shot.py --image <raw_img> {overlay_args} "
         f"--cleavage-motion-blur --pose-preset {pose} --out output/note_single.jpg"
         if needs_cleavage_blur
-        else "python scripts/render_single_shot.py --image <raw_img> --style clean --out output/note_single.jpg"
+        else f"python scripts/render_single_shot.py --image <raw_img> {overlay_args} --out output/note_single.jpg"
     )
 
     rec = {
-        "mode": "Pro Skill v1.4（真人 5 维居家实拍 + 仅乳沟区轻量运动模糊 + 3大账号定位 × 24脱敏主题）",
+        "mode": "Pro Skill v1.5（价格锚点多档对比 + 段落感符号断句 + 封面随机随笔/价格锚点文字 + 脖子以下好身材实拍）",
         "image_count": 1,
-        "target_body_chars": "200-340 字（硬上限 400 字）",
+        "target_body_chars": "200-340 字（硬上限 400 字；拆成 4–6 个呼吸感短段，空行隔开 + 符号断句）",
         "recommended": {
             "persona": persona,
             "persona_cn": persona_spec["cn"],
@@ -933,6 +1041,7 @@ def cmd_suggest(args: argparse.Namespace) -> None:
             "writing_format_desc": WRITING_FORMATS[w_format],
             "anchor_focus": a_focus,
             "anchor_focus_desc": ANCHOR_FOCUS_OPTIONS[a_focus],
+            "price_anchor_tiers": PRICE_ANCHOR_TIERS,
             "suggested_title": title_pick,
             "topic_title_ideas": topic_item["titles"],
             "recommended_tags": topic_item["tags"],
@@ -953,14 +1062,20 @@ def cmd_suggest(args: argparse.Namespace) -> None:
             "pose_angle": pose,
             "pose_desc": POSE_SPECS[pose]["cn"],
             "overlay_style": overlay,
+            "overlay_headline": overlay_headline,
+            "overlay_subline": overlay_subline,
+            "overlay_position": overlay_position,
             "post_process_cmd_hint": post_cmd,
         },
-        "v14_rules": {
-            "real_person_with_cleavage_motion_blur": "生图默认采用 5 维真人居家试穿实拍（严格脖子以下无头无脸 + 好身材比例），出图后必须通过 render_single_shot.py --cleavage-motion-blur 仅对乳沟区做适度增强的水平运动模糊（length=41, angle=5°, feather=20, alpha=252），下腹三角区保持 100% 清晰不模糊！",
+        "v15_rules": {
+            "price_anchors_first": "小红书用户核心来做性价比攻略：正文优先融入清晰的价格锚点与多档价位对比（几十元通码 vs 两三百单件/千元档套装 vs 线下3980/6980高溢价），帮读者算清性价比账、拒绝智商税。",
+            "paragraph_rhythm_and_symbols": "强段落感排版：全文拆为 4–6 个呼吸感短段（每段建议 25–75 字，空行隔开，严禁 120+ 字大段文字墙），搭配克制清晰的断句符号（💰/▪️/👉/💡/📌/✔️/⚠️/①②③/｜/——）。",
+            "cover_text_overlay": "封面图默认叠加一句随机随笔感/价格锚点短文案（如「6980是智商税吗？」「3980和几百块差在哪？」），放置在下三分之一安全区不遮挡身材腰线，拉高点击率与观看率。",
+            "real_person_with_cleavage_motion_blur": "生图默认采用 5 维真人居家试穿实拍（严格脖子以下无头无脸 + 纤细高腰臀比好身材），出图后必须通过 render_single_shot.py --cleavage-motion-blur 仅对乳沟区做适度水平运动模糊（length=41, angle=5°, gaussian=4.5, feather=20, alpha=252），下腹三角区保持 100% 清晰不模糊！",
             "no_suggestive_body_words": "严禁出现：大胸/丰满/乳沟/副乳/软肉/肉肉/赘肉/厚肉/空杯/压胸/跑杯/胸底盘/胸部/卡裆/大腿根/臀线/拨肉，及话题 #大胸显瘦 #副乳",
             "safe_replacements": "用服装工程/体态词替代：上身偏厚实、腋下侧边线条、后背轮廓、上身承托移位、下围贴合度、下摆上滑、裤口紧绷、整理贴合",
-            "wide_topics": "不再局限于背夹款 vs 腰夹款，按当前账号定位与抽中主题自由展开",
-            "flexible_budget": "效果与价格无直接关系，按经济条件丰俭由人",
+            "wide_topics": "3 大账号定位 × 30 脱敏主题宽随机池，覆盖价格对比攻略、量体配码、面料工艺与日常穿戴",
+            "flexible_budget": "既做清晰价位对比，也坚持理性丰俭由人，不贩卖焦虑",
             "female_only": "100% 女性受众，严禁西服/西装",
         },
         "ready_image_prompt": ready_prompt,
@@ -1062,7 +1177,7 @@ def cmd_audit(args: argparse.Namespace) -> None:
     sug_matches = sorted(set(re.findall(SUGGESTIVE_BODY_REGEX, main_text + "\n" + overlay_text, re.IGNORECASE)))
     if sug_matches:
         errors.append(
-            f"命中 Pro v1.4 小红书「易引发不当联想」高危身体/肉感词 {sug_matches}！"
+            f"命中 Pro v1.5 小红书「易引发不当联想」高危身体/肉感词 {sug_matches}！"
             f"请替换为服装工程/体态安全词（如：上身偏厚实、腋下侧边线条、后背轮廓、上身承托移位、下围贴合度、下摆上滑、整理贴合）"
         )
     for st_tag in SUGGESTIVE_TOPIC_BANNED:
@@ -1082,20 +1197,44 @@ def cmd_audit(args: argparse.Namespace) -> None:
     if not re.search(DOMAIN_RELEVANCE_REGEX, main_text):
         errors.append("正文未体现女性体雕/塑形内搭/量体配码/版型面料/日常穿戴相关专业主题")
 
+    # Pro v1.5 Paragraph Rhythm & Break-Symbol Check (防大段文字阅读疲劳)
+    paragraphs = [p.strip() for p in re.split(r"\n\s*\n", body) if p.strip()]
+    non_empty_lines = [ln.strip() for ln in body.splitlines() if ln.strip()]
+    max_line_len = max((len(ln) for ln in non_empty_lines), default=0)
+    max_para_len = max((len(p) for p in paragraphs), default=0)
+    has_break_symbols = bool(re.search(FORMATTING_SYMBOL_REGEX, body))
+
+    if len(paragraphs) < 2 and len(body) >= 120:
+        errors.append("正文缺少空行分段（段落感不足），请拆分为 4–6 个呼吸感短段并加入符号断句")
+    elif max_line_len > 130:
+        errors.append(f"单行文字过长（{max_line_len} 字，易造成阅读疲劳），请拆成更短段落并加符号断句")
+    else:
+        if len(paragraphs) < 3 and len(body) >= 150:
+            warnings.append(f"当前仅 {len(paragraphs)} 个空行分段，Pro v1.5 建议拆为 4–6 个短段增强呼吸感")
+        if max_line_len > 90:
+            warnings.append(f"最长单行达 {max_line_len} 字，建议控制在 75 字以内并用空行或符号断句")
+    if not has_break_symbols:
+        warnings.append("正文未检测到断句视觉符号（建议适当使用 💰/▪️/👉/💡/📌/✔️/⚠️/①②③/｜/—— 提升易读性）")
+
     styles_covered = {k: bool(re.search(pat, main_text)) for k, pat in STYLE_TELEMETRY_PATTERNS.items()}
 
     insights_hit = {
+        "price_anchor": bool(re.search(INSIGHT_PRICE_ANCHOR_REGEX, main_text)),
         "comfort": bool(re.search(INSIGHT_COMFORT_REGEX, main_text)),
         "service": bool(re.search(INSIGHT_SERVICE_REGEX, main_text)),
         "budget": bool(re.search(INSIGHT_BUDGET_REGEX, main_text)),
     }
     if not any(insights_hit.values()):
-        errors.append("正文缺少专业价值视角（请按本次抽签自然融入舒适度、1对1老师指导或弹性经济观中的 1–2 点）")
+        errors.append("正文缺少专业价值视角（请按本次抽签自然融入价格锚点对比、舒适度或1对1老师指导中的 1–2 点）")
+    elif not insights_hit["price_anchor"]:
+        warnings.append("正文未出现明显价格锚点/价位对比（Pro v1.5 建议结合小红书做攻略需求，多做百元/千元档/3980-6980价位对比）")
 
     if overlay_text:
         for ow in OVERLAY_BANNED:
             if ow.lower() in overlay_text.lower():
-                errors.append(f"图片叠字 `overlay_text` 禁止出现硬广/医疗/价格/敏感词 '{ow}'")
+                errors.append(f"图片叠字 `overlay_text` 禁止出现硬广/医疗/品牌/敏感词 '{ow}'")
+    else:
+        warnings.append("draft.json 未设置封面随笔/价格锚点叠字 `overlay_text`（Pro v1.5 建议加一句如「6980是智商税吗？」拉高点击率）")
 
     if score < 100 or comp_issues:
         errors.extend(comp_issues)
@@ -1141,12 +1280,19 @@ def cmd_audit(args: argparse.Namespace) -> None:
 
     report = {
         "passed": len(errors) == 0,
-        "skill_version": "pro-v1.4",
+        "skill_version": "pro-v1.5",
         "title_len": len(title),
         "body_len": len(body),
         "max_body_len": args.max_body_len,
         "wire_desc_len": len(wire_desc),
         "compliance_score": score,
+        "layout_check": {
+            "paragraph_count": len(paragraphs),
+            "max_line_len": max_line_len,
+            "max_paragraph_len": max_para_len,
+            "has_break_symbols": has_break_symbols,
+            "has_overlay_text": bool(overlay_text),
+        },
         "styles_covered": styles_covered,
         "insights_hit": insights_hit,
         "errors": errors,
@@ -1162,7 +1308,7 @@ def cmd_record(args: argparse.Namespace) -> None:
     HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
     entry = {
         "timestamp": datetime.now().isoformat(timespec="seconds"),
-        "scope": "Pro女性体雕专业顾问v1.4",
+        "scope": "Pro女性体雕专业顾问v1.5",
         "persona": args.persona or "",
         "topic_id": args.topic_id or "",
         "visual_mode": args.visual_mode or "real_person_tryon",
@@ -1191,13 +1337,13 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if hasattr(sys.stderr, "reconfigure"):
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
-    parser = argparse.ArgumentParser(description="Body-Sculpting Pro Advisor Skill v1.4 Planner & Auditor.")
+    parser = argparse.ArgumentParser(description="Body-Sculpting Pro Advisor Skill v1.5 Planner & Auditor.")
     parser.add_argument("--xhs-root", type=Path, default=DEFAULT_XHS_ROOT, help="Path to local xhs-all-in-one repo")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_sug = sub.add_parser(
         "suggest",
-        help="Suggest fresh persona + desensitized sub-topic + 5D real-person try-on prompt with cleavage motion blur guidance",
+        help="Suggest fresh persona + price-anchor topic + paragraph format + cover overlay + 5D real-person prompt",
     )
     p_sug.add_argument("--persona", type=str, default="", help="measurer | designer | body_coach")
     p_sug.add_argument("--dimension", type=str, default="", help="Optional dimension filter")
@@ -1208,16 +1354,17 @@ def main() -> None:
         default="real_person_tryon",
         help="Default: real_person_tryon (+ cleavage motion blur); optional: mannequin_atelier | wardrobe_flatlay | full_outerwear_ootd | fabric_macro_flatlay",
     )
+    p_sug.add_argument("--no-overlay", action="store_true", help="Recommend clean text-free cover instead of casual/price-anchor overlay")
     p_sug.add_argument("--strict-persona-pool", action="store_true")
     p_sug.set_defaults(func=cmd_suggest)
 
-    p_aud = sub.add_parser("audit", help="Audit Pro v1.4 draft JSON")
+    p_aud = sub.add_parser("audit", help="Audit Pro v1.5 draft JSON")
     p_aud.add_argument("--draft", type=Path, required=True)
     p_aud.add_argument("--max-body-len", type=int, default=400)
     p_aud.add_argument("--check-topics", action="store_true")
     p_aud.set_defaults(func=cmd_audit)
 
-    p_rec = sub.add_parser("record", help="Record published Pro v1.4 note metadata")
+    p_rec = sub.add_parser("record", help="Record published Pro v1.5 note metadata")
     p_rec.add_argument("--persona", default="")
     p_rec.add_argument("--topic-id", default="")
     p_rec.add_argument("--visual-mode", default="real_person_tryon")
