@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """
-Chongqing Xiaoshengchu & Chushenggao Altruistic Photo+Text XHS Planner & Auditor (`xhs` branch v1.1).
+Chongqing Xiaoshengchu & Chushenggao Altruistic Photo+Text XHS Planner & Auditor (`xhs` branch v1.2).
 
-Upgrades in v1.1:
-  - Reusable Photo+Text workflow (`--mode photo_text` default, `--mode text_only` still supported)
-  - 3 curated Chongqing realshot visual scenes (`--scene`) with 4 natural lighting styles & anti-dup:
-      1. `cq_campus_trees`  (重庆校园绿荫道 — 黄葛树/香樟林荫坡道 + 虚化教学楼，0 校牌文字/0 人脸)
-      2. `cq_library_study` (图书馆/自习室 — 原木书桌/书架虚化 + 空白网格本/荧光笔/台灯，0 乱码文字)
-      3. `cq_window_desk`   (山城窗景书桌 — 居家白纱窗边 + 虚化重庆山地高楼绿树 + 笔记/茶杯，0 乱码文字)
-  - Emits `ready_image_prompt` directly for `scripts/generate_cq_photo.py` (Codex native image_generation).
-  - Keeps 24 randomized Chongqing 小升初/初升高 topics, 3 altruistic voices, 5 writing formats,
-    and strict anti-anxiety / anti-defamation / anti-rumor / anti-diversion compliance audit.
+Upgrades in v1.2:
+  - Compliant Randomized Soft-Hook Pool (`SOFT_HOOK_POOL`, 10 variants across 小升初 / 初升高 / 通用):
+    Naturally mentions the archived 2026 Chongqing Parent School-Selection Whitepaper
+    (`resources/2026-cq-parent-school-guide-whitepaper.md`) placed in the Xiaohongshu homepage
+    parent group files (`主页家长交流群文件自取`) while strictly avoiding Xiaohongshu's
+    `ENGAGEMENT_BAIT` & `EXTERNAL_DIVERSION` triggers (`进群`/`加群`/`免费领`/`私发`/`扣1`/`评论区留`).
+  - Retains v1.1 Photo+Text workflow (`--mode photo_text` default, `--mode text_only` supported),
+    3 curated Chongqing realshot visual scenes (`cq_campus_trees` / `cq_library_study` / `cq_window_desk`)
+    with 4 natural lighting styles, 24 randomized topics, 3 altruistic voices, 5 writing formats,
+    and strict 100-point compliance auditing against `xhs-all-in-one`'s `compliance.py`.
 """
 
 from __future__ import annotations
@@ -424,6 +425,72 @@ ALTRUISTIC_SIGNAL_REGEX = (
     r"建议|核对|自查|官方|教委|教育局|孩子|家庭|适合|节奏|梯度|理性|客观|量力|提前|准备|安心|稳妥|参考"
 )
 
+SOFT_HOOK_SIGNAL_REGEX = (
+    r"主页.*(?:交流群|家长群|群文件)|(?:交流群|家长群).*文件|(?:文档|对照表|白皮书|备忘录|汇总表).*(?:主页|自取|备查|翻到)"
+)
+
+# ==============================================================================
+# Compliant "Homepage Parent Group File" Soft-Hook Pool (v1.2 — 10 Variants)
+# STRICT REDLINE: Zero 进群 / 加群 / 免费领 / 免费送 / 私发 / 私信我 / 扣1 / 评论区留
+# ==============================================================================
+WHITEPAPER_REL_PATH = "resources/2026-cq-parent-school-guide-whitepaper.md"
+
+SOFT_HOOK_POOL: list[dict[str, str]] = [
+    # --- General (Both 小升初 & 初升高) ---
+    {
+        "id": "hook_gen_11districts_contacts",
+        "stage": "general",
+        "text": "我把重庆主城11区初高中梯队、历年分差和各区教委官方招生电话整理成了一份完整文档，顺手放在主页的家长交流群文件里了，需要的家长去主页翻一下就能直接看；拿不准自家情况也可以说说所在区一起聊。",
+    },
+    {
+        "id": "hook_gen_whitepaper_memo",
+        "stage": "general",
+        "text": "这篇篇幅有限放不下全表，我之前替家里踩坑时整理过一份两万字的重庆升学完整备忘录，文档已经放在主页的重庆家长交流群文件里方便大家自取。你们家现在主要卡在哪一步，欢迎一起讨论。",
+    },
+    {
+        "id": "hook_gen_group_schools_map",
+        "stage": "general",
+        "text": "怕大家翻十几个网页太费神，我把七龙珠集团分校区分、民转公名单和主城11区政策汇总做成了一份对照文档，传在主页的家长交流群文件区里随时备查，有需要去主页自取就行。",
+    },
+    # --- Xiaoshengchu (小升初专用) ---
+    {
+        "id": "hook_xsc_calendar_sanduikou",
+        "stage": "xiaoshengchu",
+        "text": "2026重庆小升初6批次网报日历、主城11区三对口年限和区教委招生电话，我都整理成完整文档放在主页的家长交流群文件里了，需要的家长去主页就能直接翻到；你家目前在看哪个区也可以一起交流。",
+    },
+    {
+        "id": "hook_xsc_secondhand_house",
+        "stage": "xiaoshengchu",
+        "text": "我把重庆二手房查学位步骤、可照抄的合同保障条款，还有各区三对口与民办摇号规则都写进了完整择校文档，已经传到主页的家长交流群文件里方便自取。同样在做小升初功课的家长，说说你在看哪片，大家互通下情况。",
+    },
+    {
+        "id": "hook_xsc_private_budget",
+        "stage": "xiaoshengchu",
+        "text": "哪些老牌名校已经民转公免学费、哪些纯民办三年大概花多少，连同主城11区初中梯队和招生电话，我都汇总成文档放在主页的家长交流群文件里备查了，有需要去主页翻一下就能看到。",
+    },
+    # --- Chushenggao (初升高 / 中考专用) ---
+    {
+        "id": "hook_csg_score_diff_map",
+        "stage": "chushenggao",
+        "text": "我按近几年联招线分差、七龙珠及主城重点高中参考梯度整理过一份完整选校文档，顺手放在主页的家长交流群文件里了，去主页就能自取对照。你们家娃目前模考大概在哪个分段，也可以聊聊思路。",
+    },
+    {
+        "id": "hook_csg_zhibiao_volunteer",
+        "stage": "chushenggao",
+        "text": "关于区重70%指标到校怎么签、联招两批次10个平行志愿怎么填，还有各校区住宿情况，我都整理成完整文档放在主页的重庆家长交流群文件里了，需要的家长去主页就能直接看，欢迎一起交流备考和选校节奏。",
+    },
+    {
+        "id": "hook_csg_borderline_3plus4",
+        "stage": "chushenggao",
+        "text": "从680以上到联招线以下的选校思路（包括民办普高、综合高中和3+4中本贯通），我汇总成了一份完整对照文档放在主页的家长交流群文件里方便自取。正在帮娃看高中的家长，也可以说说目前最纠结哪两所。",
+    },
+    {
+        "id": "hook_csg_pe_and_gaokao",
+        "stage": "chushenggao",
+        "text": "这份里除了重庆中考历年联招分差、体育50分满分标准，我还顺手把新高考3+1+2选科和三大专项资格区县整理进了完整文档，放在主页的家长交流群文件里备查，需要的家长去主页自取即可。",
+    },
+]
+
 
 def load_history() -> list[dict[str, Any]]:
     if not HISTORY_FILE.exists():
@@ -494,8 +561,16 @@ def cmd_suggest(args: argparse.Namespace) -> None:
 
     text_only = args.mode == "text_only"
 
+    if args.no_soft_hook:
+        soft_hook = {"id": "", "stage": "", "text": ""}
+    else:
+        stage_hooks = [h for h in SOFT_HOOK_POOL if h["stage"] in (topic_item["stage"], "general")]
+        recent_hook_ids = [x.get("soft_hook_id", "") for x in recent[-5:]]
+        chosen_hook_id = pick_fresh([h["id"] for h in stage_hooks], recent_hook_ids)
+        soft_hook = next(h for h in stage_hooks if h["id"] == chosen_hook_id)
+
     out = {
-        "mode": "重庆小升初/初升高择校 · 可复用利他图文 Skill（xhs 分支 v1.1）",
+        "mode": "重庆小升初/初升高择校 · 可复用利他图文 Skill（xhs 分支 v1.2 · 主页家长群文件合规软钩子）",
         "content_mode": args.mode,
         "text_only": text_only,
         "images_required": 0 if text_only else 1,
@@ -518,12 +593,16 @@ def cmd_suggest(args: argparse.Namespace) -> None:
             "realshot_scene_cn": SCENE_SPECS[scene]["cn"],
             "lighting_style": lighting,
             "lighting_style_cn": LIGHTING_SPECS[lighting]["cn"],
+            "soft_hook_id": soft_hook["id"],
+            "soft_hook_text": soft_hook["text"],
+            "whitepaper_resource": WHITEPAPER_REL_PATH,
         },
         "ready_image_prompt": "" if text_only else ready_prompt,
         "codex_cmd_hint": "" if text_only else f"python scripts/generate_cq_photo.py --scene {scene} --lighting {lighting} --out output/cq_realshot.jpg",
         "altruistic_rules": {
             "realshot_scenes": "仅限 3 大纯净重庆生活实拍场景：重庆校园绿荫道 / 图书馆自习室 / 山城窗景书桌（0 乱码文字、0 校牌侵权、0 人脸隐私）",
             "no_anxiety_no_defamation": "绝不拉踩具体学校、绝不贩卖焦虑、绝不传播密考/保进谣言、绝不卖课导流",
+            "soft_hook_rule": "正文结尾自然融入 1 句合规软钩子（提示完整择校文档已放在主页家长交流群文件里方便自取 + 低门槛邀请聊所在区/分数段）；严禁改写成「进群/加群/免费领/免费送/扣1/评论区留/私信我/微信」等平台高危拦截词",
             "official_reminder": "涉及具体政策、时间节点或招生细则时，自然提醒以当年重庆市教委及各区教育局官方公告为准",
         },
     }
@@ -607,6 +686,10 @@ def cmd_audit(args: argparse.Namespace) -> None:
     if not re.search(ALTRUISTIC_SIGNAL_REGEX, main_text):
         warnings.append("建议增强利他实操性（如核对清单、孩子适配维度、官方信息提醒）")
 
+    soft_hook_detected = bool(re.search(SOFT_HOOK_SIGNAL_REGEX, body))
+    if not soft_hook_detected:
+        warnings.append("正文未检测到主页家长群文件合规软钩子（v1.2 建议结尾自然附 1 句 suggest 推荐的软钩子，切勿写进群/免费领/扣1）")
+
     score, comp_issues = run_backend_compliance(title, body, args.xhs_root)
     if score < 100 or comp_issues:
         errors.extend(comp_issues)
@@ -618,12 +701,13 @@ def cmd_audit(args: argparse.Namespace) -> None:
 
     report = {
         "passed": len(errors) == 0,
-        "branch": "xhs-v1.1",
+        "branch": "xhs-v1.2",
         "text_only": text_only,
         "title_len": len(title),
         "body_len": len(body),
         "wire_desc_len": len(wire_desc),
         "topics_count": len(topics),
+        "soft_hook_detected": soft_hook_detected,
         "compliance_score": score if not errors else min(score, 75),
         "errors": errors,
         "warnings": warnings,
@@ -637,13 +721,14 @@ def cmd_record(args: argparse.Namespace) -> None:
     HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
     entry = {
         "timestamp": datetime.now().isoformat(timespec="seconds"),
-        "branch": "xhs-v1.1",
+        "branch": "xhs-v1.2",
         "stage": args.stage,
         "role": args.role,
         "topic_id": args.topic_id,
         "writing_format": args.writing_format,
         "realshot_scene": args.realshot_scene or "",
         "lighting_style": args.lighting_style or "",
+        "soft_hook_id": args.soft_hook_id or "",
         "title": args.title,
         "body_len": args.body_len,
         "note_id": args.note_id or "",
@@ -659,16 +744,17 @@ def main() -> None:
     if hasattr(sys.stderr, "reconfigure"):
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-    parser = argparse.ArgumentParser(description="Chongqing Xiaoshengchu & Chushenggao Altruistic Photo+Text XHS Planner (v1.1).")
+    parser = argparse.ArgumentParser(description="Chongqing Xiaoshengchu & Chushenggao Altruistic Photo+Text XHS Planner (v1.2).")
     parser.add_argument("--xhs-root", type=Path, default=DEFAULT_XHS_ROOT, help="Optional local xhs-all-in-one root")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_sug = sub.add_parser("suggest", help="Randomly draw stage + role + topic + writing format + Chongqing realshot scene")
+    p_sug = sub.add_parser("suggest", help="Randomly draw stage + role + topic + writing format + Chongqing realshot scene + compliant soft hook")
     p_sug.add_argument("--stage", default="", help="xiaoshengchu | chushenggao")
     p_sug.add_argument("--role", default="", help="policy_decoder | school_analyst | senior_parent")
     p_sug.add_argument("--topic", default="", help="Optional specific topic_id")
     p_sug.add_argument("--scene", default="", help="cq_campus_trees | cq_library_study | cq_window_desk")
     p_sug.add_argument("--mode", default="photo_text", choices=["photo_text", "text_only"], help="Output mode (default: photo_text)")
+    p_sug.add_argument("--no-soft-hook", action="store_true", help="Omit homepage parent-group soft hook recommendation")
     p_sug.set_defaults(func=cmd_suggest)
 
     p_aud = sub.add_parser("audit", help="Audit Chongqing education draft JSON")
@@ -683,6 +769,7 @@ def main() -> None:
     p_rec.add_argument("--writing-format", default="")
     p_rec.add_argument("--realshot-scene", default="")
     p_rec.add_argument("--lighting-style", default="")
+    p_rec.add_argument("--soft-hook-id", default="")
     p_rec.add_argument("--title", required=True)
     p_rec.add_argument("--body-len", type=int, default=0)
     p_rec.add_argument("--note-id", default="")

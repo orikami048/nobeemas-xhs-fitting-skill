@@ -1,14 +1,14 @@
-schema_version: "1.1"
-document_purpose: "Machine-readable quickstart manifest for the Chongqing Xiaoshengchu & Chushenggao reusable altruistic photo+text Xiaohongshu skill (`xhs` branch v1.1)."
-updated_at: "2026-12-04"
+schema_version: "1.2"
+document_purpose: "Machine-readable quickstart manifest for the Chongqing Xiaoshengchu & Chushenggao reusable altruistic photo+text Xiaohongshu skill (`xhs` branch v1.2)."
+updated_at: "2026-12-08"
 
 repository:
   github_url: "https://github.com/orikami048/nobeemas-xhs-fitting-skill"
   branch: "xhs"
-  version: "v1.1"
+  version: "v1.2"
   local_repo_path: "C:/Users/kami/.gemini/antigravity/scratch/nobeemas-xhs-fitting-skill"
   mounted_as_global_skill: false
-  role: "Reusable altruistic (利他) photo+text Xiaohongshu skill for Chongqing 小升初 & 初升高 school selection (lives on GitHub `xhs` branch only, NOT mounted as a local global skill)."
+  role: "Reusable altruistic (利他) photo+text Xiaohongshu skill for Chongqing 小升初 & 初升高 school selection with compliant homepage parent-group file soft hooks and archived 2026 parent whitepaper (lives on GitHub `xhs` branch only, NOT mounted as a local global skill)."
 
 content_mode:
   default_mode: "photo_text"
@@ -36,8 +36,14 @@ four_natural_lighting_styles:
   - "soft_overcast_calm"
   - "warm_desk_lamp_dusk"
 
-core_rules_xhs_v1_1:
+core_rules_xhs_v1_2:
   altruistic_mission: "Genuinely help Chongqing parents and students understand policies, compare schools objectively by child fit, and avoid traps without selling courses or manufacturing anxiety."
+  compliant_soft_hook_policy:
+    enabled_by_default: true
+    pool_size: 10
+    whitepaper_resource: "resources/2026-cq-parent-school-guide-whitepaper.md"
+    pattern: "Naturally mention at the end of the note that the full 2026 Chongqing school-selection whitepaper/tables are saved in the homepage parent group files (`主页的家长交流群文件里，去主页自取`), paired with a warm open-ended discussion invite."
+    strict_forbidden_hook_words: ["进群", "加群", "免费领", "免费领取", "免费送", "私发", "私信我", "扣1", "评论区留", "评论区扣", "点赞", "收藏", "微信", "vx", "主页有惊喜", "点击链接"]
   two_stages:
     - id: "xiaoshengchu"
       cn: "重庆小升初"
@@ -70,5 +76,5 @@ quickstart_commands:
   step_1_by_scene: "python scripts/cq_edu_planner.py suggest --stage xiaoshengchu --scene cq_campus_trees"
   step_2_generate_codex_photo: "python scripts/generate_cq_photo.py --scene cq_window_desk --out output/cq_realshot.jpg"
   step_3_render_cover: "python scripts/render_cq_cover.py --image output/cq_realshot.jpg --style clean --out output/cq_cover.jpg"
-  step_4_audit: "python scripts/cq_edu_planner.py audit --draft examples/demo-csg-branch-code-paired.json"
-  step_5_record: "python scripts/cq_edu_planner.py record --stage <st> --role <r> --topic-id <tid> --writing-format <fmt> --realshot-scene <sc> --lighting-style <lt> --title <t> --body-len <n>"
+  step_4_audit: "python scripts/cq_edu_planner.py audit --draft examples/demo-v12-soft-hook-group-file.json"
+  step_5_record: "python scripts/cq_edu_planner.py record --stage <st> --role <r> --topic-id <tid> --writing-format <fmt> --realshot-scene <sc> --lighting-style <lt> --soft-hook-id <hid> --title <t> --body-len <n>"
