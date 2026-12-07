@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 output/
+logs/
 history/*.jsonl
 .DS_Store
 Thumbs.db

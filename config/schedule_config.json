@@ -1,0 +1,27 @@
+{
+  "enabled": true,
+  "task_name": "NobeemasXhsProAutoPublish",
+  "schedule_times": [
+    "08:30",
+    "11:30",
+    "17:30",
+    "22:00"
+  ],
+  "jitter_minutes": 8,
+  "persona": "",
+  "image_mode": "fresh",
+  "visual_mode": "real_person_tryon",
+  "archive_generated_to_library": true,
+  "account_id": null,
+  "account_name": "",
+  "exclude_account_names": [
+    "学徒"
+  ],
+  "is_private": false,
+  "check_topics": true,
+  "max_copy_retries": 3,
+  "copy_timeout_sec": 240,
+  "image_timeout_sec": 300,
+  "xhs_root": "D:\\projects\\xhs-all-in-one",
+  "xhs_python": "D:\\projects\\xhs-all-in-one\\venv\\Scripts\\python.exe"
+}

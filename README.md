@@ -27,3 +27,25 @@ python scripts/history_and_preflight.py audit --draft examples/demo-v15-price-an
 python scripts/image_library.py generate --count 2
 python scripts/render_single_shot.py --image image_library/photos/lib_009_black_corset_3pc_fitting_room_warm.jpg --style price_hook_card --headline "6980是智商税吗？" --subline "体雕价位拆解 · 做攻略必看" --position lower --out output/note_single.jpg
 ```
+
+## 每日定时自动发帖（08:30 / 11:30 / 17:30 / 22:00）
+
+仓库内置无人值守自动发帖流水线（`scripts/auto_publish.py` + `config/schedule_config.json` + Windows 任务计划程序脚本）：
+
+- **触发时间**：每天 `08:30`、`11:30`、`17:30`、`22:00`，默认开启 `0–8` 分钟随机抖动防机器规律发帖；
+- **全流程自动化**：3 大账号定位轮换抽签 → Codex 写稿 + `audit --check-topics` 自动质检重试 → Codex 实时新生成脖子以下真人实拍 + 仅乳沟运动模糊 + 随机价格锚点叠字 → 无头直发 `xhs-all-in-one` → 登记台账并归档底图；
+- **防误发错号保护**：默认将 `学徒` 加入 `exclude_account_names`，绑定体雕 Creator 账号前自动拦截不发帖。
+
+```powershell
+# 1. 查看当前 xhs-all-in-one 在线账号与防误发状态
+python scripts/auto_publish.py --list-accounts
+
+# 2. 完整干跑验证（真写稿、真质检、真生图叠字，仅不调用小红书发帖接口）
+powershell -ExecutionPolicy Bypass -File scripts/run_scheduled_post.ps1 -DryRun
+
+# 3. 在 xhs-all-in-one 扫码登录体雕号后，一键注册每日 4 次 Windows 定时任务
+powershell -ExecutionPolicy Bypass -File scripts/install_schedule.ps1
+
+# 4. 卸载定时任务（或把 config/schedule_config.json 的 enabled 改为 false 临时暂停）
+powershell -ExecutionPolicy Bypass -File scripts/uninstall_schedule.ps1
+```
