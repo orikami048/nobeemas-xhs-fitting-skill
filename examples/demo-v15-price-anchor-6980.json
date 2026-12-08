@@ -13,8 +13,8 @@
   "images": [
     "image_library/photos/lib_009_black_corset_3pc_fitting_room_warm.jpg"
   ],
-  "overlay_text": "6980是智商税吗？ 体雕价位拆解 · 做攻略必看",
-  "image_prompt": "Strict neck-down 3:4 candid home try-on photograph of fit sculpted hourglass Chinese woman in warm dressing corner wearing pure black 3pc corset shaping innerwear set, cleavage-only horizontal motion blur.",
+  "overlay_text": "",
+  "image_prompt": "Strict neck-down 3:4 candid home try-on photograph of fit sculpted hourglass Chinese woman in warm dressing corner wearing pure black 3pc corset shaping innerwear set, strictly text-free clean photo with cleavage-only horizontal motion blur.",
   "is_private": false,
   "meta": {
     "persona": "designer",
@@ -27,9 +27,6 @@
     "realshot_scene": "fitting_room_warm",
     "photo_style": "warm_home_evening",
     "pose_angle": "relaxed_hand_on_hip",
-    "overlay_style": "price_hook_card",
-    "overlay_headline": "6980是智商税吗？",
-    "overlay_subline": "体雕价位拆解 · 做攻略必看",
-    "overlay_position": "lower"
+    "overlay_style": "clean"
   }
 }

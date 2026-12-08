@@ -1,13 +1,13 @@
-# Pro v1.5 脖子以下好身材 5 维实拍 + 仅乳沟区运动模糊 + 封面随笔/价格锚点叠字规范
+# Pro v1.5 脖子以下好身材 5 维实拍 + 仅乳沟区运动模糊 + 纯净无字出图规范
 
 > **v1.5 核心视觉策略**：
 > 1. **默认生图模式回归「真人 5 维居家试穿实拍 (`real_person_tryon`)」+ 严格脖子以下构图 + 好身材比例**：
 >    - **绝不露脖子以上**：3:4 画面上沿强制从**颈根/锁骨线**开始裁切至大腿中下段/膝上，严禁露出头、脸、下巴、下颌线、颈部以上、发丝或举手机遮脸；
 >    - **高转化好身材模型**：6 类模特统一升级为直角肩锁骨、纤细紧致手臂、小蛮腰、平坦腰腹、饱满流畅沙漏腰臀比与修长紧致大腿（保持自然真实肤质与手机自然光，拒绝塑料磨皮感）；
-> 2. **强制后处理：仅对乳沟区做水平运动模糊（三角区完全不模糊）**：所有真人试穿图必须经过 `scripts/render_single_shot.py --cleavage-motion-blur` 处理（默认 `length=41px, angle=5°, gaussian=4.5, feather=20px, alpha=252`），充分柔化乳沟沟线、不糊成一团、不蹭花杯面刺绣与腰封蕾丝，**下腹三角区保持 100% 清晰**；
-> 3. **新增 v1.5 封面随机随笔 / 价格锚点叠字（拉高点击率与观看率）**：
->    - 图库底图（`image_library/photos/lib_*.jpg`）保持无字复用；发帖前通过 `render_single_shot.py` 默认在下三分之一安全区（`--position lower`）叠加随机随笔感/价格锚点提问文案（如 **`6980是智商税吗？`**、**`3980和几百块差在哪？`**、**`300和3000差在哪？`**），不遮挡锁骨、腰线与三角区；
->    - 支持 5 种封面叠字样式：`casual_note`（小红书原生微倾随笔便签）、`price_hook_card`（磨砂玻璃价格锚点提问卡，自动高亮数字）、`xhs_outline`、`sticker_tag`、`bottom_ask`，以及 `--random-overlay` 一键随机。
+> 2. **强制后处理：仅对乳沟区做水平运动模糊（三角区完全不模糊）**：所有真人试穿图必须经过 `scripts/render_single_shot.py --style clean --cleavage-motion-blur` 处理（默认 `length=41px, angle=5°, gaussian=4.5, feather=20px, alpha=252`），充分柔化乳沟沟线、不糊成一团、不蹭花杯面刺绣与腰封蕾丝，**下腹三角区保持 100% 清晰**；
+> 3. **严格纯净无字图片铁律（ZERO TEXT ON IMAGE）**：
+>    - 无论是 Codex 生图原图、图库底图（`image_library/photos/lib_*.jpg`）还是最终发帖成品图，**严禁画面上出现任何文字、价格数字、价签、卡片、贴纸、字幕或水印**；
+>    - `render_single_shot.py` 已禁用一切文字叠加逻辑，强制输出 `--style clean` 纯净无字 1080×1440 照片。
 
 ---
 
@@ -27,36 +27,24 @@
 
 ---
 
-## 二、 仅乳沟区运动模糊 + 封面随笔/价格锚点叠字命令（三角区完全不处理）
+## 二、 仅乳沟区运动模糊 + 纯净无字封面成品命令（三角区完全不处理，严禁叠字）
 
 ```bash
-# 1. 对已模糊的图库底图（如 lib_009）叠加价格锚点提问卡（推荐默认下三分之一安全区）
+# 1. 对已模糊的图库底图（如 lib_009）直接输出纯净无字 3:4 封面成品
 python scripts/render_single_shot.py \
   --image image_library/photos/lib_009_black_corset_3pc_fitting_room_warm.jpg \
-  --style price_hook_card \
-  --headline "6980是智商税吗？" \
-  --subline "体雕价位拆解 · 做攻略必看" \
-  --position lower \
+  --style clean \
   --out ./output/note_single.jpg
 
-# 2. 对已模糊底图叠加小红书随笔感微倾便签
-python scripts/render_single_shot.py \
-  --image image_library/photos/lib_009_black_corset_3pc_fitting_room_warm.jpg \
-  --style casual_note \
-  --headline "3980和几百块差在哪？" \
-  --subline "设计师算笔成本账" \
-  --position lower \
-  --out ./output/note_single.jpg
-
-# 3. 对 Codex 新生原图一键完成「仅乳沟运动模糊 + 随机随笔/价格锚点叠字」
+# 2. 对 Codex 新生原图一键完成「仅乳沟运动模糊 + 纯净无字封面成品」
 python scripts/render_single_shot.py \
   --image ./output/raw_codex.png \
+  --style clean \
   --cleavage-motion-blur \
   --pose-preset relaxed_hand_on_hip \
-  --random-overlay \
   --out ./output/note_single.jpg
 
-# 4. 批量生成全新真人无字底图并自动完成仅乳沟运动模糊入库（便于多帖复用不同封面文字）
+# 3. 批量生成全新真人纯净无字底图并自动完成仅乳沟运动模糊入库
 python scripts/image_library.py generate --count 2
 ```
 

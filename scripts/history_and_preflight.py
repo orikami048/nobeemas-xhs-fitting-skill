@@ -2,19 +2,19 @@
 """
 Body-Sculpting Pro Advisor Skill Planner & Compliance Auditor (Pro Branch v1.5).
 
-Upgrades in v1.5 (Price Anchors & Comparisons + Paragraph/Symbol Rhythm + Casual/Price-Anchor Cover Text):
-  1. **Price Anchors & Value-Comparison Strategy (价格锚点 · 多做价位对比攻略)**:
+Upgrades in v1.5 (Price Anchors & Comparisons in Copy + Paragraph/Symbol Rhythm + Clean Text-Free Real-Person Photos):
+  1. **Price Anchors & Value-Comparison Strategy (价格锚点 · 正文多做价位对比攻略)**:
      - Recognizes that Xiaohongshu readers come to do high cost-performance shopping research (做性价比攻略);
      - Expands TOPIC_POOL to 30 desensitized topics (adds 6 dedicated price-anchor/comparison topics across
        量体师/设计师/身材老师) and elevates multi-tier price comparisons (e.g. 百元通码 vs 两三百单件 / 千元档套装
-       vs 线下 3980–6980 高溢价) as primary anchor focuses while preserving flexible-budget tone.
+       vs 线下 3980–6980 高溢价) as primary anchor focuses in the **post copy** while preserving flexible-budget tone.
   2. **Strong Paragraph Rhythm & Symbol Break Formatting (强段落感 · 符号断句防阅读疲劳)**:
      - All 5 randomized writing formats enforce airy short paragraphs (4–6 short blocks separated by blank lines,
        <=75 chars/paragraph) paired with clean visual break symbols (`💰`/`▪️`/`👉`/`💡`/`📌`/`✔️`/`⚠️`/`｜`/`——`);
      - `audit` automatically checks paragraph count, max single-paragraph length, and visual break symbols.
-  3. **Randomized Casual & Price-Anchor Cover Text Overlays (图片加随机随笔/价格锚点文字提点击率)**:
-     - `suggest` recommends high-CTR non-blocking cover overlays (e.g. `6980是智商税吗？`, `3980和几百块差在哪？`)
-       using `render_single_shot.py` (`casual_note` / `price_hook_card` / `xhs_outline` / `sticker_tag` / `bottom_ask`).
+  3. **Strictly Text-Free Clean Cover Photos (纯净无字实拍图 · 严禁图片出现任何文字或价格标签)**:
+     - All generated & rendered cover photos strictly enforce `--style clean` (ZERO text, ZERO price numbers,
+       ZERO stickers/cards/captions/watermarks on images); `audit` blocks any non-empty `overlay_text` or non-clean `overlay_style`.
   4. **Preserves 100% of v1.4 Visual & v1.3 Anti-Suggestive Compliance Redlines**:
      - Strict neck-down sculpted-figure 5D real-person photography + cleavage-only horizontal motion blur
        (`length=41, angle=5°, gaussian=4.5, feather=20, alpha=252`, pelvic triangle 100% untouched);
@@ -709,24 +709,7 @@ POSE_SPECS: dict[str, dict[str, str]] = {
     },
 }
 
-OVERLAY_STYLES = ["casual_note", "price_hook_card", "xhs_outline", "sticker_tag", "bottom_ask"]
-
-COVER_OVERLAY_POOL: list[dict[str, str]] = [
-    {"headline": "6980是智商税吗？", "subline": "体雕价位拆解 · 做攻略必看", "position": "lower"},
-    {"headline": "3980和几百块差在哪？", "subline": "设计师算笔成本账", "position": "lower"},
-    {"headline": "体雕真要花大几千吗？", "subline": "理性性价比攻略", "position": "lower"},
-    {"headline": "300和3000差在哪？", "subline": "别为门店溢价买单", "position": "lower"},
-    {"headline": "花几百块就够穿了吗？", "subline": "量体师说句大实话", "position": "lower"},
-    {"headline": "6980的体雕到底值不值？", "subline": "看懂面料版型再下手", "position": "lower"},
-    {"headline": "百元和千元档怎么选？", "subline": "避开吃灰款和溢价坑", "position": "lower"},
-    {"headline": "做体雕攻略必看这3档价", "subline": "把钱花在刀刃上", "position": "lower"},
-    {"headline": "单件两三百 vs 千元套装", "subline": "按预算怎么搭更省心", "position": "lower"},
-    {"headline": "几百块能穿出好线条吗？", "subline": "关键看尺码与贴合度", "position": "lower"},
-    {"headline": "体雕越贵越管用吗？", "subline": "丰俭由人理性避坑", "position": "lower"},
-    {"headline": "买回家总吃灰太亏了！", "subline": "舒服穿得住才算高性价比", "position": "bottom"},
-    {"headline": "别再按体重盲买通码！", "subline": "省下试错冤枉钱", "position": "lower"},
-    {"headline": "一坐就卷边还花大几千？", "subline": "挑款盯紧这3处细节", "position": "lower"},
-]
+OVERLAY_STYLES = ["clean"]
 
 # ==============================================================================
 # 5. Pro Branch v1.5 Compliance & Anti-Suggestive Redlines (100% Preserved from v1.3/v1.4)
@@ -751,15 +734,6 @@ MEDICAL_EFFICACY_REGEX = (
     r"医疗|医用|医美|疗程|功能因子|燃脂|移脂|移动脂肪|锁脂|游离脂肪|脂肪|"
     r"掉了\s*\d+\s*斤|立瘦|丰胸|根治|包治|替代医院|治疗|通乳腺|推脂|拨筋"
 )
-
-OVERLAY_BANNED = [
-    "医疗", "医用", "医美", "塑形衣", "塑性衣", "燃脂", "脂肪", "立瘦", "治疗", "丰胸",
-    "终生免费换新", "终身免费换新", "终生换新", "免费上门", "源头厂",
-    "加微信", "私信我", "扣1", "最划算", "最好", "最高", "第一名",
-    "璐比玛斯", "nobeemas", "无滤镜", "实拍", "西服", "西装",
-    "大胸", "丰满", "乳沟", "副乳", "软肉", "肉肉", "赘肉", "厚肉",
-    "空杯", "压胸", "跑杯", "胸底盘", "胸部", "卡裆", "大腿根", "拨肉",
-]
 
 GENERAL_BANNED = [
     "最强", "最好", "最高", "最顶", "最牛", "最有效", "最划算",
@@ -872,9 +846,10 @@ def build_dynamic_prompt(
             f"Photography & lighting style: {st['en']}. "
             f"CRITICAL NEGATIVES: NO head, NO face, NO chin, NO jawline, NO mouth, NO lips, NO ears, NO hair, "
             f"NO ponytail, NO upper neck above collarbones, NO phone held near face, NO thick or heavy arms/thighs/waist, "
-            f"NO deep cleavage focus, NO suggestive pose, NO text, NO brand name, NO logo, NO Chinese characters, "
-            f"NO English letters, NO '1/5' or '3/3' badge, NO studio backdrop, NO airbrushed plastic AI skin, "
-            f"NO beauty filter, NO white borders, NO phone UI bars."
+            f"NO deep cleavage focus, NO suggestive pose, NO text, NO prices, NO price tags, NO numbers, "
+            f"NO currency symbols, NO captions, NO text overlays, NO stickers, NO cards, NO watermarks, NO labels, "
+            f"NO brand name, NO logo, NO Chinese characters, NO English letters, NO '1/5' or '3/3' badge, "
+            f"NO studio backdrop, NO airbrushed plastic AI skin, NO beauty filter, NO white borders, NO phone UI bars."
         )
     if visual_mode == "mannequin_atelier":
         return (
@@ -883,28 +858,28 @@ def build_dynamic_prompt(
             f"A classic headless faceless beige raw-linen dressmaker tailoring mannequin on a light oak wooden tripod stand "
             f"is dressed in the {g['en']} from the reference image, angled 3/4 rear-side with a cream measuring tape around the neck. "
             f"Photography style: {st['en']}. "
-            f"CRITICAL NEGATIVES: NO real human person, NO human skin, NO face, NO text, NO logo, NO watermark."
+            f"CRITICAL NEGATIVES: NO real human person, NO human skin, NO face, NO text, NO prices, NO price tags, NO numbers, NO captions, NO stickers, NO logo, NO watermark."
         )
     if visual_mode == "wardrobe_flatlay":
         return (
             f"Photorealistic 3:4 vertical natural daylight photograph of a tidy sunlit minimalist home walk-in closet. "
             f"ZERO real human person, ZERO human skin. Wooden hangers hold an ivory silk shirt, sage qipao, and oatmeal knit dress above a dresser "
             f"where the {g['en']} from the reference image is neatly square-folded beside a cream measuring tape. "
-            f"Photography style: {st['en']}. CRITICAL NEGATIVES: NO real human person, NO skin, NO text, NO logo."
+            f"Photography style: {st['en']}. CRITICAL NEGATIVES: NO real human person, NO skin, NO text, NO prices, NO price tags, NO numbers, NO captions, NO stickers, NO logo, NO watermark."
         )
     if visual_mode == "fabric_macro_flatlay":
         return (
             f"Photorealistic 3:4 vertical 45-degree overhead macro flat-lay photograph on a soft oatmeal linen oak table. "
             f"ZERO real human person, ZERO human skin. Close-up of the neatly folded {g['en']} highlighting hexagonal breathable mesh "
             f"and flat seams beside a soft tailor measuring tape. Photography style: {st['en']}. "
-            f"CRITICAL NEGATIVES: NO real human person, NO skin, NO text, NO logo."
+            f"CRITICAL NEGATIVES: NO real human person, NO skin, NO text, NO prices, NO price tags, NO numbers, NO captions, NO stickers, NO logo, NO watermark."
         )
     # full_outerwear_ootd
     return (
         f"Photorealistic 3:4 vertical candid everyday lifestyle OOTD photograph of {m['outerwear_en']}, "
         f"standing naturally in {sc['en']}. Complete modest opaque outerwear coverage from neckline to below the knees "
         f"(ZERO visible underwear, ZERO exposed midriff). Medium-full head-to-knees shot, upright poised shoulders. "
-        f"Photography style: {st['en']}. CRITICAL NEGATIVES: NO lingerie, NO bare torso, NO text, NO logo, NO watermark."
+        f"Photography style: {st['en']}. CRITICAL NEGATIVES: NO lingerie, NO bare torso, NO text, NO prices, NO price tags, NO numbers, NO captions, NO stickers, NO logo, NO watermark."
     )
 
 
@@ -974,7 +949,7 @@ def cmd_suggest(args: argparse.Namespace) -> None:
         else:
             a_focus = pick_fresh(list(ANCHOR_FOCUS_OPTIONS.keys()), recent_anchors)
 
-    # Pro v1.5 Default Visual Mode = real_person_tryon (+ mandatory cleavage-only motion blur + casual/price cover text!)
+    # Pro v1.5 Default Visual Mode = real_person_tryon (+ mandatory cleavage-only motion blur, strictly text-free clean photo!)
     valid_vmodes = list(VISUAL_MODES.keys())
     if args.visual_mode:
         if args.visual_mode not in VISUAL_MODES:
@@ -994,38 +969,26 @@ def cmd_suggest(args: argparse.Namespace) -> None:
         non_mirror_poses = [p for p in POSE_SPECS.keys() if p != "neck_down_mirror_waist"]
         pose = pick_fresh(non_mirror_poses, [x.get("pose_angle", "") for x in recent_ledger[-4:]])
 
-    if args.no_overlay:
-        overlay = "clean"
-        overlay_headline = ""
-        overlay_subline = ""
-        overlay_position = "lower"
-    else:
-        recent_overlays = [x.get("overlay_style", "") for x in recent_ledger[-3:]]
-        overlay = pick_fresh(OVERLAY_STYLES, recent_overlays)
-        ov_pick = random.choice(COVER_OVERLAY_POOL)
-        overlay_headline = ov_pick["headline"]
-        overlay_subline = ov_pick["subline"]
-        overlay_position = ov_pick["position"]
+    # Strictly enforce clean text-free cover images (ZERO text or price overlays on images)
+    overlay = "clean"
+    overlay_headline = ""
+    overlay_subline = ""
+    overlay_position = ""
 
     ready_prompt = build_dynamic_prompt(garment, model, scene, photo_style, pose, overlay, visual_mode=visual_mode)
     needs_ref = visual_mode != "full_outerwear_ootd"
     needs_cleavage_blur = visual_mode == "real_person_tryon"
     cleavage_box = POSE_SPECS[pose]["cleavage_box"] if needs_cleavage_blur else ""
 
-    overlay_args = (
-        f'--style {overlay} --headline "{overlay_headline}" --subline "{overlay_subline}" --position {overlay_position}'
-        if overlay != "clean"
-        else "--style clean"
-    )
     post_cmd = (
-        f"python scripts/render_single_shot.py --image <raw_img> {overlay_args} "
+        f"python scripts/render_single_shot.py --image <raw_img> --style clean "
         f"--cleavage-motion-blur --pose-preset {pose} --out output/note_single.jpg"
         if needs_cleavage_blur
-        else f"python scripts/render_single_shot.py --image <raw_img> {overlay_args} --out output/note_single.jpg"
+        else "python scripts/render_single_shot.py --image <raw_img> --style clean --out output/note_single.jpg"
     )
 
     rec = {
-        "mode": "Pro Skill v1.5（价格锚点多档对比 + 段落感符号断句 + 封面随机随笔/价格锚点文字 + 脖子以下好身材实拍）",
+        "mode": "Pro Skill v1.5（正文价格锚点多档对比 + 段落感符号断句 + 纯净无字脖子以下好身材实拍）",
         "image_count": 1,
         "target_body_chars": "200-340 字（硬上限 400 字；拆成 4–6 个呼吸感短段，空行隔开 + 符号断句）",
         "recommended": {
@@ -1070,7 +1033,7 @@ def cmd_suggest(args: argparse.Namespace) -> None:
         "v15_rules": {
             "price_anchors_first": "小红书用户核心来做性价比攻略：正文优先融入清晰的价格锚点与多档价位对比（几十元通码 vs 两三百单件/千元档套装 vs 线下3980/6980高溢价），帮读者算清性价比账、拒绝智商税。",
             "paragraph_rhythm_and_symbols": "强段落感排版：全文拆为 4–6 个呼吸感短段（每段建议 25–75 字，空行隔开，严禁 120+ 字大段文字墙），搭配克制清晰的断句符号（💰/▪️/👉/💡/📌/✔️/⚠️/①②③/｜/——）。",
-            "cover_text_overlay": "封面图默认叠加一句随机随笔感/价格锚点短文案（如「6980是智商税吗？」「3980和几百块差在哪？」），放置在下三分之一安全区不遮挡身材腰线，拉高点击率与观看率。",
+            "cover_text_overlay": "严禁在图片上叠加任何文字或价格标签！所有封面图统一输出纯净无字实拍图（--style clean），仅保留脖子以下好身材构图与仅乳沟区水平运动模糊。",
             "real_person_with_cleavage_motion_blur": "生图默认采用 5 维真人居家试穿实拍（严格脖子以下无头无脸 + 纤细高腰臀比好身材），出图后必须通过 render_single_shot.py --cleavage-motion-blur 仅对乳沟区做适度水平运动模糊（length=41, angle=5°, gaussian=4.5, feather=20, alpha=252），下腹三角区保持 100% 清晰不模糊！",
             "no_suggestive_body_words": "严禁出现：大胸/丰满/乳沟/副乳/软肉/肉肉/赘肉/厚肉/空杯/压胸/跑杯/胸底盘/胸部/卡裆/大腿根/臀线/拨肉，及话题 #大胸显瘦 #副乳",
             "safe_replacements": "用服装工程/体态词替代：上身偏厚实、腋下侧边线条、后背轮廓、上身承托移位、下围贴合度、下摆上滑、裤口紧绷、整理贴合",
@@ -1229,12 +1192,15 @@ def cmd_audit(args: argparse.Namespace) -> None:
     elif not insights_hit["price_anchor"]:
         warnings.append("正文未出现明显价格锚点/价位对比（Pro v1.5 建议结合小红书做攻略需求，多做百元/千元档/3980-6980价位对比）")
 
-    if overlay_text:
-        for ow in OVERLAY_BANNED:
-            if ow.lower() in overlay_text.lower():
-                errors.append(f"图片叠字 `overlay_text` 禁止出现硬广/医疗/品牌/敏感词 '{ow}'")
-    else:
-        warnings.append("draft.json 未设置封面随笔/价格锚点叠字 `overlay_text`（Pro v1.5 建议加一句如「6980是智商税吗？」拉高点击率）")
+    meta = draft.get("meta") if isinstance(draft.get("meta"), dict) else {}
+    meta_overlay_style = str(meta.get("overlay_style", "")).strip()
+    meta_overlay_head = str(meta.get("overlay_headline", "")).strip()
+    meta_overlay_sub = str(meta.get("overlay_subline", "")).strip()
+
+    if overlay_text or meta_overlay_head or meta_overlay_sub:
+        errors.append("图片严禁叠加任何文字或价格标签！请将 overlay_text / overlay_headline / overlay_subline 全部留空，并将 overlay_style 设为 clean")
+    if meta_overlay_style and meta_overlay_style != "clean":
+        errors.append(f"图片严禁叠字！检测到 meta.overlay_style='{meta_overlay_style}'，必须为 'clean'")
 
     if score < 100 or comp_issues:
         errors.extend(comp_issues)
@@ -1343,7 +1309,7 @@ def main() -> None:
 
     p_sug = sub.add_parser(
         "suggest",
-        help="Suggest fresh persona + price-anchor topic + paragraph format + cover overlay + 5D real-person prompt",
+        help="Suggest fresh persona + price-anchor topic + paragraph format + clean text-free 5D real-person prompt",
     )
     p_sug.add_argument("--persona", type=str, default="", help="measurer | designer | body_coach")
     p_sug.add_argument("--dimension", type=str, default="", help="Optional dimension filter")
@@ -1352,9 +1318,9 @@ def main() -> None:
         "--visual-mode",
         type=str,
         default="real_person_tryon",
-        help="Default: real_person_tryon (+ cleavage motion blur); optional: mannequin_atelier | wardrobe_flatlay | full_outerwear_ootd | fabric_macro_flatlay",
+        help="Default: real_person_tryon (+ cleavage motion blur, text-free clean); optional: mannequin_atelier | wardrobe_flatlay | full_outerwear_ootd | fabric_macro_flatlay",
     )
-    p_sug.add_argument("--no-overlay", action="store_true", help="Recommend clean text-free cover instead of casual/price-anchor overlay")
+    p_sug.add_argument("--no-overlay", action="store_true", help="Always enabled by default (images are strictly text-free clean)")
     p_sug.add_argument("--strict-persona-pool", action="store_true")
     p_sug.set_defaults(func=cmd_suggest)
 
@@ -1377,7 +1343,7 @@ def main() -> None:
     p_rec.add_argument("--realshot-scene", required=True)
     p_rec.add_argument("--photo-style", default="")
     p_rec.add_argument("--pose-angle", default="")
-    p_rec.add_argument("--overlay-style", required=True)
+    p_rec.add_argument("--overlay-style", default="clean")
     p_rec.add_argument("--title", required=True)
     p_rec.add_argument("--body-len", type=int, default=0)
     p_rec.add_argument("--note-id", default="")

@@ -7,8 +7,8 @@ Pro v1.5 Default Workflow:
     Chinese female home try-on via Codex CLI with garment reference) AND AUTOMATICALLY applies
     **cleavage-only horizontal motion blur** (`length=41, angle=5°, gaussian=4.5, feather=20, alpha=252`)
     calibrated to the drawn pose while leaving the lower pelvic triangle 100% sharp & untouched!
-  - Library base photos stay text-free so each published post can freely apply randomized Pro v1.5
-    price-anchor / casual cover text overlays via `render_single_shot.py`.
+  - Library base photos AND final published cover images stay 100% text-free (ZERO text, ZERO price tags,
+    ZERO cover overlays) with cleavage-only horizontal motion blur baked in.
   - `pick` defaults to picking real-person try-on photos (with `--real-person-only` or `--visual-mode`),
     and reports whether `cleavage_motion_blur_applied` is already baked in or needs `render_single_shot.py --cleavage-motion-blur`.
 

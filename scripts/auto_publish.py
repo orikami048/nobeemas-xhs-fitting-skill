@@ -9,8 +9,8 @@ Runs the full end-to-end Pro v1.5 workflow unattended:
   3. Generate compliant 200–340 char Pro v1.5 copy via local `codex exec --output-schema`
      and verify via `history_and_preflight.py audit --check-topics` (auto-retry up to N times on errors)
   4. Acquire 3:4 real-person photo (`fresh` via Codex CLI + garment `--ref`, `library`, or `hybrid`),
-     apply mandatory cleavage-only horizontal motion blur (pelvic triangle untouched) + randomized
-     Pro v1.5 price-anchor/casual cover overlay via `render_single_shot.py`
+     apply mandatory cleavage-only horizontal motion blur (pelvic triangle untouched) via
+     `render_single_shot.py --style clean` (STRICTLY text-free image, ZERO text/prices on photo)
   5. Publish directly via local `xhs-all-in-one` (`XhsCreatorApiAdapter` + SQLite `PublishJob`,
      works headless even if the web UI is not running)
   6. Record metadata into `history/published_log.jsonl` and archive clean base photo to `image_library`
@@ -19,7 +19,7 @@ Usage:
   # List Xiaohongshu creator accounts currently bound in xhs-all-in-one
   python scripts/auto_publish.py --list-accounts
 
-  # Full dry-run (runs suggest -> Codex copy -> audit -> Codex photo -> blur+overlay; does NOT publish)
+  # Full dry-run (runs suggest -> Codex copy -> audit -> Codex photo -> clean blur; does NOT publish)
   python scripts/auto_publish.py --dry-run
 
   # Live run using config/schedule_config.json
@@ -84,7 +84,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
 DRAFT_JSON_SCHEMA: dict[str, Any] = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["title", "body", "topics", "overlay_headline", "overlay_subline"],
+    "required": ["title", "body", "topics"],
     "properties": {
         "title": {
             "type": "string",
@@ -100,14 +100,6 @@ DRAFT_JSON_SCHEMA: dict[str, Any] = {
             "minItems": 4,
             "maxItems": 6,
             "description": "4-6个不带#号的合规小红书话题词，必须从允许的安全话题池中挑选",
-        },
-        "overlay_headline": {
-            "type": "string",
-            "description": "封面主短句（6-14字，价格锚点提问或随笔钩子，如'6980是智商税吗？'，严格不含禁词）",
-        },
-        "overlay_subline": {
-            "type": "string",
-            "description": "封面副短句（6-12字，如'体雕价位拆解 · 做攻略必看'，严格不含禁词）",
         },
     },
 }
@@ -398,7 +390,6 @@ def build_copywriter_prompt(
 - 参考标题灵感（请原创微调或另起同主题高点击标题，<=20字）：{rec['suggested_title']} / {json.dumps(rec.get('topic_title_ideas', []), ensure_ascii=False)}
 - 建议优先使用的话题词（从中选4-6个，仅限安全话题池）：{json.dumps(rec_tags, ensure_ascii=False)}
 - 允许的安全话题白名单：{json.dumps(SAFE_XHS_TOPICS, ensure_ascii=False)}
-- 建议封面叠字参考：主句「{rec.get('overlay_headline', '')}」，副句「{rec.get('overlay_subline', '')}」（可沿用或微调得更贴合本篇标题，主句6-14字、副句6-12字）
 - 严禁雷同的近期标题：{json.dumps(avoid_titles, ensure_ascii=False)}
 
 【Pro v1.5 绝对硬红线（触碰任意一条即判失败）】
@@ -410,14 +401,14 @@ def build_copywriter_prompt(
    - 正文中**不要**自带 `#话题#` 标签（话题单独放在 `topics` 数组里，发布器会自动挂载）。
 2. **价格锚点 + 丰俭由人**：
    - 正文必须自然融入清晰的价格锚点/价位对比（如几十元通码 vs 单件两三百/千元档套装 vs 线下3980/6980溢价）或理性预算/舒适度/1对1量体指导，不贩卖身材焦虑。
-3. **严禁小红书「易引发不当联想」高危身体/肉感词（标题、正文、封面叠字全禁！）**：
+3. **严禁小红书「易引发不当联想」高危身体/肉感词（标题与正文全禁！）**：
    - 绝对禁用：`大胸`、`巨胸`、`爆乳`、`丰满`、`乳沟`、`事业线`、`深V`、`胸型`、`胸底盘`、`胸部`、`压胸`、`空杯`、`跑杯`、`副乳`、`软肉`、`肉肉`、`赘肉`、`厚肉`、`卡裆`、`勒大腿`、`大腿根`、`压扁臀`、`臀线`、`拨肉`、`把肉拨`、`挤出肉`；
    - 严禁话题：`大胸显瘦`、`副乳`；
    - 必须改用安全服装工程/体态词：`上身偏厚实`、`腋下侧边线条`、`后背轮廓`、`上身承托移位`、`下围贴合度`、`下摆上滑`、`裤口紧绷`、`整理贴合`。
-4. **反伪装买家 / 反医疗 / 反品牌 / 反广告法极限词 / 反导流（全稿+封面叠字全禁！）**：
+4. **反伪装买家 / 反医疗 / 反品牌 / 反广告法极限词 / 反导流（全稿全禁！）**：
    - 坦荡用「{rec['persona_cn']}」专业视角分享，严禁伪装消费者（禁`我买过`、`踩雷过`、`去美容院退钱`、`姐妹帮选`、`求推荐`、`在线听劝`）；
    - 严禁任何品牌名（`璐比玛斯`、`nobeemas`）、城市名、男性/西服词（`西服`、`西装`）、生图词（`无滤镜`、`实拍`）；
-   - 严禁医疗/功效/脂肪词（`医疗`、`医用`、`医美`、`疗程`、`燃脂`、`移脂`、`脂肪`、`立瘦`、`丰胸`、`根治`、`治疗`、`塑形衣`用于封面叠字也不允许）；
+   - 严禁医疗/功效/脂肪词（`医疗`、`医用`、`医美`、`疗程`、`燃脂`、`移脂`、`脂肪`、`立瘦`、`丰胸`、`根治`、`治疗`）；
    - 严禁广告法极限词（`最强`、`最好`、`最高`、`最顶`、`最划算`、`第一名`、`顶级`、`绝对`、`完美`、`彻底`、`100%`）；
    - 严禁任何导流/互动诱导词（`扣1`、`评论区留`、`点赞`、`收藏`、`免费送`、`免费领`、`私信我`、`微信`、`vx`、`加我`、`加v`、`淘宝`、`拼多多`、`免费上门`、`终生免费换新`、`源头厂`）。
 5. **100% 女性受众、全国自然流**：不提任何城市或地区名。{retry_block}
@@ -555,17 +546,13 @@ def build_draft_payload(
     body = re.sub(r"\r\n?", "\n", body)
     topics = sanitize_topics(copy_obj.get("topics") or [], rec.get("recommended_tags") or [])
 
-    ov_head = str(copy_obj.get("overlay_headline", "")).strip() or rec.get("overlay_headline", "")
-    ov_sub = str(copy_obj.get("overlay_subline", "")).strip() or rec.get("overlay_subline", "")
-    overlay_text = f"{ov_head} {ov_sub}".strip()
-
     return {
         "title": title,
         "body": body,
         "topics": topics,
         "location": "",
         "images": ["output/note_single.jpg"],
-        "overlay_text": overlay_text,
+        "overlay_text": "",
         "image_prompt": suggest.get("ready_image_prompt", ""),
         "is_private": bool(is_private),
         "meta": {
@@ -579,10 +566,7 @@ def build_draft_payload(
             "realshot_scene": rec["realshot_scene"],
             "photo_style": rec["photo_style"],
             "pose_angle": rec["pose_angle"],
-            "overlay_style": rec["overlay_style"],
-            "overlay_headline": ov_head,
-            "overlay_subline": ov_sub,
-            "overlay_position": rec.get("overlay_position", "lower"),
+            "overlay_style": "clean",
             "visual_mode": rec["visual_mode"],
             "cleavage_motion_blur_required": bool(rec.get("cleavage_motion_blur_required", True)),
         },
@@ -751,26 +735,17 @@ def prepare_cover_image(
         meta["photo_style"] = library_item.get("photo_style", meta["photo_style"])
         meta["pose_angle"] = library_item.get("pose_angle", meta["pose_angle"])
 
-    ov_style = meta.get("overlay_style") or "price_hook_card"
-    ov_head = meta.get("overlay_headline") or rec.get("overlay_headline") or "6980是智商税吗？"
-    ov_sub = meta.get("overlay_subline") or rec.get("overlay_subline") or "体雕价位拆解 · 做攻略必看"
-    ov_pos = meta.get("overlay_position") or rec.get("overlay_position") or "lower"
-    color_scheme = random.choice(list(single_shot.OUTLINE_SCHEMES.keys()))
-
+    meta["overlay_style"] = "clean"
     logger.info(
-        "Step 4: Rendering 1080x1440 cover (style=%s, headline=%r, blur=%s)...",
-        ov_style,
-        ov_head,
+        "Step 4: Rendering clean text-free 1080x1440 cover (style=clean, blur=%s)...",
         need_blur,
     )
     single_shot.render_single(
         src_image=raw_photo_path,
         out_path=out_jpg,
-        style=ov_style,
-        headline=ov_head,
-        subline=ov_sub,
-        position=ov_pos,
-        color_scheme=color_scheme,
+        style="clean",
+        headline="",
+        subline="",
         phone_grain=0.08,
         cleavage_motion_blur=need_blur,
         cleavage_box=cleavage_box,
@@ -895,7 +870,7 @@ def record_publish_history(
         "--pose-angle",
         str(meta.get("pose_angle", "")),
         "--overlay-style",
-        str(meta.get("overlay_style", "price_hook_card")),
+        "clean",
         "--title",
         draft["title"],
         "--body-len",
@@ -1099,7 +1074,7 @@ def main() -> None:
             logger=logger,
         )
 
-        # Step 3 & 4: Generate/pick photo + cleavage-only blur + randomized cover text overlay
+        # Step 3 & 4: Generate/pick photo + cleavage-only blur (strictly text-free clean cover)
         image_info = prepare_cover_image(
             suggest=suggest,
             draft=draft,

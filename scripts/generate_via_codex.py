@@ -72,6 +72,9 @@ def generate_via_codex(
         "STRICTLY obey every framing and body-proportion instruction in the IMAGE PROMPT (when neck-down / "
         "collarbone-down framing is specified, NEVER pull back the camera to show the head, face, chin, jawline, "
         "upper neck, hair, or a phone held in front of the face). "
+        "STRICTLY PURE PHOTOGRAPH ONLY — ZERO TEXT ON IMAGE: Never render ANY text, price numbers, price tags, "
+        "currency symbols, captions, stickers, cards, watermarks, logos, badges, Chinese characters, or English "
+        "letters anywhere on the generated image. "
         "After generating the image, reply ONLY with the exact local file path of the generated image.\n\n"
         f"IMAGE PROMPT:\n{prompt}\n"
     )
