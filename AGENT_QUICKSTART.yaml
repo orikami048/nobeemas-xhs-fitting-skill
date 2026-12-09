@@ -1,23 +1,37 @@
-schema_version: "1.2"
-document_purpose: "Machine-readable quickstart manifest for the Chongqing Xiaoshengchu & Chushenggao reusable altruistic photo+text Xiaohongshu skill (`xhs` branch v1.2)."
-updated_at: "2026-12-08"
+schema_version: "1.3"
+document_purpose: "Machine-readable quickstart manifest for the Chongqing Xiaoshengchu & Chushenggao reusable altruistic photo+text Xiaohongshu skill (`xhs` branch v1.3)."
+updated_at: "2026-12-09"
 
 repository:
   github_url: "https://github.com/orikami048/nobeemas-xhs-fitting-skill"
   branch: "xhs"
-  version: "v1.2"
+  version: "v1.3"
   local_repo_path: "C:/Users/kami/.gemini/antigravity/scratch/nobeemas-xhs-fitting-skill"
   mounted_as_global_skill: false
-  role: "Reusable altruistic (利他) photo+text Xiaohongshu skill for Chongqing 小升初 & 初升高 school selection with compliant homepage parent-group file soft hooks and archived 2026 parent whitepaper (lives on GitHub `xhs` branch only, NOT mounted as a local global skill)."
+  role: "Reusable altruistic (利他) photo+text Xiaohongshu skill for Chongqing 小升初 & 初升高 with 2027 year-anchored viral XHS title hooks, compliant parent-group file / group-card soft hooks, and archived 2026 parent whitepaper (lives on GitHub `xhs` branch only, NOT mounted as a local global skill)."
 
 content_mode:
   default_mode: "photo_text"
   supported_modes: ["photo_text", "text_only"]
+  default_target_year: "27"
+  year_anchor_examples: ["27年", "2027", "27级", "27届"]
   images_per_post_photo_text: 1
   image_resolution: "1080x1440 (3:4)"
   default_cover_style: "clean"
   no_comment_or_dm_scripts: true
   location: "重庆（本地垂直升学干货，聚焦重庆中心城区及联招区县政策）"
+
+five_viral_title_hook_formulas_v1_3:
+  - id: "viral_must_see_regret"
+    pattern: "万赞「必做/必看 + 不看后悔系列」（例：27年重庆初升高必做，不看后悔系列）"
+  - id: "viral_info_gap"
+    pattern: "高赞「一定要看 + 帮你打破信息差」（例：27年重庆小升初一定要看！摇号信息差）"
+  - id: "viral_parent_advice"
+    pattern: "高赞「给27级家长/娃提几点血泪建议」（例：给27届重庆中考填志愿提几点血泪建议！）"
+  - id: "viral_contrast_hook"
+    pattern: "高赞「强对比二选一」（例：27年重庆初升高必看：名校普班vs区重点）"
+  - id: "viral_story_wake"
+    pattern: "高赞「清醒大实话 / 真实醒悟体」（例：27年小升初住校大实话，早知道就好了！）"
 
 three_realshot_scenes:
   - id: "cq_campus_trees"
@@ -36,13 +50,13 @@ four_natural_lighting_styles:
   - "soft_overcast_calm"
   - "warm_desk_lamp_dusk"
 
-core_rules_xhs_v1_2:
+core_rules_xhs_v1_3:
   altruistic_mission: "Genuinely help Chongqing parents and students understand policies, compare schools objectively by child fit, and avoid traps without selling courses or manufacturing anxiety."
   compliant_soft_hook_policy:
     enabled_by_default: true
     pool_size: 10
     whitepaper_resource: "resources/2026-cq-parent-school-guide-whitepaper.md"
-    pattern: "Naturally mention at the end of the note that the full 2026 Chongqing school-selection whitepaper/tables are saved in the homepage parent group files (`主页的家长交流群文件里，去主页自取`), paired with a warm open-ended discussion invite."
+    pattern: "Naturally mention at the end of the note that the full Chongqing school-selection whitepaper/tables are saved in the homepage parent group files or attached official group card (`下方关联的交流群 / 主页群文件自取`)."
     strict_forbidden_hook_words: ["进群", "加群", "免费领", "免费领取", "免费送", "私发", "私信我", "扣1", "评论区留", "评论区扣", "点赞", "收藏", "微信", "vx", "主页有惊喜", "点击链接"]
   two_stages:
     - id: "xiaoshengchu"
@@ -50,31 +64,33 @@ core_rules_xhs_v1_2:
       topic_count: 12
     - id: "chushenggao"
       cn: "重庆初升高（中考）"
-      topic_count: 12
+      topic_count: 13
   three_voices: ["policy_decoder", "school_analyst", "senior_parent"]
   five_randomized_writing_formats: ["direct_verdict", "qa_myth_buster", "two_column_decision", "checklist_3tips", "warm_notes"]
   formatting_limits:
     title_max_chars: 20
+    title_require_year_anchor: true
     body_sweet_spot_chars: "280-650"
     body_hard_max_chars: 900
     wire_desc_max_chars: 1000
     topics_count: "4-6"
   strict_prohibitions:
     no_school_defamation: ["垃圾校", "垃圾学校", "水校", "千万别去", "毁孩子", "最差学校"]
-    no_illegal_admission_rumors: ["内部指标", "保进", "保录", "密考包过", "走关系进", "花钱买学位", "暗箱操作"]
+    no_illegal_admission_rumors: ["内部指标", "保进", "保录", "包公办", "包区重点", "包市直属", "密考包过", "走关系进", "花钱买学位", "暗箱操作"]
     no_anxiety_mongering: ["输在起跑线", "一考定终身", "不上重点就完了", "考不上普高就没出路", "彻底废了"]
-    no_diversion_or_sales: ["私信我", "扣1", "评论区留", "加微信", "vx", "进群领", "免费送", "报班保进", "点赞", "收藏"]
+    no_diversion_or_sales: ["私信我", "扣1", "评论区留", "加微信", "vx", "进群", "加群", "进群领", "免费领", "免费送", "报班保进", "点赞", "收藏"]
     no_ad_law_extremes: ["100%录取", "包上岸", "最好", "最强", "第一名", "顶级", "绝对", "完美", "彻底"]
     no_photo_meta_words: ["无滤镜实拍", "素颜实拍", "AI生成", "Codex生成"]
+    no_urls_or_markdown_links: ["http://", "https://", "utm_source="]
 
 seed_image_library:
   manifest: "image_library/manifest.json"
   verified_seed: "image_library/photos/cq_001_window_desk.jpg (9/10 PASS)"
 
 quickstart_commands:
-  step_1_suggest: "python scripts/cq_edu_planner.py suggest"
-  step_1_by_scene: "python scripts/cq_edu_planner.py suggest --stage xiaoshengchu --scene cq_campus_trees"
+  step_1_suggest: "python scripts/cq_edu_planner.py suggest --year 27"
+  step_1_by_scene: "python scripts/cq_edu_planner.py suggest --year 27 --stage xiaoshengchu --scene cq_campus_trees"
   step_2_generate_codex_photo: "python scripts/generate_cq_photo.py --scene cq_window_desk --out output/cq_realshot.jpg"
-  step_3_render_cover: "python scripts/render_cq_cover.py --image output/cq_realshot.jpg --style clean --out output/cq_cover.jpg"
-  step_4_audit: "python scripts/cq_edu_planner.py audit --draft examples/demo-v12-soft-hook-group-file.json"
-  step_5_record: "python scripts/cq_edu_planner.py record --stage <st> --role <r> --topic-id <tid> --writing-format <fmt> --realshot-scene <sc> --lighting-style <lt> --soft-hook-id <hid> --title <t> --body-len <n>"
+  step_3_render_cover: "python scripts/render_cq_cover.py --image output/cq_realshot.jpg --style clean --out output/cover.jpg"
+  step_4_audit: "python scripts/cq_edu_planner.py audit --draft examples/demo-v13-viral-27-title-group-card.json"
+  step_5_record: "python scripts/cq_edu_planner.py record --stage <st> --role <r> --topic-id <tid> --writing-format <fmt> --title-hook <hk> --realshot-scene <sc> --lighting-style <lt> --soft-hook-id <hid> --title <t> --body-len <n>"
