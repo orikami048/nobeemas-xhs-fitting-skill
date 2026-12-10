@@ -1,25 +1,27 @@
 #!/usr/bin/env python3
 """
-Body-Sculpting Pro Advisor Skill Planner & Compliance Auditor (Pro Branch v1.5).
+Body-Sculpting Pro Advisor Skill Planner & Compliance Auditor (Pro Branch v1.6).
 
-Upgrades in v1.5 (Price Anchors & Comparisons in Copy + Paragraph/Symbol Rhythm + Clean Text-Free Real-Person Photos):
-  1. **Price Anchors & Value-Comparison Strategy (价格锚点 · 正文多做价位对比攻略)**:
-     - Recognizes that Xiaohongshu readers come to do high cost-performance shopping research (做性价比攻略);
-     - Expands TOPIC_POOL to 30 desensitized topics (adds 6 dedicated price-anchor/comparison topics across
-       量体师/设计师/身材老师) and elevates multi-tier price comparisons (e.g. 百元通码 vs 两三百单件 / 千元档套装
-       vs 线下 3980–6980 高溢价) as primary anchor focuses in the **post copy** while preserving flexible-budget tone.
-  2. **Strong Paragraph Rhythm & Symbol Break Formatting (强段落感 · 符号断句防阅读疲劳)**:
+Upgrades in v1.6 (Dual Compliant Homepage-Group Soft-Hook Funneling + Clean Text-Free Photos + Price Anchors in Copy):
+  1. **Dual Compliant Homepage-Group Soft-Hook Pool (双轨合规主页群软钩子池 · 12 变体防重)**:
+     - Track A (`sizing_chart` — 主页群文件「软尺自测 & 配码对照表」自取): points high-intent buyers to
+       `resources/home-measuring-and-sizing-chart.md` uploaded in the Xiaohongshu native homepage group files;
+     - Track B (`checkin_group` — 「细分痛点」轻打卡陪伴群): routes office-sitting / postpartum / fitted-dress
+       audiences to targeted posture & measurement check-in companion groups (`resources/painpoint-posture-checkin-playbook.md`);
+     - Smart auto-routing by persona & dimension (量体师/设计师 leans `sizing_chart`, 身材老师 leans `checkin_group`,
+       overridable via `--hook-type sizing_chart|checkin_group|none` or `--no-soft-hook`);
+     - 100% passes `xhs-all-in-one` `compliance.py` (ZERO `进群`/`加群`/`免费领`/`免费送`/`私发`/`私信我`/`扣1`/`评论区留`/`微信`).
+  2. **Price Anchors & Value-Comparison Strategy (价格锚点 · 正文多做价位对比攻略)**:
+     - Expands TOPIC_POOL to 30 desensitized topics across 量体师/设计师/身材老师 and elevates multi-tier price
+       comparisons (百元通码 vs 两三百单件 / 千元档套装 vs 线下 3980–6980 高溢价) in the **post copy**.
+  3. **Strong Paragraph Rhythm & Symbol Break Formatting (强段落感 · 符号断句防阅读疲劳)**:
      - All 5 randomized writing formats enforce airy short paragraphs (4–6 short blocks separated by blank lines,
-       <=75 chars/paragraph) paired with clean visual break symbols (`💰`/`▪️`/`👉`/`💡`/`📌`/`✔️`/`⚠️`/`｜`/`——`);
-     - `audit` automatically checks paragraph count, max single-paragraph length, and visual break symbols.
-  3. **Strictly Text-Free Clean Cover Photos (纯净无字实拍图 · 严禁图片出现任何文字或价格标签)**:
+       <=75 chars/paragraph) paired with clean visual break symbols (`💰`/`▪️`/`👉`/`💡`/`📌`/`✔️`/`⚠️`/`｜`/`——`).
+  4. **Strictly Text-Free Clean Cover Photos + v1.4/v1.3 Compliance Redlines**:
      - All generated & rendered cover photos strictly enforce `--style clean` (ZERO text, ZERO price numbers,
-       ZERO stickers/cards/captions/watermarks on images); `audit` blocks any non-empty `overlay_text` or non-clean `overlay_style`.
-  4. **Preserves 100% of v1.4 Visual & v1.3 Anti-Suggestive Compliance Redlines**:
-     - Strict neck-down sculpted-figure 5D real-person photography + cleavage-only horizontal motion blur
-       (`length=41, angle=5°, gaussian=4.5, feather=20, alpha=252`, pelvic triangle 100% untouched);
-     - Strict anti-suggestive body/flesh word blocking (`SUGGESTIVE_BODY_REGEX`), anti-fake-buyer guard,
-       brand-zero, medical-zero, ad-law-zero, female-only audience, and live XHS topic audit.
+       ZERO stickers/cards/captions/watermarks on images), strict neck-down sculpted-figure 5D real-person
+       photography + cleavage-only horizontal motion blur (`length=41, angle=5°, gaussian=4.5, feather=20, alpha=252`,
+       pelvic triangle 100% untouched), and strict anti-suggestive body/flesh word blocking.
 """
 
 from __future__ import annotations
@@ -738,9 +740,114 @@ MEDICAL_EFFICACY_REGEX = (
 GENERAL_BANNED = [
     "最强", "最好", "最高", "最顶", "最牛", "最有效", "最划算",
     "第一名", "顶级", "绝无仅有", "独一无二", "绝对", "完美", "彻底", "100%",
-    "点赞", "收藏", "扣1", "扣 1", "评论区留", "评论区扣", "评论区打", "免费送", "免费领",
-    "微信", "私信我", "加我", "加v", "vx", "企微", "手机号", "淘宝", "拼多多",
+    "点赞", "收藏", "扣1", "扣 1", "评论区留", "评论区扣", "评论区打",
+    "免费送", "免费领", "免费领取", "私发", "回复领取", "主页有惊喜",
+    "进群", "加群", "微信", "私信我", "加我", "加v", "vx", "企微", "手机号", "淘宝", "拼多多",
 ]
+
+# ==============================================================================
+# 5.5 Pro v1.6 Dual Compliant Homepage-Group Soft-Hook Pool (12 Variants)
+# Track A (sizing_chart): 主页群文件「软尺自测 & 配码对照表」自取
+# Track B (checkin_group): 「细分痛点」轻打卡陪伴群（久坐/产后/旗袍修身裙）
+# STRICT REDLINE: Zero 进群/加群/免费领/免费送/私发/私信我/扣1/评论区留/点赞/收藏/微信
+# ==============================================================================
+SIZING_CHART_RESOURCE = "resources/home-measuring-and-sizing-chart.md"
+CHECKIN_PLAYBOOK_RESOURCE = "resources/painpoint-posture-checkin-playbook.md"
+
+SOFT_HOOK_POOL: list[dict[str, str]] = [
+    # --- Track A: sizing_chart (主页群文件·软尺自测与配码对照表自取) ---
+    {
+        "id": "hook_chart_tape_guide",
+        "type": "sizing_chart",
+        "persona_fit": "measurer",
+        "resource": SIZING_CHART_RESOURCE,
+        "text": "📌 整理好的《居家软尺自测图解与分码对照表》已放在主页交流群文件里，买前想先核对围度的姐妹随时自取。",
+    },
+    {
+        "id": "hook_chart_pear_split",
+        "type": "sizing_chart",
+        "persona_fit": "measurer",
+        "resource": SIZING_CHART_RESOURCE,
+        "text": "📌 梨形与腰臀差偏大的上下分码对照表，我顺手放在主页交流群文件里了，拿不准尺码的姐妹去主页翻一下就行。",
+    },
+    {
+        "id": "hook_chart_torso_fit",
+        "type": "sizing_chart",
+        "persona_fit": "measurer",
+        "resource": SIZING_CHART_RESOURCE,
+        "text": "📌 包含下围、自然腰节线与躯干腰长的软尺自测表，已归档在主页姐妹交流群文件里，需要对照配码可以自取。",
+    },
+    {
+        "id": "hook_chart_style_matrix",
+        "type": "sizing_chart",
+        "persona_fit": "general",
+        "resource": SIZING_CHART_RESOURCE,
+        "text": "📌 背夹、腰夹与高腰平角裤的身形对号自查表已放在主页群文件里方便自取，挑款前对照一眼少踩不少雷。",
+    },
+    {
+        "id": "hook_chart_fabric_budget",
+        "type": "sizing_chart",
+        "persona_fit": "designer",
+        "resource": SIZING_CHART_RESOURCE,
+        "text": "📌 完整的《居家软尺自测与3档价位面料自查表》已传在主页交流群文件里，做性价比攻略时翻一下能省不少试错钱。",
+    },
+    {
+        "id": "hook_chart_seam_check",
+        "type": "sizing_chart",
+        "persona_fit": "designer",
+        "resource": SIZING_CHART_RESOURCE,
+        "text": "📌 怕挑错码又怕花冤枉钱的姐妹，我把软尺量法与平缝防卷自查表放主页群文件里了，按需去主页自取即可。",
+    },
+    # --- Track B: checkin_group (细分痛点·轻打卡陪伴群) ---
+    {
+        "id": "hook_checkin_office_sitting",
+        "type": "checkin_group",
+        "persona_fit": "body_coach",
+        "resource": CHECKIN_PLAYBOOK_RESOURCE,
+        "text": "📌 平时和久坐上班姐妹在主页「14天不含胸体态轻打卡群」互相提醒坐姿、记围度，想找搭子的去主页看一眼就行。",
+    },
+    {
+        "id": "hook_checkin_postpartum",
+        "type": "checkin_group",
+        "persona_fit": "body_coach",
+        "resource": CHECKIN_PLAYBOOK_RESOURCE,
+        "text": "📌 产后和带娃姐妹在主页「21天围度记录与舒适穿搭打卡群」里一起互相监督不焦虑，想找同频搭子可以去主页看看。",
+    },
+    {
+        "id": "hook_checkin_dress_qipao",
+        "type": "checkin_group",
+        "persona_fit": "general",
+        "resource": CHECKIN_PLAYBOOK_RESOURCE,
+        "text": "📌 备婚或想把旗袍修身裙穿利落的姐妹，主页「30天线条与体态轻打卡群」里有每日记录卡，平时大家一起打卡交流。",
+    },
+    {
+        "id": "hook_checkin_daily_comfort",
+        "type": "checkin_group",
+        "persona_fit": "body_coach",
+        "resource": CHECKIN_PLAYBOOK_RESOURCE,
+        "text": "📌 一个人穿容易半途吃灰，主页的体态与围度轻打卡交流群里每天有30秒温和拉伸和穿戴交流，想找搭子去主页就能看到。",
+    },
+    {
+        "id": "hook_checkin_waist_log",
+        "type": "checkin_group",
+        "persona_fit": "general",
+        "resource": CHECKIN_PLAYBOOK_RESOURCE,
+        "text": "📌 我把《初始围度记录卡》和每日体态轻打卡模板放在主页交流群里了，想跟着同频姐妹一起记录线条变化的去主页自取。",
+    },
+    {
+        "id": "hook_checkin_anti_slouch",
+        "type": "checkin_group",
+        "persona_fit": "body_coach",
+        "resource": CHECKIN_PLAYBOOK_RESOURCE,
+        "text": "📌 久坐圆肩、穿修身衣总显厚重的姐妹，主页体态轻打卡交流群里大家每天一起提醒挺背收腹、顺手交流舒适内搭经验。",
+    },
+]
+
+SOFT_HOOK_SIGNAL_REGEX = (
+    r"主页.*(?:交流群|群文件|打卡群|打卡交流群|自取)|"
+    r"(?:交流群|打卡群).*?(?:文件|自取|记录卡|搭子|打卡)|"
+    r"(?:对照表|自测表|自查表|记录卡|打卡模板).*(?:主页|自取|群文件|交流群)"
+)
 
 DOMAIN_RELEVANCE_REGEX = (
     r"体雕|体雕衣|塑形|内搭|背夹|腰夹|文胸|平角裤|收腹|腰臀|围度|配码|体态|版型|穿戴|网孔|连体|分体|肩背|侧边"
@@ -975,6 +1082,31 @@ def cmd_suggest(args: argparse.Namespace) -> None:
     overlay_subline = ""
     overlay_position = ""
 
+    # Pro v1.6 Dual Compliant Homepage-Group Soft-Hook Routing
+    hook_mode = "none" if args.no_soft_hook else (args.hook_type or "")
+    if hook_mode == "none":
+        soft_hook = {"id": "", "type": "none", "persona_fit": "", "resource": "", "text": ""}
+    else:
+        if hook_mode in ("sizing_chart", "checkin_group"):
+            chosen_type = hook_mode
+        else:
+            # Smart persona & dimension routing:
+            # - body_coach / daily sitting / housewife / wearing habits / dress scene -> prioritize checkin_group (~75%)
+            # - measurer / designer / sizing / budget / fabric / garment craft -> prioritize sizing_chart (~75%)
+            if persona == "body_coach" or dim in ("by_occupation_sitting", "by_housewife", "by_wearing_habits"):
+                chosen_type = "checkin_group" if random.random() < 0.78 else "sizing_chart"
+            elif dim == "by_scene":
+                chosen_type = "checkin_group" if random.random() < 0.55 else "sizing_chart"
+            else:
+                chosen_type = "sizing_chart" if random.random() < 0.75 else "checkin_group"
+
+        pool_by_type = [h for h in SOFT_HOOK_POOL if h["type"] == chosen_type]
+        persona_matched = [h for h in pool_by_type if h["persona_fit"] in (persona, "general")]
+        cand_hooks = persona_matched or pool_by_type
+        recent_hook_ids = [x.get("soft_hook_id", "") for x in recent_ledger[-5:] if x.get("soft_hook_id")]
+        chosen_hook_id = pick_fresh([h["id"] for h in cand_hooks], recent_hook_ids)
+        soft_hook = next(h for h in cand_hooks if h["id"] == chosen_hook_id)
+
     ready_prompt = build_dynamic_prompt(garment, model, scene, photo_style, pose, overlay, visual_mode=visual_mode)
     needs_ref = visual_mode != "full_outerwear_ootd"
     needs_cleavage_blur = visual_mode == "real_person_tryon"
@@ -988,9 +1120,9 @@ def cmd_suggest(args: argparse.Namespace) -> None:
     )
 
     rec = {
-        "mode": "Pro Skill v1.5（正文价格锚点多档对比 + 段落感符号断句 + 纯净无字脖子以下好身材实拍）",
+        "mode": "Pro Skill v1.6（正文价格锚点多档对比 + 段落感符号断句 + 双轨合规主页群软钩子 + 纯净无字脖子以下好身材实拍）",
         "image_count": 1,
-        "target_body_chars": "200-340 字（硬上限 400 字；拆成 4–6 个呼吸感短段，空行隔开 + 符号断句）",
+        "target_body_chars": "240-360 字（含结尾合规软钩子，硬上限 420 字；拆成 4–6 个呼吸感短段，空行隔开 + 符号断句）",
         "recommended": {
             "persona": persona,
             "persona_cn": persona_spec["cn"],
@@ -1008,6 +1140,10 @@ def cmd_suggest(args: argparse.Namespace) -> None:
             "suggested_title": title_pick,
             "topic_title_ideas": topic_item["titles"],
             "recommended_tags": topic_item["tags"],
+            "soft_hook_type": soft_hook["type"],
+            "soft_hook_id": soft_hook["id"],
+            "soft_hook_text": soft_hook["text"],
+            "soft_hook_resource": soft_hook["resource"],
             "visual_mode": visual_mode,
             "visual_mode_desc": VISUAL_MODES[visual_mode]["cn"],
             "attach_garment_ref": needs_ref,
@@ -1031,6 +1167,7 @@ def cmd_suggest(args: argparse.Namespace) -> None:
             "post_process_cmd_hint": post_cmd,
         },
         "v15_rules": {
+            "dual_compliant_soft_hook": "正文结尾自然融入 1 句合规主页软钩子（双轨随机：主页群文件《居家软尺自测与配码对照表》自取，或细分痛点体态/围度轻打卡陪伴群）；严禁改写成「进群/加群/免费领/免费送/私发/私信我/扣1/评论区留/点赞/收藏/微信」等平台高危拦截词。",
             "price_anchors_first": "小红书用户核心来做性价比攻略：正文优先融入清晰的价格锚点与多档价位对比（几十元通码 vs 两三百单件/千元档套装 vs 线下3980/6980高溢价），帮读者算清性价比账、拒绝智商税。",
             "paragraph_rhythm_and_symbols": "强段落感排版：全文拆为 4–6 个呼吸感短段（每段建议 25–75 字，空行隔开，严禁 120+ 字大段文字墙），搭配克制清晰的断句符号（💰/▪️/👉/💡/📌/✔️/⚠️/①②③/｜/——）。",
             "cover_text_overlay": "严禁在图片上叠加任何文字或价格标签！所有封面图统一输出纯净无字实拍图（--style clean），仅保留脖子以下好身材构图与仅乳沟区水平运动模糊。",
@@ -1202,6 +1339,12 @@ def cmd_audit(args: argparse.Namespace) -> None:
     if meta_overlay_style and meta_overlay_style != "clean":
         errors.append(f"图片严禁叠字！检测到 meta.overlay_style='{meta_overlay_style}'，必须为 'clean'")
 
+    soft_hook_detected = bool(re.search(SOFT_HOOK_SIGNAL_REGEX, body))
+    if not soft_hook_detected and str(meta.get("soft_hook_type", "")).strip() != "none":
+        warnings.append(
+            "正文未检测到合规主页群软钩子（v1.6 建议结尾自然附 1 句主页群文件自测表自取或细分痛点轻打卡群软钩子，严禁写进群/加群/免费领/扣1/私信我）"
+        )
+
     if score < 100 or comp_issues:
         errors.extend(comp_issues)
 
@@ -1246,7 +1389,7 @@ def cmd_audit(args: argparse.Namespace) -> None:
 
     report = {
         "passed": len(errors) == 0,
-        "skill_version": "pro-v1.5",
+        "skill_version": "pro-v1.6",
         "title_len": len(title),
         "body_len": len(body),
         "max_body_len": args.max_body_len,
@@ -1258,6 +1401,7 @@ def cmd_audit(args: argparse.Namespace) -> None:
             "max_paragraph_len": max_para_len,
             "has_break_symbols": has_break_symbols,
             "has_overlay_text": bool(overlay_text),
+            "soft_hook_detected": soft_hook_detected,
         },
         "styles_covered": styles_covered,
         "insights_hit": insights_hit,
@@ -1274,7 +1418,7 @@ def cmd_record(args: argparse.Namespace) -> None:
     HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
     entry = {
         "timestamp": datetime.now().isoformat(timespec="seconds"),
-        "scope": "Pro女性体雕专业顾问v1.5",
+        "scope": "Pro女性体雕专业顾问v1.6",
         "persona": args.persona or "",
         "topic_id": args.topic_id or "",
         "visual_mode": args.visual_mode or "real_person_tryon",
@@ -1282,6 +1426,8 @@ def cmd_record(args: argparse.Namespace) -> None:
         "pro_dimension": args.pro_dimension,
         "writing_format": args.writing_format or "",
         "anchor_focus": args.anchor_focus or "",
+        "soft_hook_type": args.soft_hook_type or "",
+        "soft_hook_id": args.soft_hook_id or "",
         "garment_style": args.garment_style,
         "model_archetype": args.model_archetype,
         "realshot_scene": args.realshot_scene,
@@ -1303,13 +1449,13 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if hasattr(sys.stderr, "reconfigure"):
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
-    parser = argparse.ArgumentParser(description="Body-Sculpting Pro Advisor Skill v1.5 Planner & Auditor.")
+    parser = argparse.ArgumentParser(description="Body-Sculpting Pro Advisor Skill v1.6 Planner & Auditor.")
     parser.add_argument("--xhs-root", type=Path, default=DEFAULT_XHS_ROOT, help="Path to local xhs-all-in-one repo")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_sug = sub.add_parser(
         "suggest",
-        help="Suggest fresh persona + price-anchor topic + paragraph format + clean text-free 5D real-person prompt",
+        help="Suggest fresh persona + price-anchor topic + dual compliant soft-hook + clean text-free 5D real-person prompt",
     )
     p_sug.add_argument("--persona", type=str, default="", help="measurer | designer | body_coach")
     p_sug.add_argument("--dimension", type=str, default="", help="Optional dimension filter")
@@ -1320,17 +1466,25 @@ def main() -> None:
         default="real_person_tryon",
         help="Default: real_person_tryon (+ cleavage motion blur, text-free clean); optional: mannequin_atelier | wardrobe_flatlay | full_outerwear_ootd | fabric_macro_flatlay",
     )
+    p_sug.add_argument(
+        "--hook-type",
+        type=str,
+        default="",
+        choices=["", "sizing_chart", "checkin_group", "none"],
+        help="Dual funnel soft-hook track: empty=auto by persona/topic | sizing_chart | checkin_group | none",
+    )
+    p_sug.add_argument("--no-soft-hook", action="store_true", help="Disable homepage-group soft-hook recommendation")
     p_sug.add_argument("--no-overlay", action="store_true", help="Always enabled by default (images are strictly text-free clean)")
     p_sug.add_argument("--strict-persona-pool", action="store_true")
     p_sug.set_defaults(func=cmd_suggest)
 
-    p_aud = sub.add_parser("audit", help="Audit Pro v1.5 draft JSON")
+    p_aud = sub.add_parser("audit", help="Audit Pro v1.6 draft JSON")
     p_aud.add_argument("--draft", type=Path, required=True)
-    p_aud.add_argument("--max-body-len", type=int, default=400)
+    p_aud.add_argument("--max-body-len", type=int, default=420)
     p_aud.add_argument("--check-topics", action="store_true")
     p_aud.set_defaults(func=cmd_audit)
 
-    p_rec = sub.add_parser("record", help="Record published Pro v1.5 note metadata")
+    p_rec = sub.add_parser("record", help="Record published Pro v1.6 note metadata")
     p_rec.add_argument("--persona", default="")
     p_rec.add_argument("--topic-id", default="")
     p_rec.add_argument("--visual-mode", default="real_person_tryon")
@@ -1338,6 +1492,8 @@ def main() -> None:
     p_rec.add_argument("--pro-dimension", required=True)
     p_rec.add_argument("--writing-format", default="")
     p_rec.add_argument("--anchor-focus", default="")
+    p_rec.add_argument("--soft-hook-type", default="")
+    p_rec.add_argument("--soft-hook-id", default="")
     p_rec.add_argument("--garment-style", required=True)
     p_rec.add_argument("--model-archetype", default="")
     p_rec.add_argument("--realshot-scene", required=True)

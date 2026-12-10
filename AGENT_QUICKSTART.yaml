@@ -1,6 +1,6 @@
-schema_version: "1.5"
+schema_version: "1.6"
 document_purpose: "Machine-readable quickstart & handoff manifest for AI agents starting a fresh conversation."
-updated_at: "2026-12-08"
+updated_at: "2026-12-10"
 
 repository:
   github_url: "https://github.com/orikami048/nobeemas-xhs-fitting-skill"
@@ -9,10 +9,10 @@ repository:
   recommended_branch: "pro-skill"
   branches:
     pro-skill:
-      version: "v1.5"
+      version: "v1.6"
       global_skill_name: "nobeemas-xhs-fitting-pro"
       global_skill_path: "C:/Users/kami/.gemini/config/skills/nobeemas-xhs-fitting-pro"
-      role: "Primary active Pro branch: multi-persona female body-sculpting (体雕/体雕衣) advisor featuring (1) multi-tier Price Anchors & Value Comparisons in post copy for XHS shopping-guide readers, (2) airy Short-Paragraph + Break-Symbol formatting audited against walls of text, (3) Strictly Text-Free Clean Cover Photos (ZERO text, ZERO price numbers, ZERO overlays on images; --style clean enforced), plus strict neck-down sculpted-figure 5D real-person photography, mandatory cleavage-only motion blur, and v1.3 anti-suggestive copy redlines across 3 personas (量体师/设计师/身材老师) and 30 desensitized topics."
+      role: "Primary active Pro branch: multi-persona female body-sculpting (体雕/体雕衣) advisor featuring (1) Dual Compliant Homepage-Group Soft-Hook Funneling (`sizing_chart` 主页群文件软尺自测与配码对照表自取 + `checkin_group` 细分痛点轻打卡陪伴群, 12 anti-dup variants, 100% compliance.py clean), (2) multi-tier Price Anchors & Value Comparisons in post copy, (3) airy Short-Paragraph + Break-Symbol formatting, (4) Strictly Text-Free Clean Cover Photos (--style clean, ZERO text/prices on images), plus strict neck-down 5D real-person photography, mandatory cleavage-only motion blur, and v1.3 anti-suggestive copy redlines across 3 personas and 30 desensitized topics."
     main:
       version: "v5.1"
       global_skill_name: "nobeemas-xhs-fitting"
@@ -48,6 +48,12 @@ core_rules_pro_v1_5:
   paragraph_and_symbol_policy:
     structure: "Split body (200–340 chars) into 4–6 airy short paragraphs separated by blank lines (<=75 chars/paragraph recommended; >130 chars/line or zero blank lines is blocked by audit)."
     break_symbols: "Use light clean visual anchors (💰/▪️/👉/💡/📌/✔️/⚠️/①②③/｜/——) to avoid reading fatigue."
+  dual_soft_hook_funnel_policy:
+    tracks:
+      sizing_chart: "主页群文件《居家软尺自测 & 精准配码对照表》自取 (resources/home-measuring-and-sizing-chart.md) — prioritized for 量体师 / 设计师"
+      checkin_group: "细分痛点轻打卡陪伴群（14天久坐不含胸 / 21天产后围度记录 / 30天旗袍修身裙线条管理, resources/painpoint-posture-checkin-playbook.md）— prioritized for 身材老师"
+    cli_override: "--hook-type sizing_chart | checkin_group | none (or --no-soft-hook)"
+    compliance_redline: "NEVER rewrite soft hooks into 进群 / 加群 / 免费领 / 免费送 / 私发 / 私信我 / 扣1 / 评论区留 / 点赞 / 收藏 / 微信."
   cover_text_overlay_policy:
     default_styles: ["clean"]
     strict_text_free: true
@@ -81,12 +87,12 @@ core_rules_pro_v1_5:
     no_photo_meta_words_in_copy_or_overlay: ["无滤镜实拍", "素颜实拍", "无滤镜", "实拍"]
     no_medical_or_efficacy_claims: ["医疗", "医用", "医美", "疗程", "燃脂", "移脂", "脂肪", "丰胸", "根治", "治疗", "立瘦"]
     no_ad_law_extremes: ["最强", "最好", "最高", "最顶", "最划算", "第一名", "顶级", "绝对", "完美", "彻底", "100%"]
-    no_diversion_or_bait: ["扣1", "评论区留", "点赞", "收藏", "免费送", "免费领", "私信我", "微信", "vx", "加我"]
+    no_diversion_or_bait: ["进群", "加群", "扣1", "评论区留", "点赞", "收藏", "免费送", "免费领", "私发", "私信我", "微信", "vx", "加我"]
     no_comment_or_dm_scripts: "Do NOT generate comment Q&A scripts or DM playbooks."
   formatting_limits:
     title_max_chars: 20
-    body_sweet_spot_chars: "200-340"
-    body_hard_max_chars: 400
+    body_sweet_spot_chars: "240-360 (including closing compliant soft hook)"
+    body_hard_max_chars: 420
     images_per_post: 1
     image_resolution: "1080x1440 (3:4)"
     default_overlay_style: "clean (strictly text-free photo; ZERO text/prices/labels on image)"

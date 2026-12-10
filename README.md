@@ -1,8 +1,13 @@
-# 女性体雕多账号随机顾问 Pro Skill v1.5（`pro-skill` 分支 · 正文价格锚点对比 · 强段落感断句 · 纯净无字实拍封面 · 脖子以下好身材实拍）
+# 女性体雕多账号随机顾问 Pro Skill v1.6（`pro-skill` 分支 · 双轨合规主页群引流 · 正文价格锚点对比 · 纯净无字实拍封面）
 
-> 🤖 **AI Agent / 新对话快速上手（Machine-Readable YAML）**：直接读取仓库根目录的 [AGENT_QUICKSTART.yaml](./AGENT_QUICKSTART.yaml) 即可秒懂 Pro v1.5 规则（正文价格锚点多档对比、短段符号断句、纯净无字封面实拍、脖子以下好身材实拍 + 仅乳沟区水平运动模糊、v1.3 文案脱敏硬拦截与本地 `xhs-all-in-one` 路径）。
+> 🤖 **AI Agent / 新对话快速上手（Machine-Readable YAML）**：直接读取仓库根目录的 [AGENT_QUICKSTART.yaml](./AGENT_QUICKSTART.yaml) 即可秒懂 Pro v1.6 规则（双轨合规主页群软钩子引流、正文价格锚点多档对比、短段符号断句、纯净无字封面实拍、脖子以下好身材实拍 + 仅乳沟区水平运动模糊、v1.3 文案脱敏硬拦截与本地 `xhs-all-in-one` 路径）。
 
-面向女性用户的 **多账号随机内容体雕专业顾问分支**（**v1.5** 聚焦小红书高性价比攻略心智与纯净无字实拍封面）：
+面向女性用户的 **多账号随机内容体雕专业顾问分支**（**v1.6** 聚焦小红书高性价比攻略心智、合规主页群双轨承接与纯净无字实拍封面）：
+
+0. **双轨合规主页群引流（12 条防重软钩子 + 2 份群文件承接资料包，100 分过审）**：
+   - **轨道 A（`sizing_chart`）**：主页群文件自取 [《居家软尺自测 & 精准配码对照表》](./resources/home-measuring-and-sizing-chart.md)（适配 `量体师`/`设计师`，高意向选码转化）；
+   - **轨道 B（`checkin_group`）**：细分痛点轻打卡陪伴群 [《运营手册与打卡模板包》](./resources/painpoint-posture-checkin-playbook.md)（14 天久坐不含胸 / 21 天产后围度记录 / 30 天旗袍修身裙线条管理，适配 `身材老师`）；
+   - 全程绕开 `进群`/`加群`/`免费领`/`私发`/`扣1`/`私信我`/`微信` 等限流词，支持 `--hook-type sizing_chart|checkin_group|none` 灵活切换。
 
 1. **价格锚点 + 多档价位对比（3 大账号定位 × 30 脱敏随机主题）**：
    - `measurer`（量体师）/ `designer`（设计师）/ `body_coach`（身材老师）各自升级为 10 大脱敏主题，约 85% 抽签默认在**正文文案**中强化**多档价位锚点对比**（百元通码吃灰 vs 单件两三百/套装千元档稳穿 vs 线下 3980–6980 门店高溢价）。
@@ -17,11 +22,13 @@
 ## 快速命令
 
 ```bash
-# 1. 按账号定位随机抽签（人设 × 30脱敏主题 × 正文价格锚点 × 段落版式 × 纯净无字真人5维实拍）
+# 1. 按账号定位随机抽签（自动按人设路由主页群文件自测表 / 轻打卡群软钩子，也可用 --hook-type 手动指定）
 python scripts/history_and_preflight.py suggest --persona designer
+python scripts/history_and_preflight.py suggest --persona measurer --hook-type sizing_chart
+python scripts/history_and_preflight.py suggest --persona body_coach --hook-type checkin_group
 
-# 2. 自动化合规预检（含价格锚点统计 + 段落感与断句符号检测 + 无字封面校验 + 反敏感硬拦截 + 实时话题）
-python scripts/history_and_preflight.py audit --draft examples/demo-v15-price-anchor-6980.json --check-topics
+# 2. 自动化合规预检（含双轨软钩子检测 + 价格锚点统计 + 段落感检测 + 无字封面校验 + 反敏感硬拦截）
+python scripts/history_and_preflight.py audit --draft examples/demo-v16-soft-hook-sizing.json --check-topics
 
 # 3. 批量生成新真人实拍底图（自动仅乳沟运动模糊入库，全程纯净无字），再输出 3:4 纯净无字封面成品
 python scripts/image_library.py generate --count 2

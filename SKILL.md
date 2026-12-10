@@ -1,27 +1,35 @@
 ---
 name: nobeemas-xhs-fitting-pro
 description: >-
-  Pro branch (v1.5) of the Xiaohongshu female body-sculpting (体雕/体雕衣) multi-persona skill.
-  Features three core pillars: (1) Price Anchors & Multi-Tier Value Comparisons in the **post copy**
-  for XHS shopping-guide readers (百元通码 vs 两三百单件/千元档套装 vs 3980/6980线下溢价),
-  (2) Strong Paragraph Rhythm & Visual Break Symbols (4–6 short airy paragraphs + 💰/▪️/👉/💡/📌/｜/——)
-  audited automatically to prevent reading fatigue, and (3) Strictly Text-Free Clean Cover Photos
-  via render_single_shot.py (--style clean, ZERO text, ZERO price numbers, ZERO overlays on images).
-  Retains strict neck-down sculpted-figure 5D real-person home try-on photography (via Codex CLI with
-  mandatory --ref garment reference), mandatory CLEAVAGE-ONLY HORIZONTAL MOTION BLUR (pelvic triangle untouched),
-  strict v1.3 copywriting desensitization guard, 3 account personas (量体师/设计师/身材老师) across 30 desensitized
-  topics, and xhs-all-in-one publishing.
+  Pro branch (v1.6) of the Xiaohongshu female body-sculpting (体雕/体雕衣) multi-persona skill.
+  Features four core pillars: (1) Dual Compliant Homepage-Group Soft-Hook Funneling (12 anti-dup
+  variants across `sizing_chart` 主页群文件软尺自测与配码对照表自取 + `checkin_group` 细分痛点体态/围度轻打卡陪伴群,
+  100% passing compliance.py with ZERO 进群/加群/免费领/私发/私信我/扣1 triggers), (2) Price Anchors &
+  Multi-Tier Value Comparisons in the **post copy** for XHS shopping-guide readers (百元通码 vs
+  两三百单件/千元档套装 vs 3980/6980线下溢价), (3) Strong Paragraph Rhythm & Visual Break Symbols
+  (4–6 short airy paragraphs + 💰/▪️/👉/💡/📌/｜/——) audited automatically, and (4) Strictly Text-Free
+  Clean Cover Photos via render_single_shot.py (--style clean, ZERO text, ZERO price numbers, ZERO
+  overlays on images). Retains strict neck-down sculpted-figure 5D real-person home try-on photography
+  (via Codex CLI with mandatory --ref garment reference), mandatory CLEAVAGE-ONLY HORIZONTAL MOTION BLUR
+  (pelvic triangle untouched), strict v1.3 copywriting desensitization guard, 3 account personas
+  (量体师/设计师/身材老师) across 30 desensitized topics, and xhs-all-in-one publishing.
   Use whenever the user asks for Pro 体雕文案, 量体师/设计师/身材老师多账号随机文案, 价格锚点对比攻略,
-  纯净无字真人实拍图加乳沟区运动模糊, or invoking the pro-skill branch.
+  主页群文件配码表/轻打卡群合规软引流, 纯净无字真人实拍图加乳沟区运动模糊, or invoking the pro-skill branch.
 ---
 
-# 女性体雕多账号随机顾问 Pro Skill v1.5（`pro-skill` 分支 · 正文价格锚点对比 · 强段落感断句 · 纯净无字实拍封面 · 脖子以下好身材实拍）
+# 女性体雕多账号随机顾问 Pro Skill v1.6（`pro-skill` 分支 · 双轨合规主页群引流 · 正文价格锚点对比 · 纯净无字实拍封面）
 
 本 Skill 为 `nobeemas-xhs-fitting-skill` 仓库的 **`pro-skill` 女性体雕多账号随机内容分支**（已同步挂载为本地全局 Skill `nobeemas-xhs-fitting-pro`）。
 
 ---
 
-## 核心铁律（v1.5 升级重点）
+## 核心铁律（v1.6 升级重点）
+
+0. **双轨合规主页群软钩子引流（12 条防重变体，100 分通过 `compliance.py`，0 限流风险）**：
+   - **轨道 A（`sizing_chart` · 主页群文件「软尺自测 & 配码对照表」自取）**：适配 `量体师`/`设计师`，承接高意向准备下单怕选错码的姐妹，配套资料已归档至 [resources/home-measuring-and-sizing-chart.md](./resources/home-measuring-and-sizing-chart.md)（可直接导出长图/PDF 上传到小红书主页自带群聊的群文件）；
+   - **轨道 B（`checkin_group` · 「细分痛点」轻打卡陪伴群）**：适配 `身材老师` 及久坐/产后/旗袍修身裙场景，避开泛减肥流量、精准承接「14 天久坐不含胸 / 21 天产后围度记录 / 30 天穿旗袍修身裙线条管理」轻打卡陪伴群，配套群公告/记录卡/打卡剧本已归档至 [resources/painpoint-posture-checkin-playbook.md](./resources/painpoint-posture-checkin-playbook.md)；
+   - `suggest` 按人设与维度自动路由（也支持 `--hook-type sizing_chart | checkin_group | none` 或 `--no-soft-hook` 手动指定）；
+   - **绝对引流红线**：正文结尾只能使用站内自然软表达（如「主页交流群文件自取」「主页体态轻打卡交流群」），**严禁改写成 `进群`、`加群`、`免费领`、`免费送`、`私发`、`私信我`、`扣1`、`评论区留`、`点赞`、`收藏`、`微信`**。
 
 1. **价格锚点 + 多档价位对比（贴合小红书用户“做高性价比攻略”心智）**：
    - 小红书读者普遍带着做攻略、算性价比的心态刷内容；v1.5 将主题池扩展至 **3 大账号定位 × 30 脱敏主题**，且约 85% 抽签默认强化**多档价位锚点对比**：
@@ -48,15 +56,15 @@ description: >-
 
 ## 端到端 5 步执行流
 
-### 第 1 步：按账号定位随机抽签（人设 × 30 脱敏主题 × 正文价格锚点 × 段落版式 × 纯净无字真人 5 维实拍）
+### 第 1 步：按账号定位随机抽签（人设 × 30 脱敏主题 × 正文价格锚点 × 双轨合规软钩子 × 纯净无字真人 5 维实拍）
 ```bash
 python scripts/history_and_preflight.py suggest
-python scripts/history_and_preflight.py suggest --persona measurer
+python scripts/history_and_preflight.py suggest --persona measurer --hook-type sizing_chart
+python scripts/history_and_preflight.py suggest --persona body_coach --hook-type checkin_group
 python scripts/history_and_preflight.py suggest --persona designer
-python scripts/history_and_preflight.py suggest --persona body_coach
 ```
 
-### 第 2 步：按脱敏 + 价格锚点 + 强段落感规范写 200–340 字攻略 + 自动化预检
+### 第 2 步：按脱敏 + 价格锚点 + 强段落感 + 合规软钩子规范写 240–360 字攻略 + 自动化预检
 ```bash
 python scripts/history_and_preflight.py audit --draft output/draft.json --check-topics
 ```
@@ -117,8 +125,10 @@ python scripts/history_and_preflight.py record \
 ---
 
 ## 目录索引
-- [references/pro-selection-matrix.md](./references/pro-selection-matrix.md) — v1.5 正文价格锚点对比矩阵 × 强段落感断句规范 × 反敏感替换词表 × 3 账号 × 30 主题
-- [references/image-prompts.md](./references/image-prompts.md) — v1.5 脖子以下好身材 5 维实拍 + 仅乳沟区运动模糊 + 纯净无字出图规范
-- [scripts/history_and_preflight.py](./scripts/history_and_preflight.py) — Pro v1.5 多账号随机抽签 + 价格锚点/段落感/反敏感/无字封面硬预检 + 台账记录
+- [resources/home-measuring-and-sizing-chart.md](./resources/home-measuring-and-sizing-chart.md) — 可直接上传至小红书主页群文件的《居家软尺自测 & 精准配码对照表》
+- [resources/painpoint-posture-checkin-playbook.md](./resources/painpoint-posture-checkin-playbook.md) — 细分痛点轻打卡陪伴群运营手册（久坐 14 天 / 产后 21 天 / 旗袍修身裙 30 天 + 主页三件套 + 群公告模板）
+- [references/pro-selection-matrix.md](./references/pro-selection-matrix.md) — v1.6 正文价格锚点对比矩阵 × 强段落感断句规范 × 反敏感替换词表 × 3 账号 × 30 主题
+- [references/image-prompts.md](./references/image-prompts.md) — 脖子以下好身材 5 维实拍 + 仅乳沟区运动模糊 + 纯净无字出图规范
+- [scripts/history_and_preflight.py](./scripts/history_and_preflight.py) — Pro v1.6 多账号随机抽签 + 双轨合规主页群软钩子 + 无字封面/反敏感硬预检 + 台账记录
 - [scripts/render_single_shot.py](./scripts/render_single_shot.py) — 3:4 纯净无字单图封面成品引擎（内置 `--cleavage-motion-blur`，强制 `--style clean` 零文字）
 - [scripts/image_library.py](./scripts/image_library.py) & [scripts/generate_via_codex.py](./scripts/generate_via_codex.py) — 真人 5 维底图库管理器（生图零文字 + 自动加仅乳沟水平运动模糊）

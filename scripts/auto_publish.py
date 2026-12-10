@@ -68,6 +68,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "persona": "",
     "image_mode": "fresh",
     "visual_mode": "real_person_tryon",
+    "soft_hook_type": "",
     "archive_generated_to_library": True,
     "account_id": None,
     "account_name": "",
@@ -324,6 +325,7 @@ def run_suggest(
     xhs_root: Path,
     persona: str,
     visual_mode: str,
+    soft_hook_type: str = "",
 ) -> dict[str, Any]:
     cmd = [
         py_exe,
@@ -336,6 +338,8 @@ def run_suggest(
     ]
     if persona.strip():
         cmd += ["--persona", persona.strip()]
+    if soft_hook_type.strip():
+        cmd += ["--hook-type", soft_hook_type.strip()]
 
     proc = subprocess.run(
         cmd,
@@ -373,7 +377,15 @@ def build_copywriter_prompt(
             f"- 需注意的警告 (warnings): {json.dumps(warns, ensure_ascii=False)}\n"
         )
 
-    return f"""你现在是小红书女性体雕专业顾问内容创作者（Pro Skill v1.5）。请严格按本次抽签方案，现写 1 篇全新原创、高性价比攻略心智、100% 合规脱敏的小红书图文笔记，并严格按 JSON Schema 输出结果（只输出 JSON，不要输出任何额外说明或代码块标记）。
+    soft_hook_type = str(rec.get("soft_hook_type") or "")
+    soft_hook_text = str(rec.get("soft_hook_text") or "").strip()
+    soft_hook_line = (
+        f"- 结尾合规主页群软钩子（类型={soft_hook_type}，请在正文最后一段自然融入或直接参考使用，严禁改写成 进群/加群/免费领/免费送/私发/私信我/扣1/评论区留/点赞/收藏/微信）：\n  {soft_hook_text}"
+        if soft_hook_text
+        else "- 结尾软钩子：本篇不添加群引流软钩子，保持纯干货收尾。"
+    )
+
+    return f"""你现在是小红书女性体雕专业顾问内容创作者（Pro Skill v1.6）。请严格按本次抽签方案，现写 1 篇全新原创、高性价比攻略心智、100% 合规脱敏的小红书图文笔记，并严格按 JSON Schema 输出结果（只输出 JSON，不要输出任何额外说明或代码块标记）。
 
 【本次抽签参数】
 - 账号定位：{rec['persona_cn']}（{rec['persona']}）
@@ -390,17 +402,19 @@ def build_copywriter_prompt(
 - 参考标题灵感（请原创微调或另起同主题高点击标题，<=20字）：{rec['suggested_title']} / {json.dumps(rec.get('topic_title_ideas', []), ensure_ascii=False)}
 - 建议优先使用的话题词（从中选4-6个，仅限安全话题池）：{json.dumps(rec_tags, ensure_ascii=False)}
 - 允许的安全话题白名单：{json.dumps(SAFE_XHS_TOPICS, ensure_ascii=False)}
+{soft_hook_line}
 - 严禁雷同的近期标题：{json.dumps(avoid_titles, ensure_ascii=False)}
 
-【Pro v1.5 绝对硬红线（触碰任意一条即判失败）】
+【Pro v1.6 绝对硬红线（触碰任意一条即判失败）】
 1. **字数与强段落感排版**：
    - 标题 <= 20 个字符（不含多余标点堆砌）。
-   - 正文严格控制在 **220–320 字**（绝对不能超 380 字，不能少于 160 字）。
+   - 正文（含结尾软钩子）严格控制在 **240–360 字**（绝对不能超 400 字，不能少于 160 字）。
    - 正文必须拆分为 **4–6 个呼吸感短段**，每段之间用空行（`\\n\\n`）隔开；每行/每段建议 25–72 字，严禁出现超过 100 字的单行文字墙！
    - 必须自然使用 3–5 个清晰断句视觉符号（`💰` / `▪️` / `👉` / `💡` / `📌` / `✔️` / `⚠️` / `①②③` / `｜` / `——`）。
    - 正文中**不要**自带 `#话题#` 标签（话题单独放在 `topics` 数组里，发布器会自动挂载）。
-2. **价格锚点 + 丰俭由人**：
-   - 正文必须自然融入清晰的价格锚点/价位对比（如几十元通码 vs 单件两三百/千元档套装 vs 线下3980/6980溢价）或理性预算/舒适度/1对1量体指导，不贩卖身材焦虑。
+2. **价格锚点 + 合规主页软钩子**：
+   - 正文必须自然融入清晰的价格锚点/价位对比（如几十元通码 vs 单件两三百/千元档套装 vs 线下3980/6980溢价）或理性预算/舒适度/1对1量体指导，不贩卖身材焦虑；
+   - 若本次抽签提供了结尾软钩子，最后一段自然带出「主页交流群文件自取」或「主页细分痛点体态/围度轻打卡群」，严禁出现 `进群` / `加群` / `免费领` / `私发` 等限流词。
 3. **严禁小红书「易引发不当联想」高危身体/肉感词（标题与正文全禁！）**：
    - 绝对禁用：`大胸`、`巨胸`、`爆乳`、`丰满`、`乳沟`、`事业线`、`深V`、`胸型`、`胸底盘`、`胸部`、`压胸`、`空杯`、`跑杯`、`副乳`、`软肉`、`肉肉`、`赘肉`、`厚肉`、`卡裆`、`勒大腿`、`大腿根`、`压扁臀`、`臀线`、`拨肉`、`把肉拨`、`挤出肉`；
    - 严禁话题：`大胸显瘦`、`副乳`；
@@ -410,7 +424,7 @@ def build_copywriter_prompt(
    - 严禁任何品牌名（`璐比玛斯`、`nobeemas`）、城市名、男性/西服词（`西服`、`西装`）、生图词（`无滤镜`、`实拍`）；
    - 严禁医疗/功效/脂肪词（`医疗`、`医用`、`医美`、`疗程`、`燃脂`、`移脂`、`脂肪`、`立瘦`、`丰胸`、`根治`、`治疗`）；
    - 严禁广告法极限词（`最强`、`最好`、`最高`、`最顶`、`最划算`、`第一名`、`顶级`、`绝对`、`完美`、`彻底`、`100%`）；
-   - 严禁任何导流/互动诱导词（`扣1`、`评论区留`、`点赞`、`收藏`、`免费送`、`免费领`、`私信我`、`微信`、`vx`、`加我`、`加v`、`淘宝`、`拼多多`、`免费上门`、`终生免费换新`、`源头厂`）。
+   - 严禁任何导流/互动诱导词（`进群`、`加群`、`扣1`、`评论区留`、`点赞`、`收藏`、`免费送`、`免费领`、`私发`、`私信我`、`微信`、`vx`、`加我`、`加v`、`淘宝`、`拼多多`、`免费上门`、`终生免费换新`、`源头厂`）。
 5. **100% 女性受众、全国自然流**：不提任何城市或地区名。{retry_block}
 """
 
@@ -561,6 +575,8 @@ def build_draft_payload(
             "pro_dimension": rec["pro_dimension"],
             "writing_format": rec["writing_format"],
             "anchor_focus": rec["anchor_focus"],
+            "soft_hook_type": rec.get("soft_hook_type", ""),
+            "soft_hook_id": rec.get("soft_hook_id", ""),
             "garment_style": rec["garment_style"],
             "model_archetype": rec["model_archetype"],
             "realshot_scene": rec["realshot_scene"],
@@ -859,6 +875,10 @@ def record_publish_history(
         str(meta.get("writing_format", "")),
         "--anchor-focus",
         str(meta.get("anchor_focus", "")),
+        "--soft-hook-type",
+        str(meta.get("soft_hook_type", "")),
+        "--soft-hook-id",
+        str(meta.get("soft_hook_id", "")),
         "--garment-style",
         str(meta.get("garment_style", "")),
         "--model-archetype",
@@ -937,6 +957,14 @@ def main() -> None:
     parser.add_argument("--skip-image-gen", action="store_true", help="Use image_library photo instead of Codex image gen")
     parser.add_argument("--slot", type=str, default="manual", help="Optional schedule slot label (e.g. 0830/1130/1730/2200)")
     parser.add_argument("--persona", type=str, default="", help="Override persona: measurer | designer | body_coach")
+    parser.add_argument(
+        "--hook-type",
+        type=str,
+        default="",
+        choices=["", "sizing_chart", "checkin_group", "none"],
+        help="Override dual funnel soft-hook type (empty=auto, sizing_chart, checkin_group, none)",
+    )
+    parser.add_argument("--no-soft-hook", action="store_true", help="Disable homepage-group soft-hook for this run")
     parser.add_argument("--image-mode", type=str, default="", choices=["", "fresh", "library", "hybrid"])
     parser.add_argument("--account-id", type=int, default=None, help="Override target platform_account_id")
     parser.add_argument("--account-name", type=str, default="", help="Override target creator account nickname")
@@ -997,6 +1025,7 @@ def main() -> None:
     try:
         py_exe = resolve_python_exe(cfg)
         persona = args.persona or str(cfg.get("persona") or "")
+        soft_hook_type = "none" if args.no_soft_hook else (args.hook_type or str(cfg.get("soft_hook_type") or ""))
         visual_mode = str(cfg.get("visual_mode") or "real_person_tryon")
         image_mode = args.image_mode or str(cfg.get("image_mode") or "fresh")
         effective_mode = resolve_effective_image_mode(image_mode, args.skip_image_gen)
@@ -1046,16 +1075,24 @@ def main() -> None:
         run_dir.mkdir(parents=True, exist_ok=True)
 
         # Step 1: Random draw via history_and_preflight.py suggest
-        logger.info("Step 1: Drawing fresh Pro v1.5 topic/persona/5D-visual spec...")
-        suggest = run_suggest(py_exe, xhs_root, persona=persona, visual_mode=visual_mode)
+        logger.info("Step 1: Drawing fresh Pro v1.6 topic/persona/soft-hook/5D-visual spec...")
+        suggest = run_suggest(
+            py_exe,
+            xhs_root,
+            persona=persona,
+            visual_mode=visual_mode,
+            soft_hook_type=soft_hook_type,
+        )
         (run_dir / "suggest.json").write_text(json.dumps(suggest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         rec = suggest["recommended"]
         logger.info(
-            "Selected: persona=%s(%s) | topic=%s | format=%s | garment=%s | scene=%s | overlay=%s",
+            "Selected: persona=%s(%s) | topic=%s | format=%s | hook=%s(%s) | garment=%s | scene=%s | overlay=%s",
             rec["persona"],
             rec["persona_cn"],
             rec["topic_id"],
             rec["writing_format"],
+            rec.get("soft_hook_type"),
+            rec.get("soft_hook_id"),
             rec["garment_style"],
             rec["realshot_scene"],
             rec["overlay_style"],
@@ -1097,6 +1134,9 @@ def main() -> None:
                 "topics": draft["topics"],
                 "overlay_style": draft["meta"]["overlay_style"],
                 "overlay_text": draft["overlay_text"],
+                "soft_hook_type": draft["meta"].get("soft_hook_type", ""),
+                "soft_hook_id": draft["meta"].get("soft_hook_id", ""),
+                "soft_hook_detected": (audit_report.get("layout_check") or {}).get("soft_hook_detected"),
                 "compliance_score": audit_report.get("compliance_score"),
                 "topics_verified": audit_report.get("topics_verified"),
                 "final_cover_jpg": str(image_info["final_cover_path"].resolve()),
