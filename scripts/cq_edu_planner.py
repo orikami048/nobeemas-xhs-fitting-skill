@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """
-Chongqing Xiaoshengchu & Chushenggao Altruistic Photo+Text XHS Planner & Auditor (`xhs` branch v1.3).
+Chongqing Xiaoshengchu & Chushenggao Altruistic Multi-Slide XHS Planner & Auditor (`xhs` branch v2.0).
 
-Upgrades in v1.3:
-  - Viral Xiaohongshu Year-Anchored Title Engine (`--year 27` default -> `27年 / 2027 / 27级 / 27届`):
-    Benchmarked on high-CTR XHS 初升高/小升初 hits (`必做，不看后悔系列` / `一定要看，帮你打破信息差` /
-    `提几点血泪建议` / `强对比二选一` / `清醒大实话`) across 25 topics × 75 `<=20`-char titles
-    (including `csg_art_score_tiers` for 27级重庆初升高美术特长生各分数段思路与提前批规则).
-  - Auditor hard-enforces title year anchor (`--no-require-year` to opt out), checks title hook signal,
-    blocks accidental URLs / `utm_source` links, and recognizes both homepage parent-group file soft hooks
-    and official attached group-card guidance (`下方关联的交流群 / 下方群卡片查看自取`).
-  - Retains 100% of v1.2 compliant 10-variant `SOFT_HOOK_POOL` + 2026 Chongqing Whitepaper archive
-    (`resources/2026-cq-parent-school-guide-whitepaper.md`) and v1.1 3-scene 3:4 Codex realshot workflow.
+Upgrades in v2.0 (Data-Driven High-CTR Visual & Comment Engine):
+  - 5 Benchmark-Proven High-CTR Cover & Multi-Slide Deck Archetypes (`scripts/render_cq_deck.py`, HTML/CSS -> 1080x1440 / 1200x1600):
+      1. `red_frame_table`     : Crimson-bordered white infographic cover with live table preview + 3 structured info slides
+      2. `warm_gradient_hook`  : Warm cream-to-terracotta gradient big-number/contrast hook cover + 3 breakdown slides
+      3. `memo_highlight`      : iPad Note / highlighter-pen bold cover (`red_yellow` / `ink_mint`) + 3 checklist slides
+      4. `quote_question_card` : 1200x1600 viral big-text quote / pain-point discussion card (`soft_lavender` / `butter_cream` / `mint_note_card`)
+      5. `editorial_dark_split`: Top realshot Chongqing photo + bottom matte-black bold white headline + 3 editorial slides
+  - Native Comment-Driving Closing Question Pool (`COMMENT_HOOK_POOL`, 10 compliant parent discussion prompts, ZERO `扣1`/`私信`/`评论区留` triggers).
+  - Anti-Penalty Group Mode (`--group-mode organic|homepage_soft|group_card`, defaulting to `organic` for clean traffic recovery; selective group-card binding supported).
+  - Expanded 28 topics × 84 verified `<=20`-char 27-year viral titles (added `csg_tier_structure_overview`, `xsc_olympiad_math_choice`, `xsc_dragon_branch_map`).
+  - Auditor upgraded for multi-image decks (1–9 images), full slide-text compliance scanning, comment-hook signal check, year-anchor hard check, and zero-URL enforcement.
 """
 
 from __future__ import annotations
@@ -91,8 +92,51 @@ def render_year_titles(templates: list[str], target_year: str = DEFAULT_TARGET_Y
         yy = DEFAULT_TARGET_YEAR
     return [t.replace("{y}", yy) for t in templates]
 
+
 # ==============================================================================
-# 3 Curated Chongqing Realshot Scenes × 4 Natural Lighting Styles (v1.1)
+# 5 High-CTR Xiaohongshu Cover & Multi-Slide Deck Archetypes (v2.0)
+# Benchmarked on 41 live Chongqing 小升初/初升高/中考 top posts
+# ==============================================================================
+COVER_ARCHETYPES: dict[str, dict[str, Any]] = {
+    "red_frame_table": {
+        "cn": "红框白底干货梯队/对比表封面 + 4图结构卡（1080×1440，对标百赞高收藏表格帖）",
+        "slides_count": 4,
+        "resolution": "1080x1440",
+        "palettes": ["crimson_white"],
+        "best_for": "梯队梳理、多路径对比、费用/分差/时间线核对表",
+    },
+    "warm_gradient_hook": {
+        "cn": "暖橙渐变超大数字/悬念冲击封面 + 4图拆解卡（1080×1440，对标升学路径/艺术特长生爆款）",
+        "slides_count": 4,
+        "resolution": "1080x1440",
+        "palettes": ["terracotta_cream"],
+        "best_for": "分数段思路、美术特长生提前批、学区/摇号避坑拆解",
+    },
+    "memo_highlight": {
+        "cn": "备忘录红顶栏/荧光笔高亮大字封面 + 4图清单卡（1080×1440，对标签约避坑/名校拆解）",
+        "slides_count": 4,
+        "resolution": "1080x1440",
+        "palettes": ["red_yellow", "ink_mint"],
+        "best_for": "避坑清单、志愿填报、分校代码、指标到校实操",
+    },
+    "quote_question_card": {
+        "cn": "1200×1600 爆款痛点大字报/提问卡（2图，对标 200–866 评高互动讨论帖）",
+        "slides_count": 2,
+        "resolution": "1200x1600",
+        "palettes": ["soft_lavender", "butter_cream", "mint_note_card"],
+        "best_for": "二选一纠结、指标到校vs联招、奥数取舍、真实家长提问",
+    },
+    "editorial_dark_split": {
+        "cn": "上实拍氛围图 + 下黑底大白字深度封面 + 4图拆解卡（1080×1440，对标深度择校评析）",
+        "slides_count": 4,
+        "resolution": "1080x1440",
+        "palettes": ["obsidian_gold"],
+        "best_for": "直属校与区重定位、重点班vs普通班、深度择校逻辑",
+    },
+}
+
+# ==============================================================================
+# 3 Curated Chongqing Realshot Scenes × 4 Natural Lighting Styles (v1.1/v2.0)
 # ==============================================================================
 SCENE_SPECS: dict[str, dict[str, str]] = {
     "cq_campus_trees": {
@@ -538,6 +582,54 @@ TOPIC_POOL: list[dict[str, Any]] = [
         ],
         "tags": ["重庆中考", "20{y}重庆中考", "初升高", "重庆家长", "家庭教育"],
     },
+    {
+        "id": "csg_tier_structure_overview",
+        "stage": "chushenggao",
+        "stage_cn": "重庆初升高",
+        "default_role": "school_analyst",
+        "preferred_scenes": ["cq_campus_trees", "cq_window_desk"],
+        "preferred_archetypes": ["red_frame_table", "editorial_dark_split"],
+        "cn": "重庆主城高中梯队一次理清：七龙珠直属、区重点与普高怎么分层定位",
+        "angle": "客观梳理市直属校、各区重点高中、公办普高与民办普高的定位差异、联招/指标到校渠道及选校匹配逻辑，绝不拉踩学校也不编造虚假精确分数线。",
+        "titles": [
+            "{y}年重庆高中梯队必看！一次讲清选校逻辑",
+            "{y}年重庆初升高一定要看：直属vs区重点",
+            "给{y}级重庆家长：主城高中梯队打破信息差",
+        ],
+        "tags": ["重庆中考", "{y}年重庆中考", "重庆初升高", "重庆高中择校", "重庆家长"],
+    },
+    {
+        "id": "xsc_olympiad_math_choice",
+        "stage": "xiaoshengchu",
+        "stage_cn": "重庆小升初",
+        "default_role": "senior_parent",
+        "preferred_scenes": ["cq_window_desk", "cq_library_study"],
+        "preferred_archetypes": ["quote_question_card", "memo_highlight"],
+        "cn": "五六年级小升初还要不要死磕奥数？结合校内基础与孩子意愿做减法",
+        "angle": "贴合当下重庆五六年级家长最纠结的停不停奥数痛点：客观区分真有余力拓展与盲目跟风内耗，给出3条可落地的判断尺子。",
+        "titles": [
+            "{y}年重庆小升初：五六年级还死磕奥数吗？",
+            "20{y}重庆小升初大实话：停奥数后悔了吗",
+            "给{y}级重庆小学家长提几点奥数血泪建议",
+        ],
+        "tags": ["重庆小升初", "20{y}重庆小升初", "重庆家长", "小升初规划", "六年级"],
+    },
+    {
+        "id": "xsc_dragon_branch_map",
+        "stage": "xiaoshengchu",
+        "stage_cn": "重庆小升初",
+        "default_role": "policy_decoder",
+        "preferred_scenes": ["cq_campus_trees", "cq_library_study"],
+        "preferred_archetypes": ["red_frame_table", "memo_highlight"],
+        "cn": "重庆名校集团化办学怎么辨？本部、直管分校与合作校看清3个维度",
+        "angle": "把家长最容易混淆的本部、分校、托管合作校拆清核查维度（法人与师资交流、生源构成、出口口碑），只讲核对方法不拉踩具体校区。",
+        "titles": [
+            "{y}年重庆小升初必看：名校集团版图怎么看",
+            "20{y}重庆初中择校一定要看！分校信息差",
+            "给{y}级重庆家长：看懂名校本部与分校区别",
+        ],
+        "tags": ["重庆小升初", "20{y}重庆小升初", "重庆集团化办学", "重庆初中", "重庆家长"],
+    },
 ]
 
 # ==============================================================================
@@ -586,6 +678,27 @@ URL_OR_MD_LINK_REGEX = r"https?://|utm_source=|\]\(https?://"
 SOFT_HOOK_SIGNAL_REGEX = (
     r"(?:主页|下方).*(?:交流群|家长群|群文件|群卡片|官方群聊)|(?:交流群|家长群|群卡片).*(?:文件|自取|查看|查阅)|(?:文档|对照表|核对表|白皮书|备忘录|汇总表).*(?:主页|下方|自取|备查|翻到)"
 )
+
+COMMENT_HOOK_SIGNAL_REGEX = (
+    r"[？?]|聊聊|说说|交流|讨论|怎么选|倾向|纠结|打算|坐标|哪个区|什么位次|互相参考"
+)
+
+# ==============================================================================
+# Compliant Native Comment-Driving Closing Question Pool (v2.0 — 10 Variants)
+# Solves 0-comment cold-start with ZERO `扣1 / 评论区留 / 评论区打 / 私信` words
+# ==============================================================================
+COMMENT_HOOK_POOL: list[dict[str, str]] = [
+    {"id": "cmt_xsc_district_choice", "stage": "xiaoshengchu", "text": "你们家娃目前在重庆哪个区、读几年级？更倾向稳对口公办还是准备摇号冲一冲？欢迎聊聊，互相参考。"},
+    {"id": "cmt_xsc_olympiad_balance", "stage": "xiaoshengchu", "text": "五六年级的重庆家长，你们家现在还在坚持拓展奥数，还是已经把重心放回校内和习惯上了？一起交流下。"},
+    {"id": "cmt_xsc_commute_vs_brand", "stage": "xiaoshengchu", "text": "如果名校分校离家40分钟、家门口公办走路10分钟，同样在看小升初的重庆家长会怎么选？"},
+    {"id": "cmt_xsc_budget_reality", "stage": "xiaoshengchu", "text": "算完初中三年总账之后，你们家更倾向公办走读还是民办住校？说说所在区，大家互通下实况。"},
+    {"id": "cmt_csg_tier_position", "stage": "chushenggao", "text": "你们家娃目前在重庆哪个区、模考大概什么位次？眼下更看重直属普班还是区重点好班？欢迎聊聊思路。"},
+    {"id": "cmt_csg_zhibiao_dilemma", "stage": "chushenggao", "text": "手握指标到校机会的重庆初三家长，你们更倾向稳签落袋，还是放手冲一冲联招？一起说说想法。"},
+    {"id": "cmt_csg_art_path_fit", "stage": "chushenggao", "text": "27级考虑美术或艺体特长生通道的重庆家庭，孩子目前文化课大概在哪个分段？欢迎聊聊备考节奏。"},
+    {"id": "cmt_csg_dorm_or_day", "stage": "chushenggao", "text": "初升高选高中，你们家会优先挑住校管得严的学校，还是走读能睡够的近距离学校？聊聊看法。"},
+    {"id": "cmt_gen_biggest_confusion", "stage": "general", "text": "27级重庆升学这一步，你们家眼下最拿不准的是哪一环？说说学段和所在区，大家互相通通气。"},
+    {"id": "cmt_gen_info_gap", "stage": "general", "text": "走过或者正在看重庆升学的家长，你觉得最容易被忽略的细节是什么？欢迎一起补充提醒后来人。"},
+]
 
 # ==============================================================================
 # Compliant "Homepage Parent Group File" Soft-Hook Pool (v1.2 — 10 Variants)
@@ -721,10 +834,36 @@ def cmd_suggest(args: argparse.Namespace) -> None:
     lighting = pick_fresh(list(LIGHTING_SPECS.keys()), [x.get("lighting_style", "") for x in recent[-3:]])
     ready_prompt = build_cq_realshot_prompt(scene, lighting)
 
+    # Pick v2.0 high-CTR cover archetype & palette
+    req_arch = getattr(args, "cover_archetype", "") or ""
+    if req_arch:
+        if req_arch not in COVER_ARCHETYPES:
+            raise SystemExit(f"Valid --cover-archetype values: {', '.join(COVER_ARCHETYPES.keys())}")
+        cover_archetype = req_arch
+    else:
+        arch_pool = topic_item.get("preferred_archetypes") or list(COVER_ARCHETYPES.keys())
+        recent_archs = [x.get("cover_archetype", "") for x in recent[-3:]]
+        cover_archetype = pick_fresh(arch_pool, recent_archs)
+        if cover_archetype in recent_archs[-1:]:
+            cover_archetype = pick_fresh(list(COVER_ARCHETYPES.keys()), recent_archs)
+
+    arch_spec = COVER_ARCHETYPES[cover_archetype]
+    cover_palette = pick_fresh(arch_spec["palettes"], [x.get("cover_palette", "") for x in recent[-3:]])
+    target_slides = int(arch_spec["slides_count"])
+
+    # Pick native compliant comment-driving closing question
+    cmt_pool = [c for c in COMMENT_HOOK_POOL if c["stage"] in (topic_item["stage"], "general")]
+    chosen_cmt_id = pick_fresh([c["id"] for c in cmt_pool], [x.get("comment_hook_id", "") for x in recent[-5:]])
+    comment_hook = next(c for c in cmt_pool if c["id"] == chosen_cmt_id)
+
     text_only = args.mode == "text_only"
     yy = re.sub(r"[^0-9]", "", target_year)[-2:] or DEFAULT_TARGET_YEAR
 
+    group_mode = getattr(args, "group_mode", "organic") or "organic"
     if args.no_soft_hook:
+        group_mode = "organic"
+
+    if group_mode == "organic":
         soft_hook = {"id": "", "stage": "", "text": ""}
     else:
         stage_hooks = [h for h in SOFT_HOOK_POOL if h["stage"] in (topic_item["stage"], "general")]
@@ -733,13 +872,14 @@ def cmd_suggest(args: argparse.Namespace) -> None:
         soft_hook = next(h for h in stage_hooks if h["id"] == chosen_hook_id)
 
     out = {
-        "mode": "重庆小升初/初升高择校 · 可复用利他图文 Skill（xhs 分支 v1.3 · 27年爆款标题钩子 + 群文件软钩子）",
+        "mode": "重庆小升初/初升高择校 · 高点击多图干货与大字报 Skill（xhs 分支 v2.0）",
         "content_mode": args.mode,
+        "group_mode": group_mode,
         "target_year": f"20{yy}",
         "year_anchor_examples": [f"{yy}年", f"20{yy}", f"{yy}级", f"{yy}届"],
         "text_only": text_only,
-        "images_required": 0 if text_only else 1,
-        "target_body_chars": "280-650 字（硬上限 900 字）",
+        "images_required": 0 if text_only else target_slides,
+        "target_body_chars": "220-560 字（多图干货精简不堆砌，硬上限 900 字）",
         "recommended": {
             "stage": topic_item["stage"],
             "stage_cn": topic_item["stage_cn"],
@@ -757,6 +897,13 @@ def cmd_suggest(args: argparse.Namespace) -> None:
             "suggested_title": title_pick,
             "title_ideas": rendered_titles,
             "recommended_tags": rendered_tags,
+            "cover_archetype": cover_archetype,
+            "cover_archetype_cn": arch_spec["cn"],
+            "cover_palette": cover_palette,
+            "cover_resolution": arch_spec["resolution"],
+            "target_slides": target_slides,
+            "comment_hook_id": comment_hook["id"],
+            "comment_hook_text": comment_hook["text"],
             "realshot_scene": scene,
             "realshot_scene_cn": SCENE_SPECS[scene]["cn"],
             "lighting_style": lighting,
@@ -765,13 +912,15 @@ def cmd_suggest(args: argparse.Namespace) -> None:
             "soft_hook_text": soft_hook["text"],
             "whitepaper_resource": WHITEPAPER_REL_PATH,
         },
+        "deck_cmd_hint": "" if text_only else "python scripts/render_cq_deck.py --draft output/draft.json --out-dir output/slides --prefix post_01",
         "ready_image_prompt": "" if text_only else ready_prompt,
         "codex_cmd_hint": "" if text_only else f"python scripts/generate_cq_photo.py --scene {scene} --lighting {lighting} --out output/cq_realshot.jpg",
         "altruistic_rules": {
-            "title_year_and_hook": f"标题必须前置时间/届别锚点（{yy}年 / 20{yy} / {yy}级 / {yy}届）并仿小红书爆款高点击句式（必做不看后悔系列 / 一定要看打破信息差 / 提几点血泪建议），严格 <=20 字",
-            "realshot_scenes": "仅限 3 大纯净重庆生活实拍场景：重庆校园绿荫道 / 图书馆自习室 / 山城窗景书桌（0 乱码文字、0 校牌侵权、0 人脸隐私）",
-            "no_anxiety_no_defamation": "绝不拉踩具体学校、绝不贩卖焦虑、绝不传播密考/保进/包公办谣言、绝不放外部网址链接",
-            "soft_hook_rule": "正文结尾自然融入 1 句合规软钩子（提示完整择校文档已放在主页家长交流群文件或笔记下方关联群卡片里方便自取）；严禁改写成「进群/加群/免费领/免费送/扣1/评论区留/私信我/微信」",
+            "title_year_and_hook": f"标题必须前置时间/届别锚点（{yy}年 / 20{yy} / {yy}级 / {yy}届）并仿小红书爆款高点击句式，严格 <=20 字",
+            "high_ctr_cover_deck": f"v2.0 主推高点击信息封面 + 多图滑动卡（本次：{cover_archetype} / {cover_palette} / {target_slides}图），0.5 秒让家长看清主题与价值，彻底告别纯无字风景图",
+            "comment_hook_rule": "正文与末页卡片必须带 1 个真实具体的家长互动提问（问所在区/年级/位次/取舍方向），自然撬动评论；严禁使用「扣1 / 评论区留 / 评论区打 / 评论区扣 / 私信我」",
+            "no_anxiety_no_defamation": "绝不拉踩具体学校、绝不贩卖焦虑、绝不传播密考/保进/包公办谣言、绝不编造虚假精确分数线、绝不放外部网址链接",
+            "group_mode_rule": "当前 group_mode=" + group_mode + "（organic 模式专注纯干货自然流，不提群不挂群卡片；仅当显式开启 homepage_soft/group_card 时才附合规软钩子）",
             "official_reminder": "涉及具体政策、时间节点或招生细则时，自然提醒以当年重庆市教委及各区教育局官方公告为准",
         },
     }
@@ -831,13 +980,52 @@ def cmd_audit(args: argparse.Namespace) -> None:
         errors.append(f"正文+话题总长超限：{len(wire_desc)}/1000 字")
 
     if not text_only and images is not None:
-        if not isinstance(images, list) or len(images) != 1:
-            errors.append(f"图文模式建议配 1 张 3:4 重庆实拍单图，当前数量：{len(images) if isinstance(images, list) else 'invalid'}")
+        if not isinstance(images, list) or not (1 <= len(images) <= 9):
+            errors.append(f"图文模式需配 1–9 张图（v2.0 推荐 2–4 张多图干货卡或大字报），当前数量：{len(images) if isinstance(images, list) else 'invalid'}")
 
     if not (3 <= len(topics) <= 8):
         warnings.append(f"建议配置 4–6 个重庆升学相关话题，当前 {len(topics)} 个")
 
-    main_text = title + "\n" + body
+    deck_obj = draft.get("deck")
+    deck_text = ""
+    if isinstance(deck_obj, dict):
+        # Collect all text rendered onto cover/slides for identical redline auditing
+        deck_parts: list[str] = []
+        for k in ("cover_kicker", "cover_headline", "cover_subline", "cover_pill", "cover_whisper", "cover_footer", "cover_summary"):
+            if isinstance(deck_obj.get(k), str) and deck_obj[k].strip():
+                deck_parts.append(deck_obj[k].strip())
+        for t_item in deck_obj.get("cover_tags") or []:
+            deck_parts.append(str(t_item))
+        ctbl = deck_obj.get("cover_table") or {}
+        if isinstance(ctbl, dict):
+            deck_parts.extend(str(x) for x in (ctbl.get("headers") or []))
+            for r in ctbl.get("rows") or []:
+                if isinstance(r, list):
+                    deck_parts.extend(str(c) for c in r)
+        for sl in deck_obj.get("slides") or []:
+            if not isinstance(sl, dict):
+                continue
+            for k in ("kicker", "title", "subtitle", "footer", "question", "official_note"):
+                if isinstance(sl.get(k), str) and sl[k].strip():
+                    deck_parts.append(sl[k].strip())
+            deck_parts.extend(str(x) for x in (sl.get("headers") or []))
+            for r in sl.get("rows") or []:
+                if isinstance(r, list):
+                    deck_parts.extend(str(c) for c in r)
+            for it in sl.get("items") or []:
+                if isinstance(it, dict):
+                    deck_parts.extend(str(it.get(k, "")) for k in ("heading", "detail", "tag"))
+                else:
+                    deck_parts.append(str(it))
+            for col in sl.get("columns") or []:
+                if isinstance(col, dict):
+                    deck_parts.append(str(col.get("title", "")))
+                    deck_parts.extend(str(b) for b in (col.get("bullets") or []))
+        deck_text = "\n".join(p for p in deck_parts if p)
+        if re.search(URL_OR_MD_LINK_REGEX, deck_text, flags=re.IGNORECASE):
+            errors.append("卡片 deck 文字包含外部网址/URL，严禁渲染到图片")
+
+    main_text = title + "\n" + body + (("\n" + deck_text) if deck_text else "")
     combined_lower = (main_text + "\n" + " ".join(topics)).lower()
 
     for w in DEFAMATION_BANNED:
@@ -857,7 +1045,7 @@ def cmd_audit(args: argparse.Namespace) -> None:
             errors.append(f"命中绝对化/极限词 '{w}'，请改为客观克制表述")
     for w in PHOTO_META_BANNED:
         if w.lower() in combined_lower:
-            errors.append(f"正文禁止出现生图元描述词 '{w}'")
+            errors.append(f"正文或卡片禁止出现生图元描述词 '{w}'")
 
     if not re.search(CQ_EDU_DOMAIN_REGEX, main_text):
         errors.append("正文未体现重庆小升初/初升高择校相关核心语境")
@@ -865,11 +1053,15 @@ def cmd_audit(args: argparse.Namespace) -> None:
     if not re.search(ALTRUISTIC_SIGNAL_REGEX, main_text):
         warnings.append("建议增强利他实操性（如核对清单、孩子适配维度、官方信息提醒）")
 
-    soft_hook_detected = bool(re.search(SOFT_HOOK_SIGNAL_REGEX, body))
-    if not soft_hook_detected:
-        warnings.append("正文未检测到主页家长群文件合规软钩子（v1.2 建议结尾自然附 1 句 suggest 推荐的软钩子，切勿写进群/免费领/扣1）")
+    comment_hook_detected = bool(re.search(COMMENT_HOOK_SIGNAL_REGEX, body + "\n" + deck_text))
+    if not comment_hook_detected:
+        warnings.append("结尾未检测到自然互动提问（v2.0 建议末尾抛出 1 个具体问题如所在区/位次/取舍方向，打破 0 评论冷启动）")
 
-    score, comp_issues = run_backend_compliance(title, body, args.xhs_root)
+    soft_hook_detected = bool(re.search(SOFT_HOOK_SIGNAL_REGEX, body))
+    if getattr(args, "require_soft_hook", False) and not soft_hook_detected:
+        warnings.append("已开启 --require-soft-hook，但正文未检测到合规群文件/群卡片软钩子")
+
+    score, comp_issues = run_backend_compliance(title, body + (("\n" + deck_text) if deck_text else ""), args.xhs_root)
     if score < 100 or comp_issues:
         errors.extend(comp_issues)
 
@@ -880,7 +1072,7 @@ def cmd_audit(args: argparse.Namespace) -> None:
 
     report = {
         "passed": len(errors) == 0,
-        "branch": "xhs-v1.3",
+        "branch": "xhs-v2.0",
         "text_only": text_only,
         "title_len": len(title),
         "title_has_year_anchor": bool(re.search(TITLE_YEAR_ANCHOR_REGEX, title)),
@@ -888,6 +1080,9 @@ def cmd_audit(args: argparse.Namespace) -> None:
         "body_len": len(body),
         "wire_desc_len": len(wire_desc),
         "topics_count": len(topics),
+        "images_count": len(images) if isinstance(images, list) else 0,
+        "has_deck": isinstance(deck_obj, dict),
+        "comment_hook_detected": comment_hook_detected,
         "soft_hook_detected": soft_hook_detected,
         "compliance_score": score if not errors else min(score, 75),
         "errors": errors,
@@ -902,12 +1097,17 @@ def cmd_record(args: argparse.Namespace) -> None:
     HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
     entry = {
         "timestamp": datetime.now().isoformat(timespec="seconds"),
-        "branch": "xhs-v1.3",
+        "branch": "xhs-v2.0",
         "stage": args.stage,
         "role": args.role,
         "topic_id": args.topic_id,
         "writing_format": args.writing_format,
         "title_hook": getattr(args, "title_hook", "") or "",
+        "cover_archetype": getattr(args, "cover_archetype", "") or "",
+        "cover_palette": getattr(args, "cover_palette", "") or "",
+        "slides_count": int(getattr(args, "slides_count", 1) or 1),
+        "group_mode": getattr(args, "group_mode", "organic") or "organic",
+        "comment_hook_id": getattr(args, "comment_hook_id", "") or "",
         "realshot_scene": args.realshot_scene or "",
         "lighting_style": args.lighting_style or "",
         "soft_hook_id": args.soft_hook_id or "",
@@ -926,32 +1126,40 @@ def main() -> None:
     if hasattr(sys.stderr, "reconfigure"):
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-    parser = argparse.ArgumentParser(description="Chongqing Xiaoshengchu & Chushenggao Altruistic Photo+Text XHS Planner (v1.3).")
+    parser = argparse.ArgumentParser(description="Chongqing Xiaoshengchu & Chushenggao High-CTR Multi-Slide XHS Planner (v2.0).")
     parser.add_argument("--xhs-root", type=Path, default=DEFAULT_XHS_ROOT, help="Optional local xhs-all-in-one root")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_sug = sub.add_parser("suggest", help="Randomly draw stage + role + topic + writing format + viral title hook + Chongqing realshot scene + compliant soft hook")
+    p_sug = sub.add_parser("suggest", help="Randomly draw stage + role + topic + writing format + viral title hook + v2.0 cover archetype + comment hook")
     p_sug.add_argument("--stage", default="", help="xiaoshengchu | chushenggao")
     p_sug.add_argument("--role", default="", help="policy_decoder | school_analyst | senior_parent")
     p_sug.add_argument("--topic", default="", help="Optional specific topic_id")
-    p_sug.add_argument("--scene", default="", help="cq_campus_trees | cq_library_study | cq_window_desk")
+    p_sug.add_argument("--cover-archetype", default="", help="red_frame_table | warm_gradient_hook | memo_highlight | quote_question_card | editorial_dark_split")
+    p_sug.add_argument("--scene", default="", help="cq_campus_trees | cq_library_study | cq_window_desk (for editorial_dark_split or legacy realshot)")
     p_sug.add_argument("--year", default=DEFAULT_TARGET_YEAR, help="Target year/cohort suffix (default: 27 -> 27年/2027/27级/27届)")
     p_sug.add_argument("--mode", default="photo_text", choices=["photo_text", "text_only"], help="Output mode (default: photo_text)")
-    p_sug.add_argument("--no-soft-hook", action="store_true", help="Omit homepage parent-group soft hook recommendation")
+    p_sug.add_argument("--group-mode", default="organic", choices=["organic", "homepage_soft", "group_card"], help="v2.0 anti-penalty group policy (default: organic)")
+    p_sug.add_argument("--no-soft-hook", action="store_true", help="Alias for --group-mode organic")
     p_sug.set_defaults(func=cmd_suggest)
 
-    p_aud = sub.add_parser("audit", help="Audit Chongqing education draft JSON")
+    p_aud = sub.add_parser("audit", help="Audit Chongqing education draft JSON (copy + optional deck text)")
     p_aud.add_argument("--draft", type=Path, required=True)
     p_aud.add_argument("--max-body-len", type=int, default=900)
-    p_aud.add_argument("--no-require-year", action="store_true", help="Disable v1.3 mandatory year anchor check in title")
+    p_aud.add_argument("--no-require-year", action="store_true", help="Disable mandatory year anchor check in title")
+    p_aud.add_argument("--require-soft-hook", action="store_true", help="Warn if soft group hook is missing")
     p_aud.set_defaults(func=cmd_audit)
 
-    p_rec = sub.add_parser("record", help="Record drafted/published note into防重台账")
+    p_rec = sub.add_parser("record", help="Record drafted/published note into 防重台账")
     p_rec.add_argument("--stage", required=True)
     p_rec.add_argument("--role", required=True)
     p_rec.add_argument("--topic-id", required=True)
     p_rec.add_argument("--writing-format", default="")
     p_rec.add_argument("--title-hook", default="")
+    p_rec.add_argument("--cover-archetype", default="")
+    p_rec.add_argument("--cover-palette", default="")
+    p_rec.add_argument("--slides-count", type=int, default=1)
+    p_rec.add_argument("--group-mode", default="organic")
+    p_rec.add_argument("--comment-hook-id", default="")
     p_rec.add_argument("--realshot-scene", default="")
     p_rec.add_argument("--lighting-style", default="")
     p_rec.add_argument("--soft-hook-id", default="")
