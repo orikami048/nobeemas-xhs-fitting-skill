@@ -54,6 +54,7 @@ five_viral_title_hook_formulas:
   - "viral_parent_advice"
   - "viral_contrast_hook"
   - "viral_story_wake"
+  - "viral_contrarian_truth"  # 反常识暴论+理性反转体（例：27年重庆根本没有「闭眼冲」的好高中！）
 
 core_rules_xhs_v2_0:
   altruistic_mission: "Genuinely help Chongqing parents understand policies, compare tiers/paths objectively, and exchange real situations in comments without selling courses or manufacturing anxiety."
