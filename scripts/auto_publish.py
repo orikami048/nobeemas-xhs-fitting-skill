@@ -654,15 +654,25 @@ def generate_and_audit_copy(
     )
 
 
-def pick_library_photo(prefer_neck_down: bool = True) -> dict[str, Any]:
+def pick_library_photo(prefer_neck_down: bool = True, visual_mode: str = "") -> dict[str, Any]:
     manifest = img_lib.load_manifest()
     items = manifest.get("items", [])
-    real_items = [x for x in items if x.get("visual_mode") in ("real_person_tryon", "legacy_tryon")]
+    real_items = [
+        x for x in items if x.get("visual_mode") in ("real_person_tryon", "before_after_split", "legacy_tryon")
+    ]
+    if visual_mode in ("real_person_tryon", "before_after_split"):
+        filtered = [x for x in real_items if x.get("visual_mode") == visual_mode]
+        if filtered:
+            real_items = filtered
     if not real_items:
         raise RuntimeError("No real-person photos in image_library/manifest.json")
     pool = real_items
     if prefer_neck_down:
-        v14_plus = [x for x in real_items if x.get("cleavage_motion_blur_applied")]
+        v14_plus = [
+            x
+            for x in real_items
+            if x.get("cleavage_motion_blur_applied") or x.get("visual_mode") == "before_after_split"
+        ]
         if v14_plus:
             pool = v14_plus
     min_used = min(int(x.get("used_count", 0)) for x in pool)
@@ -731,9 +741,9 @@ def prepare_cover_image(
         )
         need_blur = bool(rec.get("cleavage_motion_blur_required", True))
         if rec.get("recommended_cleavage_box"):
-            cleavage_box = single_shot.parse_box(rec["recommended_cleavage_box"])
+            cleavage_box = single_shot.parse_boxes(rec["recommended_cleavage_box"])
     else:
-        library_item = pick_library_photo(prefer_neck_down=True)
+        library_item = pick_library_photo(prefer_neck_down=True, visual_mode=rec.get("visual_mode", ""))
         raw_photo_path = Path(library_item["abs_path"])
         logger.info(
             "Step 3: Picked base photo from image_library: %s (%s, blur_applied=%s)",
@@ -743,7 +753,7 @@ def prepare_cover_image(
         )
         need_blur = bool(library_item.get("requires_cleavage_motion_blur", False))
         if library_item.get("cleavage_blur_box"):
-            cleavage_box = single_shot.parse_box(library_item["cleavage_blur_box"])
+            cleavage_box = single_shot.parse_boxes(library_item["cleavage_blur_box"])
         # Keep record metadata aligned with actual picked library photo
         meta["garment_style"] = library_item.get("garment_style", meta["garment_style"])
         meta["model_archetype"] = library_item.get("model_archetype", meta["model_archetype"])
@@ -752,6 +762,7 @@ def prepare_cover_image(
         meta["pose_angle"] = library_item.get("pose_angle", meta["pose_angle"])
 
     meta["overlay_style"] = "clean"
+    is_multi_box = isinstance(cleavage_box, list) and len(cleavage_box) > 1
     logger.info(
         "Step 4: Rendering clean text-free 1080x1440 cover (style=clean, blur=%s)...",
         need_blur,
@@ -765,6 +776,8 @@ def prepare_cover_image(
         phone_grain=0.08,
         cleavage_motion_blur=need_blur,
         cleavage_box=cleavage_box,
+        motion_length=31 if is_multi_box else 41,
+        motion_feather=14 if is_multi_box else 20,
     )
 
     draft["images"] = [str(out_jpg.resolve())]
@@ -776,7 +789,7 @@ def prepare_cover_image(
         "final_cover_path": out_jpg,
         "library_item": library_item,
         "cleavage_blur_applied": need_blur or bool((library_item or {}).get("cleavage_motion_blur_applied")),
-        "cleavage_box_str": ",".join(f"{v:.2f}" for v in cleavage_box),
+        "cleavage_box_str": single_shot.format_boxes(cleavage_box),
     }
 
 
@@ -965,6 +978,12 @@ def main() -> None:
         help="Override dual funnel soft-hook type (empty=auto, sizing_chart, checkin_group, none)",
     )
     parser.add_argument("--no-soft-hook", action="store_true", help="Disable homepage-group soft-hook for this run")
+    parser.add_argument(
+        "--visual-mode",
+        type=str,
+        default="",
+        help="Override visual_mode (e.g. real_person_tryon, before_after_split, auto)",
+    )
     parser.add_argument("--image-mode", type=str, default="", choices=["", "fresh", "library", "hybrid"])
     parser.add_argument("--account-id", type=int, default=None, help="Override target platform_account_id")
     parser.add_argument("--account-name", type=str, default="", help="Override target creator account nickname")
@@ -1026,7 +1045,7 @@ def main() -> None:
         py_exe = resolve_python_exe(cfg)
         persona = args.persona or str(cfg.get("persona") or "")
         soft_hook_type = "none" if args.no_soft_hook else (args.hook_type or str(cfg.get("soft_hook_type") or ""))
-        visual_mode = str(cfg.get("visual_mode") or "real_person_tryon")
+        visual_mode = args.visual_mode or str(cfg.get("visual_mode") or "real_person_tryon")
         image_mode = args.image_mode or str(cfg.get("image_mode") or "fresh")
         effective_mode = resolve_effective_image_mode(image_mode, args.skip_image_gen)
         is_private = bool(args.private or cfg.get("is_private", False))

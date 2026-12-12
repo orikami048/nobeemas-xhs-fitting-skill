@@ -75,8 +75,16 @@ def normalize_to_library_jpg(
     dst.parent.mkdir(parents=True, exist_ok=True)
     img = single_shot.fit_3_4(src)
     if apply_cleavage_blur:
-        box = single_shot.parse_box(cleavage_box_str)
-        img = single_shot.apply_cleavage_motion_blur(img, box=box, length=41, angle_deg=5.0, feather=20, alpha=252)
+        boxes = single_shot.parse_boxes(cleavage_box_str)
+        is_multi = len(boxes) > 1
+        img = single_shot.apply_cleavage_motion_blur(
+            img,
+            box=boxes,
+            length=31 if is_multi else 41,
+            angle_deg=5.0,
+            feather=14 if is_multi else 20,
+            alpha=252,
+        )
     img.save(dst, "JPEG", quality=93, subsampling=0, optimize=True)
 
 
@@ -100,8 +108,13 @@ def add_item_to_library(
     slug = f"{item_id}_{garment_style}_{realshot_scene}.jpg"
     dst = PHOTOS_DIR / slug
 
-    is_tryon = visual_mode == "real_person_tryon"
-    box_str = cleavage_blur_box or preflight.POSE_SPECS.get(pose_angle, {}).get("cleavage_box", "0.45,0.08,0.60,0.19")
+    is_tryon = visual_mode in ("real_person_tryon", "before_after_split")
+    default_box = (
+        "0.20,0.34,0.31,0.41;0.70,0.35,0.81,0.42"
+        if visual_mode == "before_after_split"
+        else preflight.POSE_SPECS.get(pose_angle, {}).get("cleavage_box", "0.45,0.08,0.60,0.19")
+    )
+    box_str = cleavage_blur_box or default_box
     should_blur = is_tryon and apply_cleavage_blur
     normalize_to_library_jpg(src_image, dst, apply_cleavage_blur=should_blur, cleavage_box_str=box_str)
 
@@ -135,7 +148,9 @@ def cmd_list(args: argparse.Namespace) -> None:
     summary = {
         "version": manifest.get("version", "1.4"),
         "total": len(items),
-        "real_person_count": sum(1 for x in items if x.get("visual_mode") in ("real_person_tryon", "legacy_tryon")),
+        "real_person_count": sum(
+            1 for x in items if x.get("visual_mode") in ("real_person_tryon", "before_after_split", "legacy_tryon")
+        ),
         "unused": sum(1 for x in items if x.get("used_count", 0) == 0),
         "items": [
             {
@@ -160,9 +175,9 @@ def cmd_pick(args: argparse.Namespace) -> None:
     items = manifest.get("items", [])
     pool = list(items)
     if args.real_person_only:
-        pool = [x for x in pool if x.get("visual_mode") in ("real_person_tryon", "legacy_tryon")]
+        pool = [x for x in pool if x.get("visual_mode") in ("real_person_tryon", "before_after_split", "legacy_tryon")]
     elif args.safe_only:
-        pool = [x for x in pool if x.get("visual_mode") not in ("real_person_tryon", "legacy_tryon")]
+        pool = [x for x in pool if x.get("visual_mode") not in ("real_person_tryon", "before_after_split", "legacy_tryon")]
     if args.visual_mode:
         pool = [x for x in pool if x.get("visual_mode") == args.visual_mode]
     if args.garment:
@@ -220,20 +235,38 @@ def cmd_generate(args: argparse.Namespace) -> None:
 
     for i in range(args.count):
         garment = args.garment or preflight.pick_fresh(list(preflight.GARMENT_SPECS.keys()), recent_garments)
-        model = preflight.pick_fresh(list(preflight.MODEL_SPECS.keys()), recent_models)
-        scene = preflight.pick_fresh(list(preflight.SCENE_SPECS.keys()), recent_scenes)
         style = preflight.pick_fresh(list(preflight.PHOTO_STYLE_SPECS.keys()), recent_styles)
-        if scene == "bedroom_mirror_selfie" or style == "mirror_casual_snapshot":
-            pose = "neck_down_mirror_waist"
+        outer_top = "sky_blue_cotton_shirt"
+        if vmode == "before_after_split":
+            model = preflight.pick_fresh(list(preflight.BEFORE_AFTER_MODELS.keys()), recent_models)
+            scene = preflight.pick_fresh(list(preflight.BEFORE_AFTER_SCENES.keys()), recent_scenes)
+            outer_top = random.choice(list(preflight.BEFORE_AFTER_OUTER_TOPS.keys()))
+            pose = "mirror_phone_lifted_shirt_split"
+            note_text = (
+                f"{preflight.BEFORE_AFTER_MODELS[model]['cn']} / {preflight.BEFORE_AFTER_SCENES[scene]['cn']} / "
+                f"{preflight.BEFORE_AFTER_OUTER_TOPS[outer_top]['cn']}（左右同框穿戴前后对镜实拍对比·纯净无字）"
+            )
         else:
-            non_mirror = [p for p in preflight.POSE_SPECS.keys() if p != "neck_down_mirror_waist"]
-            pose = preflight.pick_fresh(non_mirror, recent_poses)
+            model = preflight.pick_fresh(list(preflight.MODEL_SPECS.keys()), recent_models)
+            scene = preflight.pick_fresh(list(preflight.SCENE_SPECS.keys()), recent_scenes)
+            if scene == "bedroom_mirror_selfie" or style == "mirror_casual_snapshot":
+                pose = "neck_down_mirror_waist"
+            else:
+                non_mirror = [p for p in preflight.POSE_SPECS.keys() if p != "neck_down_mirror_waist"]
+                pose = preflight.pick_fresh(non_mirror, recent_poses)
+            note_text = (
+                f"{preflight.MODEL_SPECS[model]['cn']} / {preflight.SCENE_SPECS[scene]['cn']}（脖子以下无头无脸·仅乳沟轻量运动模糊）"
+                if vmode == "real_person_tryon"
+                else f"{preflight.VISUAL_MODES[vmode]['cn']}"
+            )
 
-        prompt = preflight.build_dynamic_prompt(garment, model, scene, style, pose, "clean", visual_mode=vmode)
+        prompt = preflight.build_dynamic_prompt(
+            garment, model, scene, style, pose, "clean", visual_mode=vmode, outer_top_key=outer_top
+        )
         ref_abs = None if vmode == "full_outerwear_ootd" else (SKILL_ROOT / preflight.GARMENT_SPECS[garment]["ref"])
         tmp_png = tmp_dir / f"gen_{i+1}_{int(datetime.now().timestamp())}.png"
 
-        print(f"[{i+1}/{args.count}] Generating Pro v1.5 photo via Codex: {vmode} | {garment} | {model} | {scene} | {pose}", flush=True)
+        print(f"[{i+1}/{args.count}] Generating Pro photo via Codex: {vmode} | {garment} | {model} | {scene} | {pose}", flush=True)
         codex_gen.generate_via_codex(prompt=prompt, out_path=tmp_png, ref_image=ref_abs, timeout_sec=args.timeout)
 
         entry = add_item_to_library(
@@ -245,11 +278,9 @@ def cmd_generate(args: argparse.Namespace) -> None:
             pose_angle=pose,
             prompt=prompt,
             visual_mode=vmode,
-            apply_cleavage_blur=not args.no_cleavage_blur,
+            apply_cleavage_blur=(vmode in ("real_person_tryon", "before_after_split") and not args.no_cleavage_blur),
             source="codex_image_generation",
-            note=f"{preflight.MODEL_SPECS[model]['cn']} / {preflight.SCENE_SPECS[scene]['cn']}（脖子以下无头无脸·仅乳沟轻量运动模糊）"
-            if vmode == "real_person_tryon"
-            else f"{preflight.VISUAL_MODES[vmode]['cn']}",
+            note=note_text,
         )
         try:
             tmp_png.unlink()

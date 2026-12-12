@@ -43,11 +43,10 @@ description: >-
 3. **纯净无字实拍封面（严禁图片上出现任何文字或价格标签，`audit` 硬拦截）**：
    - 所有生图与发帖成品封面统一保持 **100% 纯净无字**（`--style clean`），严禁在图片上叠加任何文字、价格数字、标签、卡片、贴纸或水印（价格锚点与价位对比仅写在标题和正文中，绝不印在图片上）；
    - `render_single_shot.py` 已禁用一切封面叠字功能，仅负责 3:4 裁切缩放、仅乳沟区水平运动模糊与轻微自然手机颗粒；`history_and_preflight.py audit` 会自动硬拦截任何非空 `overlay_text` 或非 `clean` 的 `overlay_style`。
-4. **生图主力：严格脖子以下构图 + 好身材比例 + 仅乳沟区水平运动模糊**：
-   - 默认模式 `real_person_tryon`：调用本地 Codex CLI（必须附带 `resources/ref_*.jpg` 参考图）按 5 维变量（6 类纤细紧致高腰臀比好身材中国女性 × 6 种居家场景 × 5 种自然手机光 × 5 种严格脖子以下无头无脸站姿 × 4 套参考款式）生成全新 3:4 真人实拍图；
-   - **硬性构图规范（绝不露脖子以上）**：所有真人试穿图统一从**颈根/锁骨线以下至大腿中下段/膝上**裁切构图，画面严禁出现头、脸、下巴、下颌线、嘴唇、颈部以上区域、头发/马尾或举手机遮脸；
-   - **仅对乳沟区做水平运动模糊（三角区完全不模糊）**：`render_single_shot.py --cleavage-motion-blur --pose-preset <pose>`（`length=41, angle=5°, gaussian=4.5, feather=20, alpha=252`）；使用 `image_library.py generate` 入库时默认**自动完成**仅乳沟区运动模糊；
-   - 如个别帖需 0 露肤备用图，仍可通过 `--visual-mode mannequin_atelier | wardrobe_flatlay | full_outerwear_ootd | fabric_macro_flatlay` 随时切换。
+4. **双主力生图模式（纯净无字 + 仅乳沟区水平运动模糊，三角区完全不模糊）**：
+   - **模式 A（`real_person_tryon` · 默认）**：严格脖子以下无头无脸构图（锁骨线至大腿中下段）+ 纤细高腰臀比好身材 5 维居家试穿实拍，配单图仅乳沟区运动模糊（`length=41, feather=20`）；
+   - **模式 B（`before_after_split` · 新增高互动左右对比实拍）**：50%/50% 左右同框穿戴前后对镜掀衣对比（同一位 112–134 斤日常微胖/产后真实女性 + 同一扇门/衣柜直线背景 + 同一部手机遮脸 + 同一件日常掀起的衬衫/开衫；左图自然放松小腹 vs 右图穿上 `resources/ref_*.jpg` 同款体雕腰夹流畅收腰，画面零文字/零标签/零畸变），自动配**双图精准仅乳沟区运动模糊**（`--pose-preset mirror_phone_lifted_shirt_split`，`length=31, feather=14`，腰夹排扣与三角区 100% 清晰）；
+   - 支持 `--visual-mode auto` 在模式 A 与模式 B 之间按历史台账自动防重轮换；如需 0 露肤备用图，仍可通过 `--visual-mode mannequin_atelier | wardrobe_flatlay | full_outerwear_ootd | fabric_macro_flatlay` 随时切换。
 5. **文案反「易引发不当联想」硬拦截 + 零风控红线（完整沿用 v1.3/v1.4）**：
    - 严禁出现高危身体/肉感词：**`大胸`、`丰满`、`乳沟`、`副乳`、`软肉`、`肉肉`、`赘肉`、`厚肉`、`空杯`、`压胸`、`跑杯`、`胸底盘`、`胸部`、`卡裆`、`大腿根`、`压扁臀`、`臀线`、`拨肉`**，以及高危话题 **`#大胸显瘦`、`#副乳`**；
    - 100% 女性受众，严禁伪装买家演故事、严禁品牌名/城市名/西服词/医疗词（含“脂肪”）/极限词/导流词/“无滤镜实拍”入文，不生成评论区或私信话术。
@@ -62,6 +61,9 @@ python scripts/history_and_preflight.py suggest
 python scripts/history_and_preflight.py suggest --persona measurer --hook-type sizing_chart
 python scripts/history_and_preflight.py suggest --persona body_coach --hook-type checkin_group
 python scripts/history_and_preflight.py suggest --persona designer
+# 生成左右同框穿戴前后对镜掀衣对比图（或用 --visual-mode auto 双模式轮换）
+python scripts/history_and_preflight.py suggest --visual-mode before_after_split
+python scripts/history_and_preflight.py suggest --visual-mode auto
 ```
 
 ### 第 2 步：按脱敏 + 价格锚点 + 强段落感 + 合规软钩子规范写 240–360 字攻略 + 自动化预检
@@ -77,8 +79,9 @@ python scripts/generate_via_codex.py \
   --prompt "<suggest 输出的 ready_image_prompt>" \
   --out ./output/raw_codex.png
 
-# B. 或一键批量生成新 5 维真人实拍底图（自动读取 resources/ref_*.jpg + 脖子以下好身材 + 仅乳沟运动模糊入库，底图无字可复用）
+# B. 或一键批量生成新实拍底图（自动附带参考图 + 仅乳沟运动模糊入库，全程纯净无字）
 python scripts/image_library.py generate --count 2
+python scripts/image_library.py generate --count 2 --visual-mode before_after_split
 
 # C. 或从现有真人图库抽取
 python scripts/image_library.py pick --real-person-only --mark-used

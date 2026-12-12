@@ -1,6 +1,6 @@
 {
   "version": "1.5",
-  "updated_at": "2026-12-04T17:04:06",
+  "updated_at": "2026-12-12T17:48:50",
   "items": [
     {
       "id": "lib_001",
@@ -172,6 +172,25 @@
       "created_at": "2026-12-04T17:04:06",
       "note": "28岁备婚纤细紧致模特身材中国女性（169cm/48kg，清透自然肤色、精致锁骨、纤瘦手臂、巴掌腰与饱满沙漏曲线、笔直纤细双腿） / 居家温馨试衣角（浅杏色墙面 + 柔和暖白顶灯 + 藤编收纳篮/木椅一角）（脖子以下无头无脸·仅乳沟轻量运动模糊）",
       "prompt": "Use the provided reference image ONLY for the exact garment construction and lace/mesh details, completely replacing the original person, pose, lighting, and background (remove all existing text, badges, or studio backdrop). HARD FRAMING RULE — NOTHING ABOVE THE NECK: The top edge of this 3:4 vertical photograph MUST cut cleanly at the base of the neck / collarbone line so ONLY the body from collarbones/shoulders down to mid-thigh/upper knees is visible (STRICTLY headless: ZERO head, ZERO face, ZERO chin, ZERO jawline, ZERO mouth, ZERO upper neck, ZERO hair or ponytail in frame). Raw, unedited, filter-free 3:4 vertical candid home try-on photograph of a fit 28-year-old Chinese woman with a sculpted model-like hourglass figure (169cm, 48kg, delicate collarbones and straight shoulders, slender toned arms, very narrow cinched waist, flat smooth abdomen, graceful shapely hip curve, and slender straight toned thighs), natural clear warm skin tone, wearing the pure matte-black tailored 3-piece corset shaping innerwear set (scalloped black lace supportive bodice, structured front hook-and-eye multi-row waist cincher smoothly contouring the abdomen, and black high-waist mid-thigh shaping shorts with sheer diagonal mesh thigh panels and scalloped lace hems). Pose & framing: STRICTLY cropped cleanly at the base of the neck / collarbone line (ZERO head, ZERO face, ZERO chin, ZERO jawline, ZERO hair), framing from collarbones/shoulders down to mid-thigh/upper knees; poised natural upright posture angled slightly with one slender hand resting lightly on her hip to emphasize the sculpted hourglass waist-to-hip proportion, poised graceful upright fitting posture showcasing a sleek sculpted hourglass waist-to-hip figure (modest natural everyday try-on, non-suggestive, conservative neckline coverage). Setting: in a cozy home dressing corner against a soft beige plaster wall with a woven rattan basket and minimalist wooden chair edge subtly visible at the lower corner. Photography & lighting style: authentic candid smartphone photo under warm everyday home ceiling lighting in the early evening, gentle cozy warm color cast, natural soft shadows, zero studio flash. CRITICAL NEGATIVES: NO head, NO face, NO chin, NO jawline, NO mouth, NO lips, NO ears, NO hair, NO ponytail, NO upper neck above collarbones, NO phone held near face, NO thick or heavy arms/thighs/waist, NO deep cleavage focus, NO suggestive pose, NO text, NO brand name, NO logo, NO Chinese characters, NO English letters, NO '1/5' or '3/3' badge, NO studio backdrop, NO airbrushed plastic AI skin, NO beauty filter, NO white borders, NO phone UI bars."
+    },
+    {
+      "id": "lib_010",
+      "file": "image_library/photos/lib_010_black_corset_3pc_wood_bedroom_door.jpg",
+      "source": "codex_image_generation",
+      "visual_mode": "before_after_split",
+      "cleavage_motion_blur_applied": true,
+      "requires_cleavage_motion_blur": false,
+      "cleavage_blur_box": "0.20,0.34,0.31,0.41;0.70,0.35,0.81,0.42",
+      "garment_style": "black_corset_3pc",
+      "model_archetype": "apple_everyday_168_67",
+      "realshot_scene": "wood_bedroom_door",
+      "photo_style": "iphone_raw_daylight",
+      "pose_angle": "mirror_phone_lifted_shirt_split",
+      "used_count": 0,
+      "last_used_at": "",
+      "created_at": "2026-12-12T17:48:50",
+      "note": "168cm/134斤日常苹果型轻熟女性 / 浅暖棕木纹卧室门前 / 浅蓝纯棉衬衫掀衣（左右同框穿戴前后对镜实拍对比·双图仅乳沟运动模糊·纯净无字）",
+      "prompt": ""
     }
   ]
 }

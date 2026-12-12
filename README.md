@@ -15,8 +15,9 @@
    - 全文拆分为 4–6 个呼吸感短段（空行隔开、单段建议 ≤75 字），搭配克制清晰的视觉符号（`💰` / `▪️` / `👉` / `💡` / `📌` / `✔️` / `⚠️` / `①②③` / `｜` / `——`），`audit` 自动拦截无空行长段与超长文字墙。
 3. **纯净无字实拍封面（严禁图片上出现任何文字或价格标签）**：
    - 所有生图与成品封面强制保持 **100% 纯净无字**（`--style clean`），严禁在图片上叠加任何文字、价格数字、卡片、贴纸或水印；`render_single_shot.py` 已禁用一切封面叠字，`audit` 硬拦截非空 `overlay_text`。
-4. **严格脖子以下好身材 5 维真人实拍 + 仅乳沟区水平运动模糊 + 文案脱敏硬拦截**：
-   - 默认模式 `real_person_tryon`：通过 Codex CLI 生成严格脖子以下（锁骨至大腿中下段）高腰臀比好身材实拍图，并自动对**仅乳沟椭圆区域做适度水平运动模糊**（`length=41, angle=5°, gaussian=4.5, feather=20, alpha=252`），**下腹三角区 100% 保持清晰不模糊**；
+4. **双主力纯净无字真人实拍模式（脖子以下好身材 + 左右同框穿戴前后对镜掀衣对比）**：
+   - **模式 A（`real_person_tryon`）**：脖子以下（锁骨至大腿中下段）高腰臀比好身材实拍 + 仅乳沟区水平运动模糊（`length=41, feather=20`）；
+   - **模式 B（`before_after_split`）**：左右 50/50 同框穿戴前后对镜掀衣对比（日常 112–134 斤微胖/产后真实女性 + 手机遮脸 + 同扇门同件掀衣 + 左自然小腹 vs 右穿体雕腰夹收腰 + 双图精准仅乳沟区运动模糊，零文字零畸变）；支持 `--visual-mode auto` 双模式自动防重轮换；
    - 完整保留 v1.3 反不当联想敏感词硬拦截、反伪装买家、品牌归零与 100 分合规校验。
 
 ## 快速命令
@@ -30,9 +31,10 @@ python scripts/history_and_preflight.py suggest --persona body_coach --hook-type
 # 2. 自动化合规预检（含双轨软钩子检测 + 价格锚点统计 + 段落感检测 + 无字封面校验 + 反敏感硬拦截）
 python scripts/history_and_preflight.py audit --draft examples/demo-v16-soft-hook-sizing.json --check-topics
 
-# 3. 批量生成新真人实拍底图（自动仅乳沟运动模糊入库，全程纯净无字），再输出 3:4 纯净无字封面成品
+# 3. 批量生成新真人实拍底图（支持脖子以下模式或 before_after_split 左右对比模式，自动仅乳沟模糊、全程无字）
 python scripts/image_library.py generate --count 2
-python scripts/render_single_shot.py --image image_library/photos/lib_009_black_corset_3pc_fitting_room_warm.jpg --style clean --out output/note_single.jpg
+python scripts/image_library.py generate --count 2 --visual-mode before_after_split
+python scripts/render_single_shot.py --image image_library/photos/lib_010_black_corset_3pc_wood_bedroom_door.jpg --style clean --out output/note_single.jpg
 ```
 
 ## 每日定时自动发帖（08:30 / 11:30 / 17:30 / 22:00）

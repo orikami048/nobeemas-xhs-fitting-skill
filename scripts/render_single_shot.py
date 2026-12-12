@@ -47,7 +47,7 @@ DEFAULT_REF_IMG = SKILL_ROOT / "resources" / "ref_realshot_champagne.jpg"
 W, H = 1080, 1440
 
 # Pose-calibrated normalized cleavage ellipses (x1, y1, x2, y2) — strictly cleavage ONLY, triangle untouched!
-POSE_CLEAVAGE_BOXES: dict[str, tuple[float, float, float, float]] = {
+POSE_CLEAVAGE_BOXES: dict[str, tuple[float, float, float, float] | list[tuple[float, float, float, float]]] = {
     # v1.4+ strict neck-down / collarbone-down presets
     "neck_down_mirror_waist": (0.44, 0.09, 0.60, 0.20),
     "neck_down_pull_hem": (0.44, 0.08, 0.60, 0.19),
@@ -57,6 +57,8 @@ POSE_CLEAVAGE_BOXES: dict[str, tuple[float, float, float, float]] = {
     # Legacy aliases preserved for existing library items (lib_001..lib_005)
     "mirror_phone_hide_face": (0.43, 0.21, 0.59, 0.31),
     "chin_down_pull_hem": (0.43, 0.19, 0.60, 0.29),
+    # v1.7 side-by-side before/after mirror split (dual-panel cleavage ellipses: left + right halves)
+    "mirror_phone_lifted_shirt_split": [(0.20, 0.34, 0.31, 0.41), (0.70, 0.35, 0.81, 0.42)],
 }
 
 
@@ -86,16 +88,27 @@ def parse_box(spec: str) -> tuple[float, float, float, float]:
     return x1, y1, x2, y2
 
 
+def parse_boxes(spec: str) -> list[tuple[float, float, float, float]]:
+    return [parse_box(chunk.strip()) for chunk in spec.split(";") if chunk.strip()]
+
+
+def format_boxes(
+    box: tuple[float, float, float, float] | list[tuple[float, float, float, float]],
+) -> str:
+    boxes = [box] if isinstance(box, tuple) else list(box)
+    return ";".join(",".join(f"{v:.2f}" for v in b) for b in boxes)
+
+
 def apply_cleavage_motion_blur(
     img: Image.Image,
-    box: tuple[float, float, float, float] = (0.45, 0.08, 0.60, 0.19),
+    box: tuple[float, float, float, float] | list[tuple[float, float, float, float]] = (0.45, 0.08, 0.60, 0.19),
     length: int = 41,
     angle_deg: float = 5.0,
     feather: int = 20,
     alpha: int = 252,
 ) -> Image.Image:
     """
-    Apply a natural directional motion blur ONLY inside the feathered cleavage ellipse.
+    Apply a natural directional motion blur ONLY inside the feathered cleavage ellipse(s).
     Strictly leaves the lower pelvic triangle, cup embroidery, and waist lace sharp and untouched.
     """
     w, h = img.size
@@ -116,11 +129,12 @@ def apply_cleavage_motion_blur(
     else:
         motion_img = img.filter(ImageFilter.GaussianBlur(radius=max(8.0, length * 0.4)))
 
-    x1, y1, x2, y2 = box
+    boxes = [box] if isinstance(box, tuple) else list(box)
     mask = Image.new("L", (w, h), 0)
     draw = ImageDraw.Draw(mask)
     fill_val = max(0, min(255, int(alpha)))
-    draw.ellipse([int(x1 * w), int(y1 * h), int(x2 * w), int(y2 * h)], fill=fill_val)
+    for x1, y1, x2, y2 in boxes:
+        draw.ellipse([int(x1 * w), int(y1 * h), int(x2 * w), int(y2 * h)], fill=fill_val)
     if feather > 0:
         mask = mask.filter(ImageFilter.GaussianBlur(radius=feather))
     return Image.composite(motion_img, img, mask)
@@ -151,7 +165,7 @@ def render_single(
     phone_grain: float = 0.08,
     allow_raw_text: bool = False,
     cleavage_motion_blur: bool = False,
-    cleavage_box: tuple[float, float, float, float] = (0.45, 0.08, 0.60, 0.19),
+    cleavage_box: tuple[float, float, float, float] | list[tuple[float, float, float, float]] = (0.45, 0.08, 0.60, 0.19),
     motion_length: int = 41,
     motion_angle: float = 5.0,
     motion_feather: int = 20,
@@ -238,9 +252,9 @@ def main() -> None:
         default="",
         help="Explicit normalized x1,y1,x2,y2 ellipse for cleavage motion blur (overrides --pose-preset)",
     )
-    parser.add_argument("--motion-length", type=int, default=41)
+    parser.add_argument("--motion-length", type=int, default=None, help="Blur length (default: 41 single-panel, 31 dual-panel)")
     parser.add_argument("--motion-angle", type=float, default=5.0)
-    parser.add_argument("--motion-feather", type=int, default=20)
+    parser.add_argument("--motion-feather", type=int, default=None, help="Mask feather (default: 20 single-panel, 14 dual-panel)")
     parser.add_argument("--motion-alpha", type=int, default=252)
     parser.add_argument("--allow-raw-text", action="store_true", help="Deprecated no-op")
     parser.add_argument("--out", type=Path, default=Path("./output/note_single.jpg"))
@@ -256,11 +270,16 @@ def main() -> None:
         )
 
     if args.cleavage_box.strip():
-        box = parse_box(args.cleavage_box)
+        boxes = parse_boxes(args.cleavage_box)
+        box: tuple[float, float, float, float] | list[tuple[float, float, float, float]] = boxes[0] if len(boxes) == 1 else boxes
     elif args.pose_preset:
         box = POSE_CLEAVAGE_BOXES[args.pose_preset]
     else:
         box = (0.45, 0.08, 0.60, 0.19)
+
+    is_multi = isinstance(box, list) and len(box) > 1
+    m_len = args.motion_length if args.motion_length is not None else (31 if is_multi else 41)
+    m_feather = args.motion_feather if args.motion_feather is not None else (14 if is_multi else 20)
 
     out_file = render_single(
         src_image=args.image,
@@ -274,9 +293,9 @@ def main() -> None:
         allow_raw_text=args.allow_raw_text,
         cleavage_motion_blur=args.cleavage_motion_blur,
         cleavage_box=box,
-        motion_length=args.motion_length,
+        motion_length=m_len,
         motion_angle=args.motion_angle,
-        motion_feather=args.motion_feather,
+        motion_feather=m_feather,
         motion_alpha=args.motion_alpha,
         tilt_deg=args.tilt,
     )

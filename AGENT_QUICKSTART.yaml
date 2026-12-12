@@ -1,6 +1,6 @@
 schema_version: "1.6"
 document_purpose: "Machine-readable quickstart & handoff manifest for AI agents starting a fresh conversation."
-updated_at: "2026-12-10"
+updated_at: "2026-12-12"
 
 repository:
   github_url: "https://github.com/orikami048/nobeemas-xhs-fitting-skill"
@@ -60,8 +60,8 @@ core_rules_pro_v1_5:
     rule: "NEVER render or overlay ANY text, price numbers, price tags, stickers, cards, captions, or watermarks on images. Price comparisons belong ONLY in post title/body copy."
     reusable_base_photos: "Both image_library/photos/lib_*.jpg and final published covers stay 100% text-free (with cleavage-only blur applied)."
   default_visual_policy:
-    visual_mode: "real_person_tryon"
-    description: "Generate realistic 5D Chinese female home try-on photos via Codex CLI (6 fit sculpted hourglass-figure models x 6 home scenes x 5 phone lighting styles x 5 strict neck-down/collarbone-down headless poses x 4 garment references — STRICTLY NOTHING ABOVE THE NECK: zero head/face/chin/jawline/hair/phone-near-face), and ALWAYS apply horizontal motion blur ONLY over the cleavage ellipse (length=41, angle=5 deg, gaussian=4.5, feather=20, alpha=252). NEVER blur the lower pelvic triangle."
+    visual_mode: "real_person_tryon | before_after_split | auto"
+    description: "Two primary text-free real-person modes via Codex CLI + mandatory garment --ref: (A) `real_person_tryon` (default): strict neck-down sculpted hourglass home try-on + single-panel cleavage-only motion blur; (B) `before_after_split`: 50%/50% side-by-side before/after mirror selfie of the EXACT SAME everyday relatable woman (56-67kg), phone concealing face, lifted everyday shirt, straight unwarped bedroom/wardrobe door, left soft natural belly vs right wearing garment ref smoothly cinched + dual-panel cleavage-only motion blur (`mirror_phone_lifted_shirt_split`, length=31, feather=14). Pass `--visual-mode auto` to alternate both. NEVER blur the lower pelvic triangle, NEVER put text on images."
     optional_fallback_modes: ["mannequin_atelier", "wardrobe_flatlay", "full_outerwear_ootd", "fabric_macro_flatlay"]
   three_account_personas:
     - id: "measurer"
@@ -110,7 +110,7 @@ image_generation_and_library:
     - "black_corset_3pc -> resources/ref_garment_black_corset_3pc.jpg"
     - "black_teal_bodysuit -> resources/ref_garment_black_teal.jpg"
     - "black_teal_flatlay_set -> resources/ref_detail_black_teal_flatlay.jpg"
-  real_person_tryon_photos: ["lib_001", "lib_002", "lib_003", "lib_004", "lib_005", "lib_009"]
+  real_person_tryon_photos: ["lib_001", "lib_002", "lib_003", "lib_004", "lib_005", "lib_009", "lib_010"]
   optional_zero_skin_backups: ["lib_006", "lib_007", "lib_008"]
   primary_generator: "scripts/generate_via_codex.py --ref <reference_image> --prompt <ready_image_prompt> --out <raw.png> (MUST pass --ref so Codex attaches the garment reference via -i)"
   batch_library_manager: "scripts/image_library.py (automatically passes --ref from resources/ and applies cleavage-only light motion blur on generate)"

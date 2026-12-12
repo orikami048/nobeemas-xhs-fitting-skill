@@ -431,8 +431,12 @@ PRICE_ANCHOR_TIERS: dict[str, str] = {
 # ==============================================================================
 VISUAL_MODES: dict[str, dict[str, str]] = {
     "real_person_tryon": {
-        "cn": "主力默认 · 真人 5 维居家试穿实拍 + 仅乳沟区轻量水平运动模糊（三角区不处理）",
+        "cn": "主力模式 A · 真人 5 维脖子以下好身材居家试穿实拍 + 仅乳沟区轻量水平运动模糊（三角区不处理）",
         "post_process": "render_single_shot.py --style clean --cleavage-motion-blur --pose-preset <pose>",
+    },
+    "before_after_split": {
+        "cn": "主力模式 B · 左右同框穿戴前后对镜掀衣实拍对比（日常微胖/产后真实女性 + 举手机遮脸 + 同扇门同件掀衣 + 左自然小腹 vs 右穿体雕腰夹流畅收腰 + 双图仅乳沟区运动模糊，零文字）",
+        "post_process": "render_single_shot.py --style clean --cleavage-motion-blur --pose-preset mirror_phone_lifted_shirt_split",
     },
     "mannequin_atelier": {
         "cn": "可选备用 · 亚麻打版人台（0 真人皮肤）",
@@ -714,6 +718,134 @@ POSE_SPECS: dict[str, dict[str, str]] = {
 OVERLAY_STYLES = ["clean"]
 
 # ==============================================================================
+# 4.5 Pro v1.7 Before/After Split Mirror-Selfie Dynamic Pools (`before_after_split`)
+# Authentic relatable everyday Chinese women (56-67kg), phone hiding face, lifted everyday
+# outer shirt, identical home door/wardrobe background in both halves, ZERO text/labels.
+# ==============================================================================
+BEFORE_AFTER_MODELS: dict[str, dict[str, str]] = {
+    "apple_everyday_168_67": {
+        "cn": "168cm/134斤日常苹果型轻熟女性（自然中长黑茶发，左图自然圆润微鼓小腹、右图收出流畅沙漏腰线）",
+        "en": (
+            "a relatable everyday 30-year-old Chinese woman (168cm, 67kg, natural medium-length dark brown straight hair "
+            "parted softly, light natural fair-warm skin, realistic everyday soft arms and thighs, thin beaded bracelet "
+            "on one wrist)"
+        ),
+        "before_body": (
+            "a realistic natural soft slightly protruding rounded lower belly and straighter un-cinched everyday apple-shape "
+            "midsection with natural skin texture and natural belly button"
+        ),
+        "after_body": (
+            "a visibly flatter, smoothly contoured abdomen and sleeker naturally cinched hourglass waistline with believable "
+            "everyday garment compression"
+        ),
+    },
+    "postpartum_mom_163_60": {
+        "cn": "163cm/120斤产后居家宝妈真实身形（齐肩深棕微卷发，左图下腹微松垮显小肚腩、右图温和托腹收平腰线）",
+        "en": (
+            "a relatable 33-year-old Chinese postpartum mother (163cm, 60kg, natural shoulder-length dark brown hair, "
+            "authentic natural skin texture, everyday soft figure, delicate thin gold necklace)"
+        ),
+        "before_body": (
+            "a realistic soft relaxed postpartum lower belly bulge and gently widened everyday waistline with natural "
+            "unretouched skin texture"
+        ),
+        "after_body": (
+            "a noticeably smoother, gently lifted lower abdomen and tidy cinched natural waistline with authentic fabric fit"
+        ),
+    },
+    "pear_office_166_64": {
+        "cn": "166cm/128斤久坐职场梨形女性（锁骨发自然披散，左图久坐腰腹微圆配宽胯、右图收紧中段凸显腰臀流畅比例）",
+        "en": (
+            "a relatable 29-year-old Chinese office woman (166cm, 64kg, natural collarbone-length black hair, realistic "
+            "everyday pear-shaped proportions with fuller hips and soft thighs, simple watch or hair tie on wrist)"
+        ),
+        "before_body": (
+            "a realistic soft sitting-desk lower tummy fullness and straighter un-sculpted waist above fuller hips"
+        ),
+        "after_body": (
+            "a sleekly tucked-in flatter tummy, cleanly defined narrow waist, and smoothly contoured upper hips with "
+            "natural clothing tension"
+        ),
+    },
+    "petite_soft_160_56": {
+        "cn": "160cm/112斤小个子圆润腰腹女生（自然披肩黑发，左图腰腹偏直微鼓、右图腰节线清晰利落）",
+        "en": (
+            "a relatable petite 27-year-old Chinese woman (160cm, 56kg, natural shoulder-length black hair with soft "
+            "wispy strands, authentic everyday slightly curvy petite build, simple silver bracelet)"
+        ),
+        "before_body": (
+            "a realistic soft rounded lower stomach and less-defined straight waist typical of everyday relaxed posture"
+        ),
+        "after_body": (
+            "a neatly smoothed flat stomach and distinct higher natural waistline creating a balanced petite hourglass curve"
+        ),
+    },
+    "mature_curvy_167_66": {
+        "cn": "167cm/132斤36岁优雅轻熟居家女性（自然低扎/锁骨直发，左图自然放松微圆腰腹、右图穿着贴合收紧中段轮廓）",
+        "en": (
+            "a relatable 36-year-old Chinese woman (167cm, 66kg, neat dark brown collarbone-length hair, warm natural "
+            "skin tone, realistic everyday mature curvy build, minimalist thin wrist bracelet)"
+        ),
+        "before_body": (
+            "a realistic soft relaxed middle tummy fullness and fuller everyday waist typical of a 36-year-old woman"
+        ),
+        "after_body": (
+            "a comfortably flattened smooth midsection and poised natural hourglass curve with crisp fabric tailoring"
+        ),
+    },
+}
+
+BEFORE_AFTER_OUTER_TOPS: dict[str, dict[str, str]] = {
+    "sky_blue_cotton_shirt": {
+        "cn": "浅蓝日常纯棉衬衫（卷袖掀至上胸处）",
+        "en": "an unbuttoned casual sky-blue cotton button-up shirt with sleeves pushed to mid-forearm, lifted and gathered neatly across her upper chest with one hand",
+    },
+    "cream_knit_cardigan": {
+        "cn": "奶白日常薄针织开衫（单手轻掀至上胸处）",
+        "en": "an everyday soft cream-white thin ribbed knit cardigan lifted and held neatly across her upper chest with one hand",
+    },
+    "blue_stripe_shirt": {
+        "cn": "蓝白细条纹日常棉衬衫（掀至上胸处）",
+        "en": "a relaxed casual blue-and-white fine-striped cotton shirt lifted and bunched cleanly across her upper chest with one hand",
+    },
+    "oatmeal_sweatshirt": {
+        "cn": "浅燕麦日常薄卫衣/针织套头衫（下摆掀起至上胸处）",
+        "en": "a casual everyday oatmeal-beige soft cotton pullover top with its hem lifted and held neatly across her upper chest with one hand",
+    },
+    "sage_cotton_shirt": {
+        "cn": "浅豆绿宽松棉麻衬衫（单手轻掀至上胸处）",
+        "en": "a relaxed everyday muted sage-green cotton-linen button-up shirt lifted and gathered naturally across her upper chest with one hand",
+    },
+}
+
+BEFORE_AFTER_PHONE_CASES: list[str] = [
+    "a matte pastel lavender-pink smartphone case",
+    "a plain matte cream-beige smartphone case",
+    "a soft matte dusty-rose smartphone case",
+    "a minimalist frosted translucent white smartphone case",
+    "a muted matte sage-grey smartphone case",
+]
+
+BEFORE_AFTER_SCENES: dict[str, dict[str, str]] = {
+    "wood_bedroom_door": {
+        "cn": "居家浅暖棕木纹卧室门前（左侧可见银色门把手，门缝笔直零畸变）",
+        "en": "standing directly in front of a plain warm-taupe wood-grain Chinese apartment bedroom door with a brushed silver lever door handle visible on the left edge, completely straight vertical door panel lines",
+    },
+    "cream_wardrobe_door": {
+        "cn": "居家奶白哑光定制衣柜门前（柜缝笔直零畸变）",
+        "en": "standing directly in front of plain matte cream-white built-in home wardrobe doors with thin straight vertical cabinet seams and zero distortion",
+    },
+    "light_oak_interior_door": {
+        "cn": "原木色居家室内门与浅灰墙角前（门框线条笔直零畸变）",
+        "en": "standing directly in front of a plain light-oak Chinese home interior door with a simple matte metallic lever handle and straight unwarped door frame",
+    },
+    "bedroom_wall_curtain": {
+        "cn": "居家浅暖灰卧室墙面与白纱帘一角（墙角与门框笔直零畸变）",
+        "en": "standing in front of a calm plain matte warm-greige bedroom wall with the straight vertical edge of a white sheer curtain and wooden doorframe unwarped behind her",
+    },
+}
+
+# ==============================================================================
 # 5. Pro Branch v1.5 Compliance & Anti-Suggestive Redlines (100% Preserved from v1.3/v1.4)
 # ==============================================================================
 BRAND_BANNED = ["璐比玛斯", "nobeemas"]
@@ -929,12 +1061,47 @@ def build_dynamic_prompt(
     pose_key: str,
     overlay_style: str = "clean",
     visual_mode: str = "real_person_tryon",
+    outer_top_key: str = "sky_blue_cotton_shirt",
+    phone_case: str = "",
 ) -> str:
     g = GARMENT_SPECS[garment_key]
     m = MODEL_SPECS.get(model_key, MODEL_SPECS["postpartum_mom_32"])
     sc = SCENE_SPECS.get(scene_key, SCENE_SPECS["bedroom_mirror_selfie"])
     st = PHOTO_STYLE_SPECS[style_key]
     po = POSE_SPECS.get(pose_key, POSE_SPECS["relaxed_hand_on_hip"])
+
+    if visual_mode == "before_after_split":
+        ba_m = BEFORE_AFTER_MODELS.get(model_key, BEFORE_AFTER_MODELS["apple_everyday_168_67"])
+        ba_sc = BEFORE_AFTER_SCENES.get(scene_key, BEFORE_AFTER_SCENES["wood_bedroom_door"])
+        ba_top = BEFORE_AFTER_OUTER_TOPS.get(outer_top_key, BEFORE_AFTER_OUTER_TOPS["sky_blue_cotton_shirt"])
+        case_desc = phone_case or random.choice(BEFORE_AFTER_PHONE_CASES)
+        return (
+            f"Raw, unedited, filter-free 3:4 vertical side-by-side BEFORE/AFTER mirror-selfie comparison photograph, "
+            f"cleanly split vertically down the exact center into TWO equal 50%/50% halves (LEFT half and RIGHT half) "
+            f"separated only by a razor-thin natural split seam — ZERO text, ZERO labels, ZERO borders, ZERO arrows. "
+            f"STRICT CONTINUITY ACROSS BOTH HALVES: Both the LEFT half and the RIGHT half MUST show the EXACT SAME "
+            f"person ({ba_m['en']}), identical hair strands, identical body height and camera distance (framing from "
+            f"top of head down to mid-thighs), identical one hand holding {case_desc} directly in front of her face "
+            f"(completely concealing her eyes, nose, and mouth for privacy), identical other hand lifting and bunching "
+            f"{ba_top['en']}, identical jewelry/bracelet, identical everyday indoor lighting, and identical background "
+            f"({ba_sc['en']}) with 100% straight, unwarped vertical door and wall lines in BOTH halves. "
+            f"LEFT HALF (Before putting on shaping waist cincher): Wearing a plain modest full-coverage wireless black "
+            f"cotton everyday top/sports bra (no deep cleavage) and basic low-rise black cotton safety shorts, naturally "
+            f"showing {ba_m['before_body']} (NO waist cincher, NO corset, completely authentic everyday look). "
+            f"RIGHT HALF (After putting on the shaping garment): Use the provided reference image ONLY for the exact "
+            f"garment construction, color, hook-and-eye closure, and lace/mesh details of the {g['en']}. The EXACT SAME "
+            f"woman in the exact same pose and lifted outer shirt now wears the {g['en']} with a modest conservative "
+            f"high-coverage upper neckline tucked neatly under her lifted outer shirt (no deep cleavage focus), clearly "
+            f"showing {ba_m['after_body']} — authentic realistic fabric compression and crisp hook-and-eye/lace detail "
+            f"while keeping the background door and wall lines completely straight and unwarped. "
+            f"Photography & lighting style: everyday candid iPhone mirror selfie under soft flat home indoor ceiling light, "
+            f"true-to-life slightly muted home color tone, subtle natural smartphone grain, zero studio flash, zero AI polish. "
+            f"CRITICAL NEGATIVES: NO text, NO 'Before' or 'After' words, NO Chinese characters, NO English letters, "
+            f"NO numbers, NO prices, NO price tags, NO arrows, NO stickers, NO Xiaohongshu app UI, NO '1/6' counter, "
+            f"NO phone status bar, NO watermarks, NO logos, NO visible eyes/nose/mouth (face fully hidden behind phone), "
+            f"NO deep cleavage focus, NO suggestive pose, NO bent or warped door/wall lines, NO white borders, "
+            f"NO airbrushed plastic AI skin, NO beauty filter."
+        )
 
     if visual_mode == "real_person_tryon":
         return (
@@ -1056,25 +1223,44 @@ def cmd_suggest(args: argparse.Namespace) -> None:
         else:
             a_focus = pick_fresh(list(ANCHOR_FOCUS_OPTIONS.keys()), recent_anchors)
 
-    # Pro v1.5 Default Visual Mode = real_person_tryon (+ mandatory cleavage-only motion blur, strictly text-free clean photo!)
-    valid_vmodes = list(VISUAL_MODES.keys())
-    if args.visual_mode:
-        if args.visual_mode not in VISUAL_MODES:
-            raise SystemExit(f"Unknown --visual-mode '{args.visual_mode}'. Valid: {', '.join(valid_vmodes)}")
-        visual_mode = args.visual_mode
+    # Pro v1.7 Visual Modes: supports `real_person_tryon`, `before_after_split`, `auto` (rotates both), plus 0-skin backups
+    valid_vmodes = [*VISUAL_MODES.keys(), "auto"]
+    req_vmode = (args.visual_mode or "real_person_tryon").strip()
+    if req_vmode == "auto":
+        recent_vmodes = [x.get("visual_mode", "") for x in recent_ledger[-2:]]
+        visual_mode = pick_fresh(["before_after_split", "real_person_tryon"], recent_vmodes)
+    elif req_vmode in VISUAL_MODES:
+        visual_mode = req_vmode
     else:
-        visual_mode = "real_person_tryon"
+        raise SystemExit(f"Unknown --visual-mode '{req_vmode}'. Valid: {', '.join(valid_vmodes)}")
 
     garment = pick_fresh(list(GARMENT_SPECS.keys()), [x.get("garment_style", "") for x in recent_ledger[-4:]])
-    model = pick_fresh(list(MODEL_SPECS.keys()), [x.get("model_archetype", "") for x in recent_ledger[-4:]])
-    scene = pick_fresh(list(SCENE_SPECS.keys()), [x.get("realshot_scene", "") for x in recent_ledger[-4:]])
     photo_style = pick_fresh(list(PHOTO_STYLE_SPECS.keys()), [x.get("photo_style", "") for x in recent_ledger[-4:]])
+    outer_top = ""
+    outer_top_desc = ""
+    phone_case = ""
 
-    if scene == "bedroom_mirror_selfie" or photo_style == "mirror_casual_snapshot":
-        pose = "neck_down_mirror_waist"
+    if visual_mode == "before_after_split":
+        model = pick_fresh(list(BEFORE_AFTER_MODELS.keys()), [x.get("model_archetype", "") for x in recent_ledger[-4:]])
+        scene = pick_fresh(list(BEFORE_AFTER_SCENES.keys()), [x.get("realshot_scene", "") for x in recent_ledger[-4:]])
+        outer_top = random.choice(list(BEFORE_AFTER_OUTER_TOPS.keys()))
+        outer_top_desc = BEFORE_AFTER_OUTER_TOPS[outer_top]["cn"]
+        phone_case = random.choice(BEFORE_AFTER_PHONE_CASES)
+        pose = "mirror_phone_lifted_shirt_split"
+        model_desc = BEFORE_AFTER_MODELS[model]["cn"]
+        scene_desc = BEFORE_AFTER_SCENES[scene]["cn"]
+        pose_desc = f"左右同框对镜举手机遮脸 + 单手掀衣（{outer_top_desc}）前后对比"
     else:
-        non_mirror_poses = [p for p in POSE_SPECS.keys() if p != "neck_down_mirror_waist"]
-        pose = pick_fresh(non_mirror_poses, [x.get("pose_angle", "") for x in recent_ledger[-4:]])
+        model = pick_fresh(list(MODEL_SPECS.keys()), [x.get("model_archetype", "") for x in recent_ledger[-4:]])
+        scene = pick_fresh(list(SCENE_SPECS.keys()), [x.get("realshot_scene", "") for x in recent_ledger[-4:]])
+        if scene == "bedroom_mirror_selfie" or photo_style == "mirror_casual_snapshot":
+            pose = "neck_down_mirror_waist"
+        else:
+            non_mirror_poses = [p for p in POSE_SPECS.keys() if p != "neck_down_mirror_waist"]
+            pose = pick_fresh(non_mirror_poses, [x.get("pose_angle", "") for x in recent_ledger[-4:]])
+        model_desc = MODEL_SPECS[model]["cn"]
+        scene_desc = SCENE_SPECS[scene]["cn"]
+        pose_desc = POSE_SPECS[pose]["cn"]
 
     # Strictly enforce clean text-free cover images (ZERO text or price overlays on images)
     overlay = "clean"
@@ -1107,10 +1293,25 @@ def cmd_suggest(args: argparse.Namespace) -> None:
         chosen_hook_id = pick_fresh([h["id"] for h in cand_hooks], recent_hook_ids)
         soft_hook = next(h for h in cand_hooks if h["id"] == chosen_hook_id)
 
-    ready_prompt = build_dynamic_prompt(garment, model, scene, photo_style, pose, overlay, visual_mode=visual_mode)
+    ready_prompt = build_dynamic_prompt(
+        garment,
+        model,
+        scene,
+        photo_style,
+        pose,
+        overlay,
+        visual_mode=visual_mode,
+        outer_top_key=outer_top or "sky_blue_cotton_shirt",
+        phone_case=phone_case,
+    )
     needs_ref = visual_mode != "full_outerwear_ootd"
-    needs_cleavage_blur = visual_mode == "real_person_tryon"
-    cleavage_box = POSE_SPECS[pose]["cleavage_box"] if needs_cleavage_blur else ""
+    needs_cleavage_blur = visual_mode in ("real_person_tryon", "before_after_split")
+    if visual_mode == "before_after_split":
+        cleavage_box = "0.20,0.34,0.31,0.41;0.70,0.35,0.81,0.42"
+    elif needs_cleavage_blur and pose in POSE_SPECS:
+        cleavage_box = POSE_SPECS[pose]["cleavage_box"]
+    else:
+        cleavage_box = ""
 
     post_cmd = (
         f"python scripts/render_single_shot.py --image <raw_img> --style clean "
@@ -1153,13 +1354,15 @@ def cmd_suggest(args: argparse.Namespace) -> None:
             "garment_desc": GARMENT_SPECS[garment]["cn"],
             "reference_image": GARMENT_SPECS[garment]["ref"] if needs_ref else "",
             "model_archetype": model,
-            "model_desc": MODEL_SPECS[model]["cn"],
+            "model_desc": model_desc,
             "realshot_scene": scene,
-            "scene_desc": SCENE_SPECS[scene]["cn"],
+            "scene_desc": scene_desc,
             "photo_style": photo_style,
             "photo_style_desc": PHOTO_STYLE_SPECS[photo_style]["cn"],
             "pose_angle": pose,
-            "pose_desc": POSE_SPECS[pose]["cn"],
+            "pose_desc": pose_desc,
+            "outer_top": outer_top,
+            "outer_top_desc": outer_top_desc,
             "overlay_style": overlay,
             "overlay_headline": overlay_headline,
             "overlay_subline": overlay_subline,
@@ -1464,7 +1667,7 @@ def main() -> None:
         "--visual-mode",
         type=str,
         default="real_person_tryon",
-        help="Default: real_person_tryon (+ cleavage motion blur, text-free clean); optional: mannequin_atelier | wardrobe_flatlay | full_outerwear_ootd | fabric_macro_flatlay",
+        help="Visual mode: real_person_tryon (default) | before_after_split (2-panel mirror comparison) | auto (rotates both) | mannequin_atelier | wardrobe_flatlay | full_outerwear_ootd | fabric_macro_flatlay",
     )
     p_sug.add_argument(
         "--hook-type",
