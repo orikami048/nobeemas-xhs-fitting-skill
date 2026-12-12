@@ -1,19 +1,21 @@
-schema_version: "3.2"
-document_purpose: "Machine-readable quickstart manifest for the Chongqing No-三对口 Art-Biwu Minimalist Doodle-Cover + 4-Slide Utility Deck XHS Skill (`xhs` branch v3.2)."
+schema_version: "3.3"
+document_purpose: "Machine-readable quickstart manifest for the Chongqing No-三对口 Dual-Stage (幼升小 + 小升初 ONLY) XHS Skill (`xhs` branch v3.3)."
 updated_at: "2026-12-12"
 
 repository:
   github_url: "https://github.com/orikami048/nobeemas-xhs-fitting-skill"
   branch: "xhs"
-  version: "v3.2"
+  version: "v3.3"
   local_repo_path: "C:/Users/kami/.gemini/antigravity/scratch/nobeemas-xhs-fitting-skill"
   mounted_as_global_skill: false
-  role: "Chongqing 无三对口专属（两对口/一对口/年限不够/随迁）-> 重点校公开路径 + 教委官方艺术比武与全门类小班陪跑备赛 5 图小红书获客 Skill（repo-only on GitHub `xhs` branch）."
+  role: "Chongqing 无三对口专属（仅做幼升小 + 小升初两块内容）-> 热门小学/重点初中公开路径 + 艺术启蒙与教委官方比武小班陪跑 5 图小红书获客 Skill（repo-only on GitHub `xhs` branch）."
 
-defaults_v3_2:
+defaults_v3_3:
   focus: "art_biwu"
+  active_stages_only: ["youshengxiao", "xiaoshengchu"]
+  excluded_from_main_funnel: ["chushenggao"]
   supported_focuses: ["art_biwu", "art_specialty", "all"]
-  icp_filter_rule: "有三对口直接划片稳进、不会找比武资源；100%锁定两对口/一对口/年限不够/随迁的重庆小升初家庭，内页不给三对口留无效行"
+  icp_filter_rule: "只做重庆幼升小 + 小升初两块；有三对口直接划片稳进、不会找资源，100%锁定两对口/一对口/年限不够/随迁家庭"
   visual_mode: "deck"
   biwu_cover_archetypes: ["doodle_hook_cover", "doodle_hook_cover", "memo_highlight"]
   doodle_library: ["doodle_parent_map", "doodle_lottery_vs_art", "doodle_art_trophy", "doodle_check_certs"]
@@ -24,18 +26,21 @@ defaults_v3_2:
   disciplines_covered: ["美术书法", "器乐", "声乐", "舞蹈", "语言戏剧"]
 
 business_positioning_compliant:
-  pain_point_ladder: "排除三对口 -> 精准直击两对口/一对口/年限不够/随迁家庭（不想纯赌摇号或干等统筹）-> 解答「没三对口还能进哪些重点校」+ 提前走全门类艺术比武与教委官方艺术赛事(才艺大赛/艺术展演)拿证攒筹码"
-  training_value_proposition: "专业教研师资团队 + 严控每期带练人数小班精细化陪跑(不搞大锅饭) + 1对1选目打磨与全真模拟，显著提升赛考稳定性"
-  strict_forbidden_promises: ["包过", "保过", "包拿奖", "保拿奖", "保证获奖", "100%获奖", "包进", "保进", "保录", "密考", "点招", "买奖", "直接加分"]
+  pain_point_ladder: "排除三对口 -> 精准直击幼升小与小升初两对口/一对口/年限不够/随迁家庭 -> 解答「没三对口还能进哪些好小学/重点初中」+ 幼升小大班规范艺术启蒙 & 小升初教委官方赛事冲奖小班陪跑"
+  training_value_proposition: "专业教研师资团队 + 严控每期带练人数小班精细化陪跑(不搞大锅饭) + 1对1选目打磨与全真模拟，显著提升规范基本功与赛考稳定性"
+  strict_forbidden_promises: ["包过", "保过", "包拿奖", "保拿奖", "保证获奖", "100%获奖", "包进", "保进", "保录", "密考", "点招", "买奖", "买学位", "直接加分"]
 
 topic_stats:
-  total_topics: 46
-  art_biwu_topics: 10
-  art_specialty_topics: 10
-  total_verified_titles: 138
+  total_topics: 51
+  art_biwu_topics: 14
+  art_biwu_youshengxiao: 5
+  art_biwu_xiaoshengchu: 9
+  art_biwu_chushenggao: 0
+  total_verified_titles: 153
 
 quickstart_commands:
-  suggest_biwu: "python scripts/cq_edu_planner.py suggest --year 27 --focus art_biwu"
-  audit_demo: "python scripts/cq_edu_planner.py audit --draft examples/demo-v32-no-sanduikou-schools-5slides.json"
-  render_demo: "python scripts/render_cq_deck.py --draft examples/demo-v32-no-sanduikou-schools-5slides.json --out-dir output/v32_slides --prefix demo"
+  suggest_ysx: "python scripts/cq_edu_planner.py suggest --year 27 --focus art_biwu --stage youshengxiao"
+  suggest_xsc: "python scripts/cq_edu_planner.py suggest --year 27 --focus art_biwu --stage xiaoshengchu"
+  audit_demo_ysx: "python scripts/cq_edu_planner.py audit --draft examples/demo-v33-ysx-no-sanduikou-5slides.json"
+  audit_demo_xsc: "python scripts/cq_edu_planner.py audit --draft examples/demo-v32-no-sanduikou-schools-5slides.json"
   batch_dry_run: "python D:/projects/xhs-all-in-one/scripts/publish_cq_edu_batch.py --count 3 --focus art_biwu --group-policy sparse --dry-run"

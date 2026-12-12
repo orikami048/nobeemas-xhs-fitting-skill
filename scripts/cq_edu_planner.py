@@ -804,8 +804,94 @@ TOPIC_POOL: list[dict[str, Any]] = [
         ],
         "tags": ["重庆小升初", "20{y}重庆小升初", "重庆集团化办学", "重庆初中", "重庆家长"],
     },
-    # --- 重庆无三对口专属（两对口/一对口/年限不够/随迁）→ 艺术比武与官方赛事冲奖主线 (10 题, v3.2 `art_biwu`) ---
-    # 老板核心获客铁律：有三对口的直接划片稳进不会找比武资源；100% 锁定无三对口小升初精准客群！
+    # --- 重庆幼升小（幼儿园中大班）无三对口专属选题 (5 题, v3.3 `art_biwu`) ---
+    # 老板双主线口径：只做「幼升小 + 小升初」，100% 过滤三对口稳进人群，专打两对口/一对口/年限不够/随迁！
+    {
+        "id": "ysx_no_sanduikou_target_schools",
+        "stage": "youshengxiao",
+        "stage_cn": "重庆幼升小",
+        "focus": "art_biwu",
+        "default_role": "policy_decoder",
+        "preferred_scenes": ["cq_campus_trees", "cq_window_desk"],
+        "preferred_archetypes": ["doodle_hook_cover", "school_matrix_sheet", "red_frame_table"],
+        "cn": "重庆幼升小没有三对口，还能进哪些热门小学？公开合法路径、摇号与统筹避坑全表",
+        "angle": "反向排除开场（满足三对口且满年限的直接划走，划片稳进不用折腾；这篇只写给只有两对口/一对口/落户年限不够/随迁的重庆幼儿园家长！）。客观拆解主城热门公办小学三对口与年限门槛，讲清无三对口家庭的两条公开合法路：①公民同招民办小学电脑随机摇号（纯拼中签率）；②区教委统筹核查避坑；同时提醒：没有热门三对口更要从大班/一二年级提前进专业团队小班规范启蒙艺术特长，为小学艺术团与未来小升初艺术比武抢占先发优势（严禁密考/点招/包进/买学位）。",
+        "titles": [
+            "{y}年重庆幼升小没三对口，能进哪些小学？",
+            "{y}级幼升小两对口必看！没三对口怎么选校",
+            "有三对口划走！{y}年重庆幼升小破局全表",
+        ],
+        "tags": ["重庆幼升小", "没有三对口怎么进", "重庆没三对口", "重庆小学", "重庆幼儿园家长", "重庆家长"],
+    },
+    {
+        "id": "ysx_no_sanduikou_4types_roadmap",
+        "stage": "youshengxiao",
+        "stage_cn": "重庆幼升小",
+        "focus": "art_biwu",
+        "default_role": "policy_decoder",
+        "preferred_scenes": ["cq_window_desk", "cq_library_study"],
+        "preferred_archetypes": ["doodle_hook_cover", "memo_highlight", "school_matrix_sheet"],
+        "cn": "重庆幼升小只有两对口/一对口/年限不够/随迁？4 类无三对口家庭入学核查与提前规划表",
+        "angle": "彻底砍掉三对口废话行！直拆只有两对口、只有一对口、买房落户年限差一年、随迁租房 4 类重庆幼儿园家长幼升小前必核的产权/户籍/居住/六年一户要点，并给出不想一路被动等统筹、从幼儿园大班提前布局规范艺术启蒙衔接小学官方赛事的长线节奏。",
+        "titles": [
+            "{y}年重庆幼升小无三对口：4类家庭对照表",
+            "{y}级幼升小落户年限不够？先核清这3件事",
+            "给{y}年没三对口幼升小家长：避坑路径清单",
+        ],
+        "tags": ["重庆幼升小", "重庆没三对口", "重庆三对口", "重庆小学报名", "重庆家长"],
+    },
+    {
+        "id": "ysx_lottery_vs_tongchou_truth",
+        "stage": "youshengxiao",
+        "stage_cn": "重庆幼升小",
+        "focus": "art_biwu",
+        "default_role": "senior_parent",
+        "preferred_scenes": ["cq_campus_trees", "cq_library_study"],
+        "preferred_archetypes": ["doodle_hook_cover", "red_frame_table", "memo_highlight"],
+        "cn": "没三对口幼升小：硬赌重庆民办小学摇号 vs 等区教委统筹，真实账与长线破局思路",
+        "angle": "专给没有三对口、纠结要不要报民办小学摇号的重庆幼儿园大班家长：客观算清公民同招电脑随机派位的中签不确定性与统筹兜底现实（绝不拉踩具体学校），并提醒无三对口家庭早看一步——无论进哪所小学，从大班到二年级尽早进专业限额小班打牢规范艺术童子功，都能为小学艺术团与小升初比武攒下实打实的先发筹码。",
+        "titles": [
+            "{y}年重庆幼升小：摇号还是等统筹？说清",
+            "{y}级幼升小没三对口必看！民办摇号真相",
+            "给{y}年重庆幼儿园家长：幼升小摇号建议",
+        ],
+        "tags": ["重庆幼升小", "重庆幼升小摇号", "重庆没三对口", "公民同招", "重庆家长"],
+    },
+    {
+        "id": "ysx_art_enlightenment_vs_hobby",
+        "stage": "youshengxiao",
+        "stage_cn": "重庆幼升小",
+        "focus": "art_biwu",
+        "default_role": "school_analyst",
+        "preferred_scenes": ["cq_library_study", "cq_window_desk"],
+        "preferred_archetypes": ["doodle_hook_cover", "memo_highlight", "red_frame_table"],
+        "cn": "没三对口从大班提前启蒙艺术：普通涂鸦托班 vs 专业团队小班规范启蒙 3 大核心差距",
+        "angle": "面向没有三对口、打算从 5–6 岁给娃提前铺艺术特长路线的重庆家长：拆解为什么楼下大班兴趣托管课学三年基本功容易练歪、一进小学才艺大赛就陪跑，对比专业师资团队严控人数小班规范启蒙的 3 大优势——抓规范手型/体态/发声童子功、1对1按天赋定项、无缝衔接小学一二年级校园艺术团与教委官方展演（严禁包过/保拿奖）。",
+        "titles": [
+            "{y}年幼升小艺术启蒙：兴趣班vs专业小班",
+            "{y}级重庆大班学艺术，别白交3年冤枉钱！",
+            "给{y}年无三对口大班家长：艺术启蒙清单",
+        ],
+        "tags": ["重庆幼升小", "重庆艺术启蒙", "重庆没三对口", "重庆中小学生才艺大赛", "重庆家长"],
+    },
+    {
+        "id": "ysx_5tracks_pick_for_kids",
+        "stage": "youshengxiao",
+        "stage_cn": "重庆幼升小",
+        "focus": "art_biwu",
+        "default_role": "school_analyst",
+        "preferred_scenes": ["cq_campus_trees", "cq_window_desk"],
+        "preferred_archetypes": ["doodle_hook_cover", "school_matrix_sheet", "memo_highlight"],
+        "cn": "没三对口大班到二年级娃选哪项艺术？美术书法/器乐/声乐/舞蹈/朗诵 5 大门类适配表",
+        "angle": "专给想提前给 5–8 岁娃选准一条能一路打到小学官方赛事与小升初比武的艺术方向的重庆无三对口家长：横向对比 5 大门类的启蒙黄金年龄、日常练习节奏、孩子天赋自测点与常见踩坑点，帮助一步选准不瞎折腾。",
+        "titles": [
+            "{y}年重庆幼升小选艺术：5大门类对照表！",
+            "{y}级大班娃没三对口，画画乐器舞蹈怎么选",
+            "给{y}年重庆幼升小家长：5类艺术适配清单",
+        ],
+        "tags": ["重庆幼升小", "重庆没三对口", "重庆艺术特长生", "艺术启蒙", "重庆家长"],
+    },
+    # --- 重庆小升初无三对口专属（两对口/一对口/年限不够/随迁）→ 艺术比武与官方赛事冲奖主线 (9 题, v3.3 `art_biwu`) ---
     {
         "id": "biwu_no_sanduikou_target_schools",
         "stage": "xiaoshengchu",
@@ -963,7 +1049,7 @@ TOPIC_POOL: list[dict[str, Any]] = [
         "id": "biwu_no_extra_points_truth",
         "stage": "chushenggao",
         "stage_cn": "重庆初升高",
-        "focus": "art_biwu",
+        "focus": "art_specialty",
         "default_role": "policy_decoder",
         "preferred_scenes": ["cq_window_desk", "cq_campus_trees"],
         "preferred_archetypes": ["doodle_hook_cover", "red_frame_table", "memo_highlight"],
@@ -1007,7 +1093,7 @@ AD_LAW_EXTREMES_BANNED = [
 PHOTO_META_BANNED = ["无滤镜实拍", "素颜实拍", "AI生成", "Codex生成"]
 
 CQ_EDU_DOMAIN_REGEX = (
-    r"重庆|小升初|初升高|中考|联招|七龙珠|直属校|区重点|指标到校|三对口|公民同招|摇号|统筹|平行志愿|分校|普高|择校|选校|特长生"
+    r"重庆|幼升小|幼儿园|小学|小升初|初升高|中考|联招|七龙珠|直属校|区重点|指标到校|三对口|公民同招|摇号|统筹|平行志愿|分校|普高|择校|选校|特长生"
 )
 
 ALTRUISTIC_SIGNAL_REGEX = (
@@ -1045,6 +1131,9 @@ COMMENT_HOOK_POOL: list[dict[str, str]] = [
     {"id": "cmt_art_worth_debate", "stage": "chushenggao", "focus": "art_specialty", "text": "重庆家长说句实在话：你们觉得中考走美术特长生是多条好出路，还是名额太少不如死磕文化课？一起聊聊真实想法。"},
     {"id": "cmt_art_school_target", "stage": "chushenggao", "focus": "art_specialty", "text": "正在了解重庆艺术特长生的家长，你们家目前在看哪几所学校、孩子画到素描/速写哪个阶段了？互相交流下实况。"},
     {"id": "cmt_art_xsc_start", "stage": "xiaoshengchu", "focus": "art_specialty", "text": "家里娃有画画兴趣的重庆家长，你们打算小升初就冲艺体特长，还是留到初升高再发力？说说所在区一起参考。"},
+    {"id": "cmt_ysx_no_sanduikou_schools", "stage": "youshengxiao", "focus": "art_biwu", "text": "同样幼升小没有三对口的重庆家长，你们家目前是两对口、一对口还是落户年限差一点？娃现在中班还是大班、想看哪片小学？欢迎聊聊互相通气。"},
+    {"id": "cmt_ysx_lottery_or_art", "stage": "youshengxiao", "focus": "art_biwu", "text": "没有三对口的重庆幼儿园家长，你们幼升小打算去拼民办摇号还是等区教委统筹？有没有打算从大班提前给娃做规范艺术启蒙？说说所在区一起交流。"},
+    {"id": "cmt_ysx_art_track", "stage": "youshengxiao", "focus": "art_biwu", "text": "家里有大班或一二年级娃的重庆家长，如果提前走艺术特长规范启蒙，你们更倾向美术书法、器乐、声乐、舞蹈还是语言朗诵？欢迎聊聊娃的性格。"},
     {"id": "cmt_biwu_no_sanduikou_schools", "stage": "xiaoshengchu", "focus": "art_biwu", "text": "同样没有三对口的重庆家长，你们家目前是两对口、一对口还是年限差一点？娃几年级、最想冲哪片热门初中？欢迎聊聊互相通气。"},
     {"id": "cmt_biwu_grade_track", "stage": "general", "focus": "art_biwu", "text": "没有三对口的重庆家长，你家娃现在在哪个区读几年级、在练哪项艺术（美术/书法/器乐/声乐/舞蹈/朗诵）？准备冲今年哪场官方赛事？欢迎聊聊互相参考。"},
     {"id": "cmt_biwu_no_sanduikou", "stage": "xiaoshengchu", "focus": "art_biwu", "text": "只有两对口或一对口的重庆小学家长，你们目前打算硬拼摇号，还是已经在给娃提前准备艺术比武和官方比赛了？说说年级和所在区一起通通气。"},
@@ -1159,8 +1248,8 @@ def cmd_suggest(args: argparse.Namespace) -> None:
             if focus_pool:
                 pool = focus_pool
         if args.stage:
-            if args.stage not in ("xiaoshengchu", "chushenggao"):
-                raise SystemExit("Valid --stage values: xiaoshengchu | chushenggao")
+            if args.stage not in ("youshengxiao", "xiaoshengchu", "chushenggao"):
+                raise SystemExit("Valid --stage values: youshengxiao | xiaoshengchu | chushenggao")
             stage_pool = [t for t in pool if t["stage"] == args.stage]
             if stage_pool:
                 pool = stage_pool
@@ -1217,7 +1306,11 @@ def cmd_suggest(args: argparse.Namespace) -> None:
 
     # Pick native compliant comment-driving closing question
     if topic_item.get("focus") == "art_biwu":
-        cmt_pool = [c for c in COMMENT_HOOK_POOL if c.get("focus") == "art_biwu"]
+        stage_biwu_cmts = [
+            c for c in COMMENT_HOOK_POOL
+            if c.get("focus") == "art_biwu" and c["stage"] in (topic_item["stage"], "general")
+        ]
+        cmt_pool = stage_biwu_cmts or [c for c in COMMENT_HOOK_POOL if c.get("focus") == "art_biwu"]
     elif topic_item.get("focus") == "art_specialty":
         cmt_pool = [c for c in COMMENT_HOOK_POOL if c.get("focus") == "art_specialty"]
     else:
@@ -1241,7 +1334,7 @@ def cmd_suggest(args: argparse.Namespace) -> None:
         soft_hook = next(h for h in stage_hooks if h["id"] == chosen_hook_id)
 
     out = {
-        "mode": "重庆无三对口专属（两对口/一对口/随迁）· 极简手绘抓人封面 + 4页高收藏艺术比武工具卡 Skill（xhs 分支 v3.2）",
+        "mode": "重庆无三对口专属（幼升小 + 小升初双主线）· 极简手绘抓人封面 + 4页高收藏工具卡 Skill（xhs 分支 v3.3）",
         "content_mode": args.mode,
         "group_mode": group_mode,
         "target_year": f"20{yy}",
@@ -1442,7 +1535,7 @@ def cmd_audit(args: argparse.Namespace) -> None:
 
     report = {
         "passed": len(errors) == 0,
-        "branch": "xhs-v3.2",
+        "branch": "xhs-v3.3",
         "text_only": text_only,
         "title_len": len(title),
         "title_has_year_anchor": bool(re.search(TITLE_YEAR_ANCHOR_REGEX, title)),
@@ -1467,7 +1560,7 @@ def cmd_record(args: argparse.Namespace) -> None:
     HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
     entry = {
         "timestamp": datetime.now().isoformat(timespec="seconds"),
-        "branch": "xhs-v3.2",
+        "branch": "xhs-v3.3",
         "stage": args.stage,
         "role": args.role,
         "topic_id": args.topic_id,
@@ -1501,9 +1594,9 @@ def main() -> None:
     parser.add_argument("--xhs-root", type=Path, default=DEFAULT_XHS_ROOT, help="Optional local xhs-all-in-one root")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_sug = sub.add_parser("suggest", help="Randomly draw stage + role + topic + writing format + viral title hook + v3.1 cover archetype/doodle + comment hook")
-    p_sug.add_argument("--stage", default="", help="xiaoshengchu | chushenggao")
-    p_sug.add_argument("--focus", default="art_biwu", choices=["", "all", "art_biwu", "art_specialty"], help="Vertical track focus (v3.1 default: art_biwu 重庆无三对口/摇号->艺术比武与官方赛事备赛)")
+    p_sug = sub.add_parser("suggest", help="Randomly draw stage + role + topic + writing format + viral title hook + v3.3 cover archetype/doodle + comment hook")
+    p_sug.add_argument("--stage", default="", help="youshengxiao | xiaoshengchu | chushenggao")
+    p_sug.add_argument("--focus", default="art_biwu", choices=["", "all", "art_biwu", "art_specialty"], help="Vertical track focus (v3.3 default: art_biwu 仅做重庆幼升小+小升初无三对口主线)")
     p_sug.add_argument("--role", default="", help="policy_decoder | school_analyst | senior_parent")
     p_sug.add_argument("--topic", default="", help="Optional specific topic_id")
     p_sug.add_argument("--cover-archetype", default="", help="doodle_hook_cover | school_matrix_sheet | photo_stroke_story | contrarian_note_card | red_frame_table | warm_gradient_hook | memo_highlight | quote_question_card | editorial_dark_split")
