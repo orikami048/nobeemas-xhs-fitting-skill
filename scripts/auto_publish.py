@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Xiaohongshu Pro v1.5 Automated Scheduled Publishing Pipeline.
+Xiaohongshu Pro v1.7 Automated Scheduled Publishing Pipeline.
 
-Runs the full end-to-end Pro v1.5 workflow unattended:
+Runs the full end-to-end Pro v1.7 workflow unattended:
   0. Single-instance lockfile + Account Safety Guard (prevents posting to excluded accounts like '学徒')
   1. Optional random jitter (default 0–8 min in live mode; skipped in --dry-run / --no-jitter)
-  2. Draw fresh persona/topic/format/price-anchor/5D-visual plan via `history_and_preflight.py suggest`
-  3. Generate compliant 200–340 char Pro v1.5 copy via local `codex exec --output-schema`
+  2. Draw fresh persona/topic/format/price-anchor/soft-hook/5D-visual plan via `history_and_preflight.py suggest`
+  3. Generate compliant 240–360 char Pro v1.7 copy via local `codex exec --output-schema`
      and verify via `history_and_preflight.py audit --check-topics` (auto-retry up to N times on errors)
   4. Acquire 3:4 real-person photo (`fresh` via Codex CLI + garment `--ref`, `library`, or `hybrid`),
      apply mandatory cleavage-only horizontal motion blur (pelvic triangle untouched) via
@@ -385,7 +385,7 @@ def build_copywriter_prompt(
         else "- 结尾软钩子：本篇不添加群引流软钩子，保持纯干货收尾。"
     )
 
-    return f"""你现在是小红书女性体雕专业顾问内容创作者（Pro Skill v1.6）。请严格按本次抽签方案，现写 1 篇全新原创、高性价比攻略心智、100% 合规脱敏的小红书图文笔记，并严格按 JSON Schema 输出结果（只输出 JSON，不要输出任何额外说明或代码块标记）。
+    return f"""你现在是小红书女性体雕专业顾问内容创作者（Pro Skill v1.7）。请严格按本次抽签方案，现写 1 篇全新原创、高性价比攻略心智、100% 合规脱敏的小红书图文笔记，并严格按 JSON Schema 输出结果（只输出 JSON，不要输出任何额外说明或代码块标记）。
 
 【本次抽签参数】
 - 账号定位：{rec['persona_cn']}（{rec['persona']}）
@@ -405,7 +405,7 @@ def build_copywriter_prompt(
 {soft_hook_line}
 - 严禁雷同的近期标题：{json.dumps(avoid_titles, ensure_ascii=False)}
 
-【Pro v1.6 绝对硬红线（触碰任意一条即判失败）】
+【Pro v1.7 绝对硬红线（触碰任意一条即判失败）】
 1. **字数与强段落感排版**：
    - 标题 <= 20 个字符（不含多余标点堆砌）。
    - 正文（含结尾软钩子）严格控制在 **240–360 字**（绝对不能超 400 字，不能少于 160 字）。
@@ -605,7 +605,7 @@ def generate_and_audit_copy(
     draft_path = run_dir / "draft.json"
 
     for attempt in range(1, max_retries + 1):
-        logger.info("Step 2 [%d/%d]: Generating Pro v1.5 copy via Codex CLI...", attempt, max_retries)
+        logger.info("Step 2 [%d/%d]: Generating Pro v1.7 copy via Codex CLI...", attempt, max_retries)
         prompt = build_copywriter_prompt(suggest, attempt, prev_draft, prev_audit)
         copy_obj = generate_copy_via_codex(prompt, run_dir, attempt, timeout_sec=timeout_sec)
         draft = build_draft_payload(copy_obj, suggest, is_private=is_private)
@@ -650,7 +650,7 @@ def generate_and_audit_copy(
         prev_audit = report
 
     raise RuntimeError(
-        f"Copy failed Pro v1.5 audit after {max_retries} attempts: {(prev_audit or {}).get('errors')}"
+        f"Copy failed Pro v1.7 audit after {max_retries} attempts: {(prev_audit or {}).get('errors')}"
     )
 
 
@@ -962,7 +962,7 @@ def main() -> None:
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
     parser = argparse.ArgumentParser(
-        description="Xiaohongshu Pro v1.5 Automated Daily Publishing Pipeline (08:30 / 11:30 / 17:30 / 22:00)."
+        description="Xiaohongshu Pro v1.7 Automated Daily Publishing Pipeline (08:30 / 11:30 / 17:30 / 22:00)."
     )
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH, help="Path to schedule_config.json")
     parser.add_argument("--list-accounts", action="store_true", help="List XHS accounts in xhs-all-in-one DB and exit")
@@ -1054,7 +1054,7 @@ def main() -> None:
         exclude_names = list(cfg.get("exclude_account_names") or [])
 
         logger.info(
-            "Starting Pro v1.5 Auto-Publish | dry_run=%s | slot=%s | image_mode=%s(%s) | persona=%s",
+            "Starting Pro v1.7 Auto-Publish | dry_run=%s | slot=%s | image_mode=%s(%s) | persona=%s",
             args.dry_run,
             args.slot,
             image_mode,
@@ -1094,7 +1094,7 @@ def main() -> None:
         run_dir.mkdir(parents=True, exist_ok=True)
 
         # Step 1: Random draw via history_and_preflight.py suggest
-        logger.info("Step 1: Drawing fresh Pro v1.6 topic/persona/soft-hook/5D-visual spec...")
+        logger.info("Step 1: Drawing fresh Pro v1.7 topic/persona/soft-hook/5D-visual spec...")
         suggest = run_suggest(
             py_exe,
             xhs_root,

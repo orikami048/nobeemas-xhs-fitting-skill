@@ -1,4 +1,4 @@
-schema_version: "1.6"
+schema_version: "1.7"
 document_purpose: "Machine-readable quickstart & handoff manifest for AI agents starting a fresh conversation."
 updated_at: "2026-12-12"
 
@@ -9,7 +9,7 @@ repository:
   recommended_branch: "pro-skill"
   branches:
     pro-skill:
-      version: "v1.6"
+      version: "v1.7"
       global_skill_name: "nobeemas-xhs-fitting-pro"
       global_skill_path: "C:/Users/kami/.gemini/config/skills/nobeemas-xhs-fitting-pro"
       role: "Primary active Pro branch: multi-persona female body-sculpting (体雕/体雕衣) advisor featuring (1) Dual Compliant Homepage-Group Soft-Hook Funneling (`sizing_chart` 主页群文件软尺自测与配码对照表自取 + `checkin_group` 细分痛点轻打卡陪伴群, 12 anti-dup variants, 100% compliance.py clean), (2) multi-tier Price Anchors & Value Comparisons in post copy, (3) airy Short-Paragraph + Break-Symbol formatting, (4) Strictly Text-Free Clean Cover Photos (--style clean, ZERO text/prices on images), plus strict neck-down 5D real-person photography, mandatory cleavage-only motion blur, and v1.3 anti-suggestive copy redlines across 3 personas and 30 desensitized topics."

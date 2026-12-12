@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Reusable 5D Real-Person Photo Library Manager & Batch Codex Generator (Pro v1.5).
+Reusable 5D Real-Person Photo Library Manager & Batch Codex Generator (Pro v1.7).
 
-Pro v1.5 Default Workflow:
+Pro v1.7 Default Workflow:
   - `generate` defaults to `--visual-mode real_person_tryon` (strict neck-down sculpted-figure 5D real
     Chinese female home try-on via Codex CLI with garment reference) AND AUTOMATICALLY applies
     **cleavage-only horizontal motion blur** (`length=41, angle=5°, gaussian=4.5, feather=20, alpha=252`)
@@ -42,14 +42,14 @@ import render_single_shot as single_shot  # noqa: E402
 
 def load_manifest() -> dict[str, Any]:
     if not MANIFEST_FILE.exists():
-        return {"version": "1.5", "updated_at": "", "items": []}
+        return {"version": "1.7", "updated_at": "", "items": []}
     return json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
 
 
 def save_manifest(data: dict[str, Any]) -> None:
     LIB_DIR.mkdir(parents=True, exist_ok=True)
     PHOTOS_DIR.mkdir(parents=True, exist_ok=True)
-    data["version"] = "1.5"
+    data["version"] = "1.7"
     data["updated_at"] = datetime.now().isoformat(timespec="seconds")
     MANIFEST_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -304,7 +304,7 @@ def main() -> None:
     if hasattr(sys.stderr, "reconfigure"):
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-    parser = argparse.ArgumentParser(description="5D Real-Person Photo Library Manager & Batch Codex Generator (Pro v1.5).")
+    parser = argparse.ArgumentParser(description="5D Real-Person Photo Library Manager & Batch Codex Generator (Pro v1.7).")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_list = sub.add_parser("list", help="List all photos in image_library/manifest.json")

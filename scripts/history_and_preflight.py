@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Body-Sculpting Pro Advisor Skill Planner & Compliance Auditor (Pro Branch v1.6).
+Body-Sculpting Pro Advisor Skill Planner & Compliance Auditor (Pro Branch v1.7).
 
-Upgrades in v1.6 (Dual Compliant Homepage-Group Soft-Hook Funneling + Clean Text-Free Photos + Price Anchors in Copy):
+Upgrades in v1.7 (Dual Real-Person Modes incl. Before/After Lifted-Shirt Split + Dual Compliant Funneling + Clean Text-Free Photos):
   1. **Dual Compliant Homepage-Group Soft-Hook Pool (双轨合规主页群软钩子池 · 12 变体防重)**:
      - Track A (`sizing_chart` — 主页群文件「软尺自测 & 配码对照表」自取): points high-intent buyers to
        `resources/home-measuring-and-sizing-chart.md` uploaded in the Xiaohongshu native homepage group files;
@@ -1321,7 +1321,7 @@ def cmd_suggest(args: argparse.Namespace) -> None:
     )
 
     rec = {
-        "mode": "Pro Skill v1.6（正文价格锚点多档对比 + 段落感符号断句 + 双轨合规主页群软钩子 + 纯净无字脖子以下好身材实拍）",
+        "mode": "Pro Skill v1.7（双主力纯净无字实拍含左右掀衣对比 + 双轨合规主页群软钩子 + 正文价格锚点多档对比 + 段落感符号断句）",
         "image_count": 1,
         "target_body_chars": "240-360 字（含结尾合规软钩子，硬上限 420 字；拆成 4–6 个呼吸感短段，空行隔开 + 符号断句）",
         "recommended": {
@@ -1592,7 +1592,7 @@ def cmd_audit(args: argparse.Namespace) -> None:
 
     report = {
         "passed": len(errors) == 0,
-        "skill_version": "pro-v1.6",
+        "skill_version": "pro-v1.7",
         "title_len": len(title),
         "body_len": len(body),
         "max_body_len": args.max_body_len,
@@ -1621,7 +1621,7 @@ def cmd_record(args: argparse.Namespace) -> None:
     HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
     entry = {
         "timestamp": datetime.now().isoformat(timespec="seconds"),
-        "scope": "Pro女性体雕专业顾问v1.6",
+        "scope": "Pro女性体雕专业顾问v1.7",
         "persona": args.persona or "",
         "topic_id": args.topic_id or "",
         "visual_mode": args.visual_mode or "real_person_tryon",
@@ -1652,7 +1652,7 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if hasattr(sys.stderr, "reconfigure"):
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
-    parser = argparse.ArgumentParser(description="Body-Sculpting Pro Advisor Skill v1.6 Planner & Auditor.")
+    parser = argparse.ArgumentParser(description="Body-Sculpting Pro Advisor Skill v1.7 Planner & Auditor.")
     parser.add_argument("--xhs-root", type=Path, default=DEFAULT_XHS_ROOT, help="Path to local xhs-all-in-one repo")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
@@ -1681,13 +1681,13 @@ def main() -> None:
     p_sug.add_argument("--strict-persona-pool", action="store_true")
     p_sug.set_defaults(func=cmd_suggest)
 
-    p_aud = sub.add_parser("audit", help="Audit Pro v1.6 draft JSON")
+    p_aud = sub.add_parser("audit", help="Audit Pro v1.7 draft JSON")
     p_aud.add_argument("--draft", type=Path, required=True)
     p_aud.add_argument("--max-body-len", type=int, default=420)
     p_aud.add_argument("--check-topics", action="store_true")
     p_aud.set_defaults(func=cmd_audit)
 
-    p_rec = sub.add_parser("record", help="Record published Pro v1.6 note metadata")
+    p_rec = sub.add_parser("record", help="Record published Pro v1.7 note metadata")
     p_rec.add_argument("--persona", default="")
     p_rec.add_argument("--topic-id", default="")
     p_rec.add_argument("--visual-mode", default="real_person_tryon")

@@ -67,7 +67,7 @@ Register-ScheduledTask `
     -Trigger $Triggers `
     -Settings $Settings `
     -Principal $Principal `
-    -Description "Xiaohongshu Pro v1.5 Body-Sculpting Auto-Publish (Daily: $($Times -join ', '))" `
+    -Description "Xiaohongshu Pro v1.7 Body-Sculpting Auto-Publish (Daily: $($Times -join ', '))" `
     -Force | Out-Null
 
 Write-Host "注册成功！任务名：$TaskName" -ForegroundColor Green

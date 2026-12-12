@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Xiaohongshu Pro v1.5 Single-Photo Finisher (1080x1440) — Strictly Text-Free Clean Mode
-with Mandatory Cleavage-Only Horizontal Motion Blur.
+Xiaohongshu Pro v1.7 Single-Photo Finisher (1080x1440) — Strictly Text-Free Clean Mode
+with Mandatory Cleavage-Only Horizontal Motion Blur (Single- & Dual-Panel).
 
-Default workflow for Pro v1.5 real-person try-on photos:
+Default workflow for Pro v1.7 real-person try-on & before/after split photos:
   - Crops & resizes a freshly generated real-person photo to 1080x1440 (3:4)
   - `--cleavage-motion-blur`: applies a natural horizontal/slight-angle motion blur
     ONLY over the feathered cleavage ellipse (`length=41, angle=5°, gaussian=4.5, feather=20, alpha=252`).
@@ -213,7 +213,7 @@ def main() -> None:
     if hasattr(sys.stderr, "reconfigure"):
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(
-        description="Render 1 clean text-free 3:4 Xiaohongshu photo (Pro v1.5, cleavage-only motion blur)."
+        description="Render 1 clean text-free 3:4 Xiaohongshu photo (Pro v1.7, single/dual-panel cleavage-only motion blur)."
     )
     parser.add_argument("--image", type=Path, default=DEFAULT_REF_IMG, help="Path to source image")
     parser.add_argument(
