@@ -1,102 +1,38 @@
-schema_version: "2.2"
-document_purpose: "Machine-readable quickstart manifest for the Chongqing Art Specialty & School-Selection high-CTR multi-slide Xiaohongshu skill (`xhs` branch v2.2)."
+schema_version: "3.0"
+document_purpose: "Machine-readable quickstart manifest for the Chongqing Art Biwu & Official Competition High-Bookmark Multi-Slide XHS Skill (`xhs` branch v3.0)."
 updated_at: "2026-12-12"
 
 repository:
   github_url: "https://github.com/orikami048/nobeemas-xhs-fitting-skill"
   branch: "xhs"
-  version: "v2.2"
+  version: "v3.0"
   local_repo_path: "C:/Users/kami/.gemini/antigravity/scratch/nobeemas-xhs-fitting-skill"
   mounted_as_global_skill: false
-  role: "High-CTR altruistic multi-slide infographic & viral big-text Xiaohongshu skill for Chongqing 小升初 & 初升高 (lives on GitHub `xhs` branch only, NOT mounted as a local global skill)."
+  role: "Chongqing 三对口/摇号 -> 教委官方艺术比武与全门类小班陪跑备赛高收藏 5 图小红书获客 Skill（repo-only on GitHub `xhs` branch）."
 
-content_mode:
-  default_mode: "photo_text"
-  default_visual_mode: "deck"
-  supported_visual_modes: ["deck", "realshot"]
-  default_group_mode: "organic"
-  supported_group_modes: ["organic", "homepage_soft", "group_card"]
-  default_target_year: "27"
-  year_anchor_examples: ["27年", "2027", "27级", "27届"]
-  images_per_post_range: "1-9 (recommended: 4 slides for infographic/memo/gradient/editorial decks; 2 slides for 1200x1600 quote discussion cards)"
-  location: "重庆（本地垂直升学干货，聚焦重庆主城及联招区县政策与选校逻辑）"
+defaults_v3_0:
+  focus: "art_biwu"
+  supported_focuses: ["art_biwu", "art_specialty", "all"]
+  visual_mode: "deck"
+  biwu_cover_archetypes: ["school_matrix_sheet", "memo_highlight", "red_frame_table"]
+  slides_per_post_biwu: 5
+  group_policy: "sparse"  # 1 in 3 posts attaches official groupBind card; 2 in 3 pure organic + comment question
+  target_year: "27"
+  disciplines_covered: ["美术书法", "器乐", "声乐", "舞蹈", "语言戏剧"]
 
-five_high_ctr_cover_archetypes_v2_0:
-  - id: "school_matrix_sheet"
-    resolution: "1080x1440"
-    slides: 4
-    palettes: ["sheet_crimson"]
-    benchmark: "280赞283藏《重庆市艺术特长生初升高招生情况汇总》白底纯干货院校大表（零海报感）"
-  - id: "photo_stroke_story"
-    resolution: "1080x1440"
-    slides: 3
-    palettes: ["candid_stroke"]
-    benchmark: "78赞339评《普娃美术上岸珠珠校》真实实景+粗描边白黄大字过来人经历"
-  - id: "contrarian_note_card"
-    resolution: "1200x1600"
-    slides: 3
-    palettes: ["pure_white_blue", "warm_paper_amber"]
-    benchmark: "42评《重庆学美术中考没用啊》+「重庆根本没有…」纯白纸荧光笔反常识大字报"
-  - id: "red_frame_table"
-    resolution: "1080x1440"
-    slides: 4
-    palettes: ["crimson_white"]
-    benchmark: "重庆主城八区高中梯队 / 主城区重点高中盘点（百赞高收藏多图表格帖）"
-  - id: "warm_gradient_hook"
-    resolution: "1080x1440"
-    slides: 4
-    palettes: ["terracotta_cream"]
-    benchmark: "500多分上名校艺术升学揭秘 / 重庆学区避坑（暖橙渐变超大数字悬念封面）"
-  - id: "memo_highlight"
-    resolution: "1080x1440"
-    slides: 4
-    palettes: ["red_yellow", "ink_mint"]
-    benchmark: "重庆初升高签约三大天坑 / 重庆18中绿荧光笔（备忘录红顶栏+荧光笔高亮大字）"
-  - id: "quote_question_card"
-    resolution: "1200x1600"
-    slides: 2
-    palettes: ["soft_lavender", "butter_cream", "mint_note_card"]
-    benchmark: "指标到校vs中考(230评) / 停奥数(242评) / 分数线真假(866评) 高评论痛点大字报"
-  - id: "editorial_dark_split"
-    resolution: "1080x1440"
-    slides: 4
-    palettes: ["obsidian_gold"]
-    benchmark: "重庆四大金刚深度评析（上实拍氛围图+下深黑大白字+竖线副标题）"
+business_positioning_compliant:
+  pain_point_ladder: "满足三对口 -> 两对口/一对口面临公民同招电脑随机摇号(看中签率) -> 提前走艺术特长系统备赛与教委官方艺术赛事(才艺大赛/艺术展演)拿证破局"
+  training_value_proposition: "专业教研师资团队 + 严控每期带练人数小班精细化陪跑(不搞大锅饭) + 1对1选目打磨与全真模拟，显著提升赛考稳定性"
+  strict_forbidden_promises: ["包过", "保过", "包拿奖", "保拿奖", "保证获奖", "100%获奖", "包进", "保进", "保录", "密考", "点招", "买奖", "直接加分"]
 
-five_viral_title_hook_formulas:
-  - "viral_must_see_regret"
-  - "viral_info_gap"
-  - "viral_parent_advice"
-  - "viral_contrast_hook"
-  - "viral_story_wake"
-  - "viral_contrarian_truth"  # 反常识暴论+理性反转体（例：27年重庆根本没有「闭眼冲」的好高中！）
-
-core_rules_xhs_v2_0:
-  altruistic_mission: "Genuinely help Chongqing parents understand policies, compare tiers/paths objectively, and exchange real situations in comments without selling courses or manufacturing anxiety."
-  anti_penalty_group_policy: "Default group_mode=organic (no per-post groupBind card and no group CTA) to protect cold-start accounts from -77% organic traffic suppression. Use sparse group binding (e.g. 1 in 3-4 posts) or homepage bio/pinned note once baseline views exceed 300+."
-  anti_spam_pacing: "Prefer 1 post/day for steady account nurturing; if batching, keep spacing >=45-75s and rotate distinct cover archetypes across posts."
-  comment_hook_policy:
-    pool_size: 10
-    rule: "End both body and final slide with 1 specific, natural Chongqing parent discussion question (district/grade/tier choice). Strictly ZERO 扣1 / 评论区留 / 评论区打 / 评论区扣 / 私信我."
-  topic_pool_count: 28
-  verified_titles_count: 84
-  formatting_limits:
-    title_max_chars: 20
-    title_require_year_anchor: true
-    body_sweet_spot_chars: "220-560"
-    body_hard_max_chars: 900
-    wire_desc_max_chars: 1000
-    topics_count: "4-6"
-  strict_prohibitions:
-    no_school_defamation: ["垃圾校", "垃圾学校", "水校", "千万别去", "毁孩子", "最差学校"]
-    no_illegal_admission_rumors: ["内部指标", "保进", "保录", "包公办", "包区重点", "包市直属", "密考包过", "走关系进", "花钱买学位", "暗箱操作"]
-    no_anxiety_mongering: ["输在起跑线", "一考定终身", "不上重点就完了", "考不上普高就没出路", "彻底废了"]
-    no_diversion_or_sales: ["私信我", "扣1", "评论区留", "评论区扣", "评论区打", "加微信", "vx", "进群", "加群", "进群领", "免费领", "免费送", "报班保进", "点赞", "收藏"]
-    no_ad_law_extremes: ["100%录取", "包上岸", "最好", "最强", "第一名", "顶级", "绝对", "完美", "彻底"]
-    no_urls_or_markdown_links: ["http://", "https://", "utm_source="]
+topic_stats:
+  total_topics: 44
+  art_biwu_topics: 8
+  art_specialty_topics: 10
+  total_verified_titles: 132
 
 quickstart_commands:
-  step_1_suggest: "python scripts/cq_edu_planner.py suggest --year 27"
-  step_2_audit: "python scripts/cq_edu_planner.py audit --draft examples/demo-v20-deck-csg-tiers.json"
-  step_3_render_deck: "python scripts/render_cq_deck.py --draft examples/demo-v20-deck-csg-tiers.json --out-dir output/slides --prefix demo"
-  step_4_record: "python scripts/cq_edu_planner.py record --stage <st> --role <r> --topic-id <tid> --cover-archetype <arch> --slides-count <n> --title <t> --body-len <len>"
+  suggest_biwu: "python scripts/cq_edu_planner.py suggest --year 27 --focus art_biwu"
+  audit_demo: "python scripts/cq_edu_planner.py audit --draft examples/demo-v30-art-biwu-5slides.json"
+  render_demo: "python scripts/render_cq_deck.py --draft examples/demo-v30-art-biwu-5slides.json --out-dir output/v30_slides --prefix demo"
+  batch_dry_run: "python D:/projects/xhs-all-in-one/scripts/publish_cq_edu_batch.py --count 3 --focus art_biwu --group-policy sparse --dry-run"

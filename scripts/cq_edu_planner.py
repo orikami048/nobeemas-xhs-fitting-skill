@@ -103,11 +103,25 @@ def render_year_titles(templates: list[str], target_year: str = DEFAULT_TARGET_Y
 # ==============================================================================
 COVER_ARCHETYPES: dict[str, dict[str, Any]] = {
     "school_matrix_sheet": {
-        "cn": "白底硬核院校汇总大表封面 + 4图工具卡（1080×1440，零海报感，对标280赞283藏艺术特长生汇总帖）",
-        "slides_count": 4,
+        "cn": "白底硬核院校/赛事汇总大表封面 + 5图工具卡（1080×1440，零海报感，主打高收藏精准家长）",
+        "slides_count": 5,
         "resolution": "1080x1440",
         "palettes": ["sheet_crimson"],
-        "best_for": "重庆艺术特长生招生学校汇总、各校素描/速写/色彩测试科目表、往年文化口径参考",
+        "best_for": "重庆艺术比武官方白名单、三对口→摇号→艺术比武路径表、5大门类对比表、各校测试科目汇总",
+    },
+    "memo_highlight": {
+        "cn": "备忘录红顶栏/荧光笔高亮大字封面 + 5图实操清单卡（1080×1440，专打避坑与冲奖训练差距）",
+        "slides_count": 5,
+        "resolution": "1080x1440",
+        "palettes": ["red_yellow", "ink_mint"],
+        "best_for": "兴趣班vs冲奖系统训练4大差距、避开野鸡收费赛清单、考级vs官方奖状真相、备赛时间轴",
+    },
+    "red_frame_table": {
+        "cn": "红框白底干货路径/对比表封面 + 5图结构卡（1080×1440，对标百赞高收藏工具帖）",
+        "slides_count": 5,
+        "resolution": "1080x1440",
+        "palettes": ["crimson_white"],
+        "best_for": "没三对口破局路线对比、艺术加分真相与2张硬门票、多路径分流决策表",
     },
     "photo_stroke_story": {
         "cn": "真实重庆实景图 + 原生粗描边白黄大字故事封面 + 3图实话卡（1080×1440，对标78赞339评美术上岸经验帖）",
@@ -123,26 +137,12 @@ COVER_ARCHETYPES: dict[str, dict[str, Any]] = {
         "palettes": ["pure_white_blue", "warm_paper_amber"],
         "best_for": "重庆根本没有「轻松上岸」的美术特长、走美术到底有没有用、打破误区撬动高评论",
     },
-    "red_frame_table": {
-        "cn": "红框白底干货梯队/对比表封面 + 4图结构卡（1080×1440，对标百赞高收藏表格帖）",
-        "slides_count": 4,
-        "resolution": "1080x1440",
-        "palettes": ["crimson_white"],
-        "best_for": "梯队梳理、多路径对比、费用/分差/时间线核对表",
-    },
     "warm_gradient_hook": {
         "cn": "暖橙渐变超大数字/悬念冲击封面 + 4图拆解卡（1080×1440，对标升学路径/艺术特长生爆款）",
         "slides_count": 4,
         "resolution": "1080x1440",
         "palettes": ["terracotta_cream"],
         "best_for": "分数段思路、美术特长生提前批、学区/摇号避坑拆解",
-    },
-    "memo_highlight": {
-        "cn": "备忘录红顶栏/荧光笔高亮大字封面 + 4图清单卡（1080×1440，对标签约避坑/名校拆解）",
-        "slides_count": 4,
-        "resolution": "1080x1440",
-        "palettes": ["red_yellow", "ink_mint"],
-        "best_for": "避坑清单、志愿填报、分校代码、指标到校实操",
     },
     "quote_question_card": {
         "cn": "1200×1600 爆款痛点大字报/提问卡（2图，对标 200–866 评高互动讨论帖）",
@@ -796,6 +796,143 @@ TOPIC_POOL: list[dict[str, Any]] = [
         ],
         "tags": ["重庆小升初", "20{y}重庆小升初", "重庆集团化办学", "重庆初中", "重庆家长"],
     },
+    # --- 重庆无三对口/摇号 → 艺术比武与官方赛事冲奖培训主线 (8 题, v3.0 `art_biwu`) ---
+    {
+        "id": "biwu_sanduikou_lottery_ladder",
+        "stage": "xiaoshengchu",
+        "stage_cn": "重庆小升初",
+        "focus": "art_biwu",
+        "default_role": "policy_decoder",
+        "preferred_scenes": ["cq_campus_trees", "cq_window_desk"],
+        "preferred_archetypes": ["school_matrix_sheet", "red_frame_table"],
+        "cn": "重庆没三对口（只有两对口/一对口）不想硬赌摇号？「三对口→摇号→艺术比武备赛」全景对照表",
+        "angle": "讲透重庆择校三层逻辑：有三对口走对口公办；无三对口走公民同招电脑随机派位（看中签率，未中看统筹）；不想纯靠运气，从小学中高年级提前做全门类艺术特长系统训练+冲教委官方赛事三等奖以上奖项，为艺术团与后续初升高艺术特长生提前攒实力（严禁密考/包过/直接加分）。",
+        "titles": [
+            "{y}年重庆没三对口必看！艺术比武备赛全表",
+            "{y}级重庆两对口别硬赌摇号：艺术赛道看清",
+            "给{y}年无三对口重庆家长：艺体比武路线表",
+        ],
+        "tags": ["重庆小升初", "重庆三对口", "重庆艺术特长生", "重庆才艺大赛", "重庆家长"],
+    },
+    {
+        "id": "biwu_official_vs_fake_contests",
+        "stage": "xiaoshengchu",
+        "stage_cn": "重庆小升初",
+        "focus": "art_biwu",
+        "default_role": "policy_decoder",
+        "preferred_scenes": ["cq_window_desk", "cq_library_study"],
+        "preferred_archetypes": ["school_matrix_sheet", "memo_highlight"],
+        "cn": "重庆艺术比赛含金量对照表：教委官方艺术展演/才艺大赛 vs 商业收费野鸡赛一眼分清",
+        "angle": "帮重庆全门类艺术生家长（美术书法/声乐/器乐/舞蹈/朗诵）避开纯商业收费展演，学会核对市/区教委红头文件、往年高中艺术特长生简章认可的区市级三等奖以上赛事标准，不花冤枉钱。",
+        "titles": [
+            "{y}年重庆艺术比赛清单！别白花钱报野鸡赛",
+            "{y}级重庆艺术比武必存！哪类证书升学真认",
+            "给{y}年重庆艺术生家长：赛事含金量对照表",
+        ],
+        "tags": ["重庆中小学生才艺大赛", "重庆艺术展演", "重庆艺术特长生", "重庆小升初", "重庆家长"],
+    },
+    {
+        "id": "biwu_hobby_vs_competition_training",
+        "stage": "chushenggao",
+        "stage_cn": "重庆初升高",
+        "focus": "art_biwu",
+        "default_role": "school_analyst",
+        "preferred_scenes": ["cq_library_study", "cq_window_desk"],
+        "preferred_archetypes": ["memo_highlight", "red_frame_table"],
+        "cn": "为什么学了三年艺术还是陪跑？兴趣班练法 vs 艺术比武冲奖系统备赛 4 大核心差距",
+        "angle": "从专业备赛训练切入（严禁包过/保拿奖承诺！）：拆解普通大班兴趣培养与针对教委艺术比武/特长生测试系统训练的4大差距——评分标准对齐、曲目/题材扬长避短、高频细节纠偏、限时全真模拟抗压。",
+        "titles": [
+            "{y}年重庆艺术比武：兴趣班vs冲奖训练",
+            "{y}级重庆才艺大赛为什么总陪跑？差这4步",
+            "给{y}年冲艺术奖的重庆家长：备赛训练清单",
+        ],
+        "tags": ["重庆中小学生才艺大赛", "重庆艺术特长生", "重庆美术特长生", "重庆升学规划", "重庆家长"],
+    },
+    {
+        "id": "biwu_five_tracks_comparison",
+        "stage": "xiaoshengchu",
+        "stage_cn": "重庆小升初",
+        "focus": "art_biwu",
+        "default_role": "school_analyst",
+        "preferred_scenes": ["cq_campus_trees", "cq_library_study"],
+        "preferred_archetypes": ["school_matrix_sheet", "red_frame_table"],
+        "cn": "美术书法、声乐、器乐、舞蹈、朗诵——27年重庆艺术比武5大门类备赛周期与考情对照表",
+        "angle": "全门类横向对比！把5大门类在重庆教委艺术活动月、才艺大赛及重点校特长生测试中的考核重点、日常训练时间投入与常见踩坑点做成清晰表格，帮助家长按娃天赋选准方向。",
+        "titles": [
+            "{y}年重庆艺术比武5大门类对照表！怎么选",
+            "{y}级重庆艺体比武必看：画画乐器舞蹈对比",
+            "给{y}年重庆家长：5类艺术特长备赛全景表",
+        ],
+        "tags": ["重庆艺术特长生", "重庆艺体特长生", "重庆小升初", "重庆初升高", "重庆家长"],
+    },
+    {
+        "id": "biwu_annual_calendar_27",
+        "stage": "chushenggao",
+        "stage_cn": "重庆初升高",
+        "focus": "art_biwu",
+        "default_role": "policy_decoder",
+        "preferred_scenes": ["cq_window_desk", "cq_campus_trees"],
+        "preferred_archetypes": ["school_matrix_sheet", "memo_highlight"],
+        "cn": "27级重庆艺术比武与官方赛事全年备赛日历：从选目打磨到艺术活动月与春季特长测试",
+        "angle": "按月份梳理重庆教委艺术活动月（常在10-11月集中展演）、才艺大赛跨年度初复决选、以及每年3-5月各重点校特长生简章与专业测试的备赛倒排节点（注明具体日期以当年官宣为准）。",
+        "titles": [
+            "{y}年重庆艺术比武全年日历！别错过报名窗",
+            "{y}级重庆才艺大赛与艺展时间表，赶紧存好",
+            "给{y}年重庆艺术生：全年冲奖备赛节点清单",
+        ],
+        "tags": ["重庆艺术展演", "重庆中小学生才艺大赛", "重庆艺术特长生", "{y}年重庆中考", "重庆家长"],
+    },
+    {
+        "id": "biwu_grade_vs_award_truth",
+        "stage": "xiaoshengchu",
+        "stage_cn": "重庆小升初",
+        "focus": "art_biwu",
+        "default_role": "senior_parent",
+        "preferred_scenes": ["cq_library_study", "cq_window_desk"],
+        "preferred_archetypes": ["memo_highlight", "red_frame_table"],
+        "cn": "钢琴十级、美术九级升学到底认不认？重庆艺术特长生「社会考级 vs 官方比赛获奖」真相表",
+        "angle": "打破家长盲目刷考级的误区：讲清社会考级侧重阶段基本功，而重庆重点校艺术团/高中艺术特长生简章普遍更看重教委主办赛事三等奖及以上获奖经历+现场专业测试过硬实操。",
+        "titles": [
+            "{y}年重庆考级十级升学认吗？比武证书真相",
+            "{y}级重庆艺术特长必看！考级vs官方奖状",
+            "给{y}年重庆家长提个醒：别只盯着考级证书",
+        ],
+        "tags": ["重庆艺术特长生", "重庆小升初", "重庆才艺大赛", "考级证书", "重庆家长"],
+    },
+    {
+        "id": "biwu_no_extra_points_truth",
+        "stage": "chushenggao",
+        "stage_cn": "重庆初升高",
+        "focus": "art_biwu",
+        "default_role": "policy_decoder",
+        "preferred_scenes": ["cq_window_desk", "cq_campus_trees"],
+        "preferred_archetypes": ["red_frame_table", "memo_highlight"],
+        "cn": "27年重庆根本没有「直接加分」的艺术赛！真正能帮娃拓宽升学路的2张硬核门票",
+        "angle": "直击搜“重庆艺术加分”的家长：先清晰科普重庆早已取消总分直接加分（避免被不良宣传误导），再拆解真正起作用的2张硬门票——①教委官方赛事获奖拿报考资格；②系统专业训练过高中艺术特长生提前批专业测试，享单独文化控制线机会。",
+        "titles": [
+            "{y}年重庆没有艺术加分！真门票看这2张",
+            "{y}级重庆艺术比武能加分吗？政策真相全表",
+            "给{y}年问艺术加分的家长：2张硬核门票",
+        ],
+        "tags": ["重庆艺术特长生", "重庆中考", "重庆初升高", "重庆艺体特长生", "重庆家长"],
+    },
+    {
+        "id": "biwu_primary_to_junior_prep",
+        "stage": "xiaoshengchu",
+        "stage_cn": "重庆小升初",
+        "focus": "art_biwu",
+        "default_role": "senior_parent",
+        "preferred_scenes": ["cq_campus_trees", "cq_library_study"],
+        "preferred_archetypes": ["memo_highlight", "school_matrix_sheet"],
+        "cn": "没三对口的重庆小学家长（3-6年级）：想走艺术比武备赛路线，各年级重点清单",
+        "angle": "分3-4年级（定主项+规范童子功）、5年级（对接区/市教委官方赛事攒获奖经历与舞台/画面经验）、6年级（稳住文化课+匹配校园艺术团与初中长线衔接）给出可落地对照表。",
+        "titles": [
+            "{y}年重庆无三对口：3-6年级比武清单",
+            "{y}级重庆小学走艺术比武，各年级怎么练？",
+            "给{y}年没三对口的小学家长：艺术备赛指南",
+        ],
+        "tags": ["重庆小升初", "重庆三对口", "重庆艺术特长生", "重庆小学家长", "重庆家长"],
+    },
 ]
 
 # ==============================================================================
@@ -806,8 +943,9 @@ DEFAMATION_BANNED = [
 ]
 
 ILLEGAL_ADMISSION_BANNED = [
-    "内部指标", "保进", "保录", "包公办", "包区重点", "包市直属", "包录", "密考包过",
-    "走关系进", "花钱买学位", "花钱进", "暗箱操作", "内部名额保",
+    "内部指标", "保进", "保录", "包进", "包公办", "包区重点", "包市直属", "包录",
+    "密考包过", "密考", "点招", "包过", "保过", "包拿奖", "保拿奖", "保证获奖", "100%获奖",
+    "买奖", "走关系进", "花钱买学位", "花钱进", "暗箱操作", "内部名额保",
 ]
 
 ANXIETY_MONGERING_BANNED = [
@@ -836,7 +974,7 @@ ALTRUISTIC_SIGNAL_REGEX = (
 TITLE_YEAR_ANCHOR_REGEX = r"(?:202[6-9]|2[6-9]\s*[年级届])"
 
 TITLE_HOOK_SIGNAL_REGEX = (
-    r"[？?！!]|必看|必做|必查|一定要看|不看后悔|不看真后悔|后悔|信息差|血泪|建议|教训|大实话|实话|早知道|根本没有|不存在|别迷信|别再信|闭眼|万能|通吃|白捡|稳赢|真相|醒醒|真经历|来得及|有用吗|vs|VS|还是|别只|别踩|别盲|别等|别串|别乱|别忽略|先算|先核|先看|先查|先备|真管用|时间线|时间表|怎么|值不值|签不签|稳不稳|看懂|看清|看透|存好|防骗|避坑|提个醒|出路|\d+[招步点项条个件事笔问句层档]"
+    r"[？?！!]|必看|必做|必查|一定要看|不看后悔|不看真后悔|后悔|信息差|血泪|建议|教训|大实话|实话|早知道|根本没有|不存在|别迷信|别再信|闭眼|万能|通吃|白捡|稳赢|真相|醒醒|真经历|来得及|有用吗|对照表|路线表|全景表|全表|清单|指南|日历|白名单|vs|VS|还是|别只|别踩|别盲|别等|别串|别乱|别忽略|先算|先核|先看|先查|先备|真管用|时间线|时间表|怎么|值不值|签不签|稳不稳|看懂|看清|看透|存好|防骗|避坑|提个醒|出路|\d+[招步点项条个件事笔问句层档张类]"
 )
 
 URL_OR_MD_LINK_REGEX = r"https?://|utm_source=|\]\(https?://"
@@ -864,6 +1002,11 @@ COMMENT_HOOK_POOL: list[dict[str, str]] = [
     {"id": "cmt_art_worth_debate", "stage": "chushenggao", "focus": "art_specialty", "text": "重庆家长说句实在话：你们觉得中考走美术特长生是多条好出路，还是名额太少不如死磕文化课？一起聊聊真实想法。"},
     {"id": "cmt_art_school_target", "stage": "chushenggao", "focus": "art_specialty", "text": "正在了解重庆艺术特长生的家长，你们家目前在看哪几所学校、孩子画到素描/速写哪个阶段了？互相交流下实况。"},
     {"id": "cmt_art_xsc_start", "stage": "xiaoshengchu", "focus": "art_specialty", "text": "家里娃有画画兴趣的重庆家长，你们打算小升初就冲艺体特长，还是留到初升高再发力？说说所在区一起参考。"},
+    {"id": "cmt_biwu_grade_track", "stage": "general", "focus": "art_biwu", "text": "你家娃现在在重庆哪个区读几年级、在学哪项艺术（美术/书法/器乐/声乐/舞蹈/朗诵）？准备冲今年哪场官方赛事？欢迎聊聊互相参考。"},
+    {"id": "cmt_biwu_no_sanduikou", "stage": "xiaoshengchu", "focus": "art_biwu", "text": "没有三对口的重庆家长，你们目前打算拼摇号，还是已经在给娃提前准备艺术比武和官方比赛了？说说年级和所在区一起通通气。"},
+    {"id": "cmt_biwu_training_gap", "stage": "general", "focus": "art_biwu", "text": "正在准备重庆中小学生才艺大赛或艺术展演的家长，孩子目前卡在选曲选题、基本功还是临场发挥？欢迎聊聊大家一起避坑。"},
+    {"id": "cmt_biwu_grade_vs_award", "stage": "general", "focus": "art_biwu", "text": "你们家娃目前拿的是社会考级证还是区/市级艺术比赛奖？觉得针对性备赛训练和普通兴趣班差距大吗？欢迎交流真实体验。"},
+    {"id": "cmt_biwu_time_balance", "stage": "chushenggao", "focus": "art_biwu", "text": "27级想给孩子多留一条艺术特长路子的重庆家庭，最纠结的是选哪个门类，还是担心练专业挤占文化课？聊聊看法一起理思路。"},
     {"id": "cmt_csg_dorm_or_day", "stage": "chushenggao", "text": "初升高选高中，你们家会优先挑住校管得严的学校，还是走读能睡够的近距离学校？聊聊看法。"},
     {"id": "cmt_gen_biggest_confusion", "stage": "general", "text": "27级重庆升学这一步，你们家眼下最拿不准的是哪一环？说说学段和所在区，大家互相通通气。"},
     {"id": "cmt_gen_info_gap", "stage": "general", "text": "走过或者正在看重庆升学的家长，你觉得最容易被忽略的细节是什么？欢迎一起补充提醒后来人。"},
@@ -967,10 +1110,10 @@ def cmd_suggest(args: argparse.Namespace) -> None:
     else:
         pool = list(TOPIC_POOL)
         req_focus = getattr(args, "focus", "") or ""
-        if req_focus == "art_specialty":
-            art_pool = [t for t in pool if t.get("focus") == "art_specialty"]
-            if art_pool:
-                pool = art_pool
+        if req_focus in ("art_biwu", "art_specialty"):
+            focus_pool = [t for t in pool if t.get("focus") == req_focus]
+            if focus_pool:
+                pool = focus_pool
         if args.stage:
             if args.stage not in ("xiaoshengchu", "chushenggao"):
                 raise SystemExit("Valid --stage values: xiaoshengchu | chushenggao")
@@ -1028,10 +1171,12 @@ def cmd_suggest(args: argparse.Namespace) -> None:
     target_slides = int(arch_spec["slides_count"])
 
     # Pick native compliant comment-driving closing question
-    if topic_item.get("focus") == "art_specialty":
+    if topic_item.get("focus") == "art_biwu":
+        cmt_pool = [c for c in COMMENT_HOOK_POOL if c.get("focus") == "art_biwu"]
+    elif topic_item.get("focus") == "art_specialty":
         cmt_pool = [c for c in COMMENT_HOOK_POOL if c.get("focus") == "art_specialty"]
     else:
-        cmt_pool = [c for c in COMMENT_HOOK_POOL if c["stage"] in (topic_item["stage"], "general")]
+        cmt_pool = [c for c in COMMENT_HOOK_POOL if c["stage"] in (topic_item["stage"], "general") and not c.get("focus")]
     chosen_cmt_id = pick_fresh([c["id"] for c in cmt_pool], [x.get("comment_hook_id", "") for x in recent[-5:]])
     comment_hook = next(c for c in cmt_pool if c["id"] == chosen_cmt_id)
 
@@ -1251,7 +1396,7 @@ def cmd_audit(args: argparse.Namespace) -> None:
 
     report = {
         "passed": len(errors) == 0,
-        "branch": "xhs-v2.0",
+        "branch": "xhs-v3.0",
         "text_only": text_only,
         "title_len": len(title),
         "title_has_year_anchor": bool(re.search(TITLE_YEAR_ANCHOR_REGEX, title)),
@@ -1276,7 +1421,7 @@ def cmd_record(args: argparse.Namespace) -> None:
     HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
     entry = {
         "timestamp": datetime.now().isoformat(timespec="seconds"),
-        "branch": "xhs-v2.0",
+        "branch": "xhs-v3.0",
         "stage": args.stage,
         "role": args.role,
         "topic_id": args.topic_id,
@@ -1311,7 +1456,7 @@ def main() -> None:
 
     p_sug = sub.add_parser("suggest", help="Randomly draw stage + role + topic + writing format + viral title hook + v2.0 cover archetype + comment hook")
     p_sug.add_argument("--stage", default="", help="xiaoshengchu | chushenggao")
-    p_sug.add_argument("--focus", default="", choices=["", "all", "art_specialty"], help="Optional vertical track focus (art_specialty for 重庆艺术/美术特长生)")
+    p_sug.add_argument("--focus", default="art_biwu", choices=["", "all", "art_biwu", "art_specialty"], help="Vertical track focus (v3.0 default: art_biwu 重庆无三对口/摇号->艺术比武与官方赛事备赛)")
     p_sug.add_argument("--role", default="", help="policy_decoder | school_analyst | senior_parent")
     p_sug.add_argument("--topic", default="", help="Optional specific topic_id")
     p_sug.add_argument("--cover-archetype", default="", help="school_matrix_sheet | photo_stroke_story | contrarian_note_card | red_frame_table | warm_gradient_hook | memo_highlight | quote_question_card | editorial_dark_split")
