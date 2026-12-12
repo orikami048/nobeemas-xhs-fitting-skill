@@ -1,11 +1,11 @@
-schema_version: "2.0"
-document_purpose: "Machine-readable quickstart manifest for the Chongqing Xiaoshengchu & Chushenggao high-CTR multi-slide Xiaohongshu skill (`xhs` branch v2.0)."
-updated_at: "2026-12-11"
+schema_version: "2.2"
+document_purpose: "Machine-readable quickstart manifest for the Chongqing Art Specialty & School-Selection high-CTR multi-slide Xiaohongshu skill (`xhs` branch v2.2)."
+updated_at: "2026-12-12"
 
 repository:
   github_url: "https://github.com/orikami048/nobeemas-xhs-fitting-skill"
   branch: "xhs"
-  version: "v2.0"
+  version: "v2.2"
   local_repo_path: "C:/Users/kami/.gemini/antigravity/scratch/nobeemas-xhs-fitting-skill"
   mounted_as_global_skill: false
   role: "High-CTR altruistic multi-slide infographic & viral big-text Xiaohongshu skill for Chongqing 小升初 & 初升高 (lives on GitHub `xhs` branch only, NOT mounted as a local global skill)."
@@ -22,6 +22,21 @@ content_mode:
   location: "重庆（本地垂直升学干货，聚焦重庆主城及联招区县政策与选校逻辑）"
 
 five_high_ctr_cover_archetypes_v2_0:
+  - id: "school_matrix_sheet"
+    resolution: "1080x1440"
+    slides: 4
+    palettes: ["sheet_crimson"]
+    benchmark: "280赞283藏《重庆市艺术特长生初升高招生情况汇总》白底纯干货院校大表（零海报感）"
+  - id: "photo_stroke_story"
+    resolution: "1080x1440"
+    slides: 3
+    palettes: ["candid_stroke"]
+    benchmark: "78赞339评《普娃美术上岸珠珠校》真实实景+粗描边白黄大字过来人经历"
+  - id: "contrarian_note_card"
+    resolution: "1200x1600"
+    slides: 3
+    palettes: ["pure_white_blue", "warm_paper_amber"]
+    benchmark: "42评《重庆学美术中考没用啊》+「重庆根本没有…」纯白纸荧光笔反常识大字报"
   - id: "red_frame_table"
     resolution: "1080x1440"
     slides: 4

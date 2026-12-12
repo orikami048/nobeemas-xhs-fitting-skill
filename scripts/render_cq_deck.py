@@ -31,6 +31,9 @@ sys.path.insert(0, str(SKILL_ROOT / "scripts"))
 import cq_edu_planner as planner  # noqa: E402
 
 ARCHETYPES = (
+    "school_matrix_sheet",
+    "photo_stroke_story",
+    "contrarian_note_card",
     "red_frame_table",
     "warm_gradient_hook",
     "memo_highlight",
@@ -1025,7 +1028,317 @@ def _render_cover_editorial_dark_split(
     return W, H, _base_html(W, H, css, body)
 
 
+def _render_cover_school_matrix_sheet(deck: dict[str, Any], total_slides: int) -> tuple[int, int, str]:
+    """Benchmarked on 280L/283C Chongqing Art Specialty school summary sheets — zero ad feel, pure utility."""
+    W, H = 1080, 1440
+    headline = str(deck.get("cover_headline") or "重庆市艺术特长生\n27级初升高报考汇总").strip()
+    pill = str(deck.get("cover_pill") or "市直属 + 区重点 · 往年公开简章口径整理").strip()
+    hl_words = deck.get("highlight_words") or ["艺术特长生", "美术特长生"]
+    tbl = deck.get("cover_table") or {}
+    headers = tbl.get("headers") or ["区域/层级", "参考学校", "往年测试科目", "文化参考口径"]
+    rows = (tbl.get("rows") or [])[:9]
+    footer = str(deck.get("cover_footer") or "注：依据往年各校公开简章整理，27级具体名额、科目与文化要求以当年市教委及各校官方简章为准。").strip()
+
+    lines = [ln.strip() for ln in headline.splitlines() if ln.strip()]
+    hl_html = "<br/>".join(apply_highlights(ln, hl_words, "red-box") for ln in lines)
+
+    th_html = "<thead><tr>" + "".join(f"<th>{esc(h)}</th>" for h in headers) + "</tr></thead>"
+    tr_html = []
+    for r in rows:
+        if not isinstance(r, list):
+            continue
+        tds = []
+        for idx, c in enumerate(r):
+            cls = ' class="c0"' if idx == 0 else (' class="c1"' if idx == 1 else "")
+            tds.append(f"<td{cls}>{esc(c)}</td>")
+        tr_html.append(f"<tr>{''.join(tds)}</tr>")
+
+    row_count = max(1, len(tr_html))
+    cell_font = 25 if row_count >= 8 else (27 if row_count >= 6 else 29)
+    cell_pad = 18 if row_count >= 8 else (24 if row_count >= 6 else 28)
+    swipe_tip = f"共 {total_slides} 页明细 · 左滑看分段策略 →" if total_slides > 1 else ""
+
+    css = f"""
+      .page {{
+        background: #FFFFFF;
+        padding: 46px 42px 34px 42px;
+        justify-content: space-between;
+      }}
+      .top-title {{ text-align: center; }}
+      .headline {{
+        font-size: 70px;
+        font-weight: 900;
+        color: #111111;
+        line-height: 1.28;
+        letter-spacing: -0.5px;
+      }}
+      .headline mark.red-box {{
+        background: #C81E1E;
+        color: #FFFFFF;
+        padding: 2px 18px;
+        border-radius: 10px;
+        margin: 0 4px;
+      }}
+      .sub-strip {{
+        margin-top: 18px;
+        display: inline-block;
+        background: #B91C1C;
+        color: #FFFFFF;
+        font-size: 28px;
+        font-weight: 800;
+        padding: 8px 32px;
+        border-radius: 8px;
+      }}
+      .sheet-wrap {{
+        margin-top: 24px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }}
+      table {{
+        width: 100%;
+        border-collapse: collapse;
+        border: 2.5px solid #27272A;
+      }}
+      thead th {{
+        background: #FDE8E8;
+        color: #991B1B;
+        font-size: 24px;
+        font-weight: 900;
+        padding: 15px 10px;
+        border: 1.5px solid #52525B;
+        text-align: center;
+      }}
+      tbody tr:nth-child(even) {{ background: #FAFAFA; }}
+      tbody td {{
+        font-size: {cell_font}px;
+        font-weight: 600;
+        color: #18181B;
+        padding: {cell_pad}px 10px;
+        border: 1.5px solid #71717A;
+        line-height: 1.32;
+        text-align: center;
+      }}
+      tbody td.c0 {{
+        background: #FFF5F5;
+        color: #991B1B;
+        font-weight: 900;
+        white-space: nowrap;
+      }}
+      tbody td.c1 {{ font-weight: 900; color: #111827; }}
+      .foot-bar {{
+        margin-top: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 14px;
+      }}
+      .footnote {{
+        font-size: 20px;
+        color: #6B7280;
+        font-weight: 500;
+        line-height: 1.4;
+        flex: 1;
+      }}
+      .swipe {{
+        background: #18181B;
+        color: #FFFFFF;
+        font-size: 22px;
+        font-weight: 800;
+        padding: 9px 20px;
+        border-radius: 8px;
+        white-space: nowrap;
+      }}
+    """
+    body = f"""
+      <div class="top-title">
+        <div class="headline">{hl_html}</div>
+        <div class="sub-strip">{esc(pill)}</div>
+      </div>
+      <div class="sheet-wrap">
+        <table>{th_html}<tbody>{''.join(tr_html)}</tbody></table>
+      </div>
+      <div class="foot-bar">
+        <div class="footnote">*{esc(footer)}</div>
+        {f'<div class="swipe">{esc(swipe_tip)}</div>' if swipe_tip else ''}
+      </div>
+    """
+    return W, H, _base_html(W, H, css, body)
+
+
+def _render_cover_photo_stroke_story(
+    deck: dict[str, Any], total_slides: int, backdrop_path: Path | None
+) -> tuple[int, int, str]:
+    """Benchmarked on 78L/92C/339cmt real-parent story cover — candid Chongqing photo + heavy-outlined native app text."""
+    W, H = 1080, 1440
+    headline = str(deck.get("cover_headline") or "文化分500出头\n走重庆美术特长生\n到底值不值？").strip()
+    subline = str(deck.get("cover_subline") or "").strip()
+    hl_words = deck.get("highlight_words") or []
+    lines = [ln.strip() for ln in headline.splitlines() if ln.strip()]
+    max_ln = max((len(x) for x in lines), default=8)
+    hl_size = 106 if max_ln <= 8 else (92 if max_ln <= 11 else 80)
+
+    rendered_lines = []
+    for i, ln in enumerate(lines):
+        # Alternate crisp white and warm yellow like native Xiaohongshu story covers
+        cls = "ln-yellow" if (i == 1 or any(w in ln for w in hl_words)) else "ln-white"
+        rendered_lines.append(f'<div class="stroke-line {cls}">{esc(ln)}</div>')
+
+    bg_style = (
+        f"background-image: url('{image_to_data_uri(backdrop_path)}'); background-size: cover; background-position: center;"
+        if backdrop_path and backdrop_path.exists()
+        else "background: linear-gradient(160deg, #4B6B8A 0%, #7FA1BC 50%, #3E5469 100%);"
+    )
+    swipe_tip = f"过来人实话 · 左滑看 {total_slides} 图 →" if total_slides > 1 else ""
+    css = f"""
+      .page {{
+        {bg_style}
+        justify-content: center;
+        align-items: center;
+        padding: 72px 54px;
+      }}
+      .scrim {{
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 48%, rgba(12,16,22,0.34) 0%, rgba(12,16,22,0.52) 100%);
+      }}
+      .center-stack {{
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+      }}
+      .stroke-line {{
+        font-size: {hl_size}px;
+        font-weight: 900;
+        line-height: 1.24;
+        letter-spacing: 1px;
+        -webkit-text-stroke: 12px #141416;
+        paint-order: stroke fill;
+        text-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+      }}
+      .ln-white {{ color: #FFFFFF; }}
+      .ln-yellow {{ color: #FFE866; }}
+      .sub-pill {{
+        margin-top: 24px;
+        background: rgba(20, 20, 22, 0.76);
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        color: #F9FAFB;
+        font-size: 34px;
+        font-weight: 800;
+        padding: 14px 34px;
+        border-radius: 999px;
+        max-width: 920px;
+      }}
+      .bottom-cue {{
+        position: absolute;
+        bottom: 44px;
+        right: 48px;
+        z-index: 2;
+        background: rgba(20, 20, 22, 0.72);
+        color: #FFFFFF;
+        font-size: 26px;
+        font-weight: 700;
+        padding: 10px 24px;
+        border-radius: 999px;
+      }}
+    """
+    body = f"""
+      <div class="scrim"></div>
+      <div class="center-stack">
+        {''.join(rendered_lines)}
+        {f'<div class="sub-pill">{esc(subline)}</div>' if subline else ''}
+      </div>
+      {f'<div class="bottom-cue">{esc(swipe_tip)}</div>' if swipe_tip else ''}
+    """
+    return W, H, _base_html(W, H, css, body)
+
+
+def _render_cover_contrarian_note(deck: dict[str, Any], total_slides: int) -> tuple[int, int, str]:
+    """Benchmarked on native zero-ad-feel white/paper big-text cards with sky-blue/amber marker strokes (42-339 cmts)."""
+    W, H = 1200, 1600
+    variant = str(deck.get("palette") or "pure_white_blue").strip()
+    headline = str(deck.get("cover_headline") or "说句大实话：\n重庆根本没有\n「轻松上岸」的美术特长生").strip()
+    subline = str(deck.get("cover_subline") or "").strip()
+    hl_words = deck.get("highlight_words") or ["根本没有"]
+
+    lines = [ln.strip() for ln in headline.splitlines() if ln.strip()]
+    max_ln = max((len(x) for x in lines), default=10)
+    hl_size = 96 if max_ln <= 8 else (84 if max_ln <= 10 else (72 if max_ln <= 12 else 64))
+    hl_html = "<br/>".join(apply_highlights(ln, hl_words, "stroke") for ln in lines)
+
+    if variant == "warm_paper_amber":
+        bg, mark_c, ink, sub_c = "#FCFAF4", "#FDE047", "#1C1917", "#57534E"
+    else:
+        bg, mark_c, ink, sub_c = "#FFFFFF", "#BAE6FD", "#111827", "#6B7280"
+
+    swipe_tip = f"左滑看真实拆解（共{total_slides}图） →" if total_slides > 1 else ""
+    css = f"""
+      .page {{
+        background: {bg};
+        padding: 110px 76px 86px 76px;
+        justify-content: space-between;
+      }}
+      .top-spacer {{ height: 24px; }}
+      .hero {{
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }}
+      .headline {{
+        font-size: {hl_size}px;
+        font-weight: 900;
+        color: {ink};
+        line-height: 1.48;
+        letter-spacing: -0.5px;
+      }}
+      .headline mark.stroke {{
+        background: linear-gradient(180deg, transparent 42%, {mark_c} 42%, {mark_c} 94%, transparent 94%);
+        color: {ink};
+        padding: 0 6px;
+        border-radius: 6px;
+      }}
+      .subline {{
+        margin-top: 52px;
+        font-size: 40px;
+        font-weight: 700;
+        color: {sub_c};
+        line-height: 1.56;
+      }}
+      .foot {{
+        display: flex;
+        justify-content: flex-end;
+        font-size: 28px;
+        font-weight: 700;
+        color: #9CA3AF;
+      }}
+    """
+    body = f"""
+      <div class="top-spacer"></div>
+      <div class="hero">
+        <div class="headline">{hl_html}</div>
+        {f'<div class="subline">{esc(subline)}</div>' if subline else ''}
+      </div>
+      <div class="foot">{esc(swipe_tip)}</div>
+    """
+    return W, H, _base_html(W, H, css, body)
+
+
 def _theme_tokens(archetype: str, palette: str = "") -> dict[str, str]:
+    if archetype == "school_matrix_sheet":
+        return {"bg": "#FFFFFF", "border": "#B91C1C", "accent": "#B91C1C", "soft": "#FFF5F5", "soft_border": "#FECACA", "ink": "#111827"}
+    if archetype == "photo_stroke_story":
+        return {"bg": "#FBFBF9", "border": "#1F2937", "accent": "#1F2937", "soft": "#F3F4F6", "soft_border": "#D1D5DB", "ink": "#111827"}
+    if archetype == "contrarian_note_card":
+        if palette == "warm_paper_amber":
+            return {"bg": "#FCFAF4", "border": "#D97706", "accent": "#B45309", "soft": "#FEF3C7", "soft_border": "#FDE68A", "ink": "#1C1917"}
+        return {"bg": "#FFFFFF", "border": "#0284C7", "accent": "#0369A1", "soft": "#F0F9FF", "soft_border": "#BAE6FD", "ink": "#111827"}
     if archetype == "red_frame_table":
         return {"bg": "#FFFFFF", "border": "#D92D20", "accent": "#D92D20", "soft": "#FFF5F5", "soft_border": "#F7C7C1", "ink": "#18181B"}
     if archetype == "warm_gradient_hook":
@@ -1052,7 +1365,7 @@ def _render_inner_slide(
     page_num: int,
     total_slides: int,
 ) -> tuple[int, int, str]:
-    W, H = (1200, 1600) if archetype == "quote_question_card" else (1080, 1440)
+    W, H = (1200, 1600) if archetype in ("quote_question_card", "contrarian_note_card") else (1080, 1440)
     t = _theme_tokens(archetype, palette)
     layout = str(slide.get("layout") or "checklist").strip()
     kicker = str(slide.get("kicker") or f"第 {page_num} 页 · 关键拆解").strip()
@@ -1316,7 +1629,13 @@ def render_deck(
 
     # Build HTML pages
     pages: list[tuple[int, int, str]] = []
-    if archetype == "red_frame_table":
+    if archetype == "school_matrix_sheet":
+        pages.append(_render_cover_school_matrix_sheet(deck, total_slides))
+    elif archetype == "photo_stroke_story":
+        pages.append(_render_cover_photo_stroke_story(deck, total_slides, photo_path))
+    elif archetype == "contrarian_note_card":
+        pages.append(_render_cover_contrarian_note(deck, total_slides))
+    elif archetype == "red_frame_table":
         pages.append(_render_cover_red_frame_table(deck, total_slides))
     elif archetype == "warm_gradient_hook":
         pages.append(_render_cover_warm_gradient_hook(deck, total_slides))

@@ -102,6 +102,27 @@ def render_year_titles(templates: list[str], target_year: str = DEFAULT_TARGET_Y
 # Benchmarked on 41 live Chongqing 小升初/初升高/中考 top posts
 # ==============================================================================
 COVER_ARCHETYPES: dict[str, dict[str, Any]] = {
+    "school_matrix_sheet": {
+        "cn": "白底硬核院校汇总大表封面 + 4图工具卡（1080×1440，零海报感，对标280赞283藏艺术特长生汇总帖）",
+        "slides_count": 4,
+        "resolution": "1080x1440",
+        "palettes": ["sheet_crimson"],
+        "best_for": "重庆艺术特长生招生学校汇总、各校素描/速写/色彩测试科目表、往年文化口径参考",
+    },
+    "photo_stroke_story": {
+        "cn": "真实重庆实景图 + 原生粗描边白黄大字故事封面 + 3图实话卡（1080×1440，对标78赞339评美术上岸经验帖）",
+        "slides_count": 3,
+        "resolution": "1080x1440",
+        "palettes": ["candid_stroke"],
+        "best_for": "文化500多走美术经历、普娃美术特长规划、零基础起步复盘",
+    },
+    "contrarian_note_card": {
+        "cn": "1200×1600 极简纯白/纸感粗黑字+荧光笔反常识大字报（3图，零广告感，对标42-339评真实吐槽/质疑帖）",
+        "slides_count": 3,
+        "resolution": "1200x1600",
+        "palettes": ["pure_white_blue", "warm_paper_amber"],
+        "best_for": "重庆根本没有「轻松上岸」的美术特长、走美术到底有没有用、打破误区撬动高评论",
+    },
     "red_frame_table": {
         "cn": "红框白底干货梯队/对比表封面 + 4图结构卡（1080×1440，对标百赞高收藏表格帖）",
         "slides_count": 4,
@@ -545,8 +566,10 @@ TOPIC_POOL: list[dict[str, Any]] = [
         "id": "csg_art_sports_path",
         "stage": "chushenggao",
         "stage_cn": "重庆初升高",
+        "focus": "art_specialty",
         "default_role": "school_analyst",
         "preferred_scenes": ["cq_campus_trees", "cq_library_study"],
+        "preferred_archetypes": ["contrarian_note_card", "photo_stroke_story"],
         "cn": "初升高考虑走艺体特长？提前想明白文化课底线与投入账",
         "angle": "客观打破“艺体是捷径”的误区，提醒提前了解文化课要求、训练精力消耗与后续高考艺考成本，真有兴趣再选。",
         "titles": [
@@ -554,14 +577,16 @@ TOPIC_POOL: list[dict[str, Any]] = [
             "{y}年重庆艺体特长生一定要看：打破信息差",
             "给{y}级想走艺体升学的家长提几点血泪建议",
         ],
-        "tags": ["重庆中考", "{y}级初升高", "初升高", "信息差", "重庆家长"],
+        "tags": ["重庆中考", "{y}级初升高", "重庆艺体特长生", "重庆美术特长生", "重庆家长"],
     },
     {
         "id": "csg_art_score_tiers",
         "stage": "chushenggao",
         "stage_cn": "重庆初升高",
+        "focus": "art_specialty",
         "default_role": "policy_decoder",
         "preferred_scenes": ["cq_window_desk", "cq_campus_trees"],
+        "preferred_archetypes": ["school_matrix_sheet", "photo_stroke_story"],
         "cn": "重庆初升高美术特长生各分数段思路与提前批录取规则客观拆解",
         "angle": "严禁包进/保录承诺！客观拆解400-450/500-580/600-630分段参考路径、提前批录取锁定机制与常规联招并行关系。",
         "titles": [
@@ -569,7 +594,144 @@ TOPIC_POOL: list[dict[str, Any]] = [
             "{y}年重庆美术特长生一定要看，不看后悔",
             "给{y}级重庆美术生家长提几点升学真建议",
         ],
-        "tags": ["重庆中考", "{y}级重庆初升高", "初升高", "重庆美术特长生", "信息差"],
+        "tags": ["重庆中考", "{y}级重庆初升高", "重庆美术特长生", "重庆美术艺考", "重庆家长"],
+    },
+    # --- 重庆艺术特长生 / 美术升学专精选题 (8 题, v2.2) ---
+    {
+        "id": "art_csg_schools_matrix",
+        "stage": "chushenggao",
+        "stage_cn": "重庆初升高",
+        "focus": "art_specialty",
+        "default_role": "policy_decoder",
+        "preferred_scenes": ["cq_campus_trees", "cq_window_desk"],
+        "preferred_archetypes": ["school_matrix_sheet", "red_frame_table"],
+        "cn": "重庆初升高美术特长生招生学校汇总（直属校+区重点往年测试科目与文化参考口径）",
+        "angle": "整理重庆一中、巴蜀中学、西附、一外、重庆18中、杨家坪中学、铁路中学、礼嘉中学等往年公开招美术特长生的常见专业测试科目（素描/速写/色彩）与文化门槛参考层级（明确标注依据往年公开简章，27级以当年官方公布为准），绝不编造虚假名额或包录承诺。",
+        "titles": [
+            "{y}年重庆美术特长生汇总！考什么一次看",
+            "{y}年重庆初升高艺术特长生必看：学校表",
+            "{y}级重庆初升高美术必存！各校考试科目表",
+        ],
+        "tags": ["重庆美术特长生", "重庆初升高", "重庆艺术特长生", "{y}年重庆中考", "重庆美术中考"],
+    },
+    {
+        "id": "art_contrarian_no_easy_win",
+        "stage": "chushenggao",
+        "stage_cn": "重庆初升高",
+        "focus": "art_specialty",
+        "default_role": "senior_parent",
+        "preferred_scenes": ["cq_window_desk", "cq_library_study"],
+        "preferred_archetypes": ["contrarian_note_card", "quote_question_card"],
+        "cn": "反常识大实话：重庆根本没有「轻松上岸」的美术特长生，但这3类娃真值得早看",
+        "angle": "先泼冷水戳破“画两笔就能低分进直属”的错觉（单校美术名额往往就几个到十几个、市直属往年文化门槛仍不低、素描速写需要硬功底），再理性反转讲清哪3类450-620分段娃适合把艺术特长生当多一条提前批机会，激发家长激烈讨论。",
+        "titles": [
+            "{y}年重庆根本没有「轻松上岸」的美术特长",
+            "说句实话：{y}年重庆中考走美术有用吗？",
+            "{y}级重庆美术特长生大实话：别听人乱忽悠",
+        ],
+        "tags": ["重庆美术特长生", "重庆初升高", "重庆艺术特长生", "重庆中考", "重庆家长"],
+    },
+    {
+        "id": "art_score_500_path_story",
+        "stage": "chushenggao",
+        "stage_cn": "重庆初升高",
+        "focus": "art_specialty",
+        "default_role": "senior_parent",
+        "preferred_scenes": ["cq_campus_trees", "cq_window_desk"],
+        "preferred_archetypes": ["photo_stroke_story", "contrarian_note_card"],
+        "cn": "文化分500出头的重庆初二初三娃，走美术特长生到底值不值得冲重点高中？",
+        "angle": "以过来人接地气口吻，拆解500-580分段靠纯文化冲区重/市重的压力，对比增加美术特长生提前批后的机会空间、周末+寒暑假怎么安排不拖垮文化课、以及450/550/600不同分段如何定目标校。",
+        "titles": [
+            "{y}级重庆中考500多分，走美术值不值？",
+            "给{y}级重庆初二初三家长：美术特长实话！",
+            "{y}年重庆初升高：500多分走美术真经历",
+        ],
+        "tags": ["重庆美术特长生", "重庆初升高", "重庆艺体特长生", "{y}级初升高", "重庆家长"],
+    },
+    {
+        "id": "art_xsc_vs_csg_timeline",
+        "stage": "xiaoshengchu",
+        "stage_cn": "重庆小升初",
+        "focus": "art_specialty",
+        "default_role": "policy_decoder",
+        "preferred_scenes": ["cq_campus_trees", "cq_library_study"],
+        "preferred_archetypes": ["school_matrix_sheet", "memo_highlight"],
+        "cn": "重庆小升初 & 初升高艺术特长生时间线：零基础几年级开始学来得及？",
+        "angle": "梳理重庆小升初（一中、巴蜀、八中等往年艺术特长摸底/素描速写考察特点）与初升高（3-4月简章、4-5月专业测试、6月中考提前批）的关键时间点，告诉家长四五年级和初一初二分别该做什么准备。",
+        "titles": [
+            "{y}年重庆小升初美术特长必看！时间线来了",
+            "{y}年重庆小升初艺体一定要看：打破信息差",
+            "给{y}级重庆小学家长：美术特长几岁学？",
+        ],
+        "tags": ["重庆小升初", "重庆美术特长生", "重庆艺体特长生", "{y}年重庆小升初", "重庆家长"],
+    },
+    {
+        "id": "art_exam_subjects_decode",
+        "stage": "chushenggao",
+        "stage_cn": "重庆初升高",
+        "focus": "art_specialty",
+        "default_role": "school_analyst",
+        "preferred_scenes": ["cq_library_study", "cq_window_desk"],
+        "preferred_archetypes": ["school_matrix_sheet", "memo_highlight"],
+        "cn": "重庆重点高中美术特长生考什么？素描、速写、色彩3科真实考察重点拆解",
+        "angle": "具体讲清重庆初升高美术测试常见形式：素描（8开静物/照片写生，常考2.5-3小时）、人物速写（30-60分钟动态比例）、色彩（部分直属/重点校加试），提醒千万别拿儿童画/兴趣班当特长生应试练。",
+        "titles": [
+            "{y}年重庆高中美术考什么？素描速写看清",
+            "{y}年重庆美术中考必看：3科测试怎么备",
+            "{y}级重庆初升高美术测试：别盲目乱画！",
+        ],
+        "tags": ["重庆美术特长生", "重庆美术中考", "重庆初升高", "美术特长生", "重庆家长"],
+    },
+    {
+        "id": "art_studio_pitfalls_checklist",
+        "stage": "chushenggao",
+        "stage_cn": "重庆初升高",
+        "focus": "art_specialty",
+        "default_role": "senior_parent",
+        "preferred_scenes": ["cq_window_desk", "cq_library_study"],
+        "preferred_archetypes": ["memo_highlight", "contrarian_note_card"],
+        "cn": "27级重庆找中考美术集训/画室，交钱前一定要核对的4个实操避坑点",
+        "angle": "提醒家长远离夸大宣传与违规承诺，重点核查：①往届真实带考经验（初升高美术和高考集训教法不同）；②班型师生比；③是否跟文化课作息冲突；④透明收费与退费条款。",
+        "titles": [
+            "{y}年重庆中考美术集训必看，交钱前核4点",
+            "给{y}级重庆美术生家长提几点选画室建议！",
+            "20{y}重庆美术特长集训：别踩这3个大坑",
+        ],
+        "tags": ["重庆美术特长生", "重庆美术艺考", "重庆初升高", "重庆中考", "避坑指南"],
+    },
+    {
+        "id": "art_early_batch_vs_lianzhao",
+        "stage": "chushenggao",
+        "stage_cn": "重庆初升高",
+        "focus": "art_specialty",
+        "default_role": "policy_decoder",
+        "preferred_scenes": ["cq_window_desk", "cq_campus_trees"],
+        "preferred_archetypes": ["memo_highlight", "red_frame_table"],
+        "cn": "重庆美术特长生提前批和常规联招志愿怎么配合？签确认前想清3件事",
+        "angle": "讲清美术特长生属于提前批机制：过专业测试+中考文化达标后一旦提前批录取，不再参与后续普通联招投档；没录上仍可正常走常规联招，教家长算清“保底校 vs 冲刺校”的配合策略。",
+        "titles": [
+            "{y}年重庆美术提前批和联招冲突吗？说清楚",
+            "{y}年重庆艺术特长生必看！提前批锁定规则",
+            "{y}级重庆初升高美术：签提前批前想清3点",
+        ],
+        "tags": ["重庆美术特长生", "重庆联招", "重庆中考志愿", "重庆初升高", "重庆家长"],
+    },
+    {
+        "id": "art_zero_base_worth_it",
+        "stage": "chushenggao",
+        "stage_cn": "重庆初升高",
+        "focus": "art_specialty",
+        "default_role": "senior_parent",
+        "preferred_scenes": ["cq_campus_trees", "cq_library_study"],
+        "preferred_archetypes": ["photo_stroke_story", "contrarian_note_card"],
+        "cn": "零基础初二才学画画，27年重庆中考走美术特长生还来得及吗？",
+        "angle": "实话实说：初二起步到初三下学期4-5月测试约有一年半窗口，对区重点或部分公办普高专业线通过系统素描速写训练有机会，但对头部直属校竞争极激烈；给出3条自测标准帮家长判断是否起步。",
+        "titles": [
+            "{y}级初二零基础学画画，中考来得及吗？",
+            "{y}年重庆零基础走美术必看：不看真后悔！",
+            "{y}年重庆初升高美术：零基础先核这3件事",
+        ],
+        "tags": ["重庆美术特长生", "初二家长", "重庆初升高", "重庆美术中考", "重庆家长"],
     },
     {
         "id": "csg_parent_calm_support",
@@ -674,7 +836,7 @@ ALTRUISTIC_SIGNAL_REGEX = (
 TITLE_YEAR_ANCHOR_REGEX = r"(?:202[6-9]|2[6-9]\s*[年级届])"
 
 TITLE_HOOK_SIGNAL_REGEX = (
-    r"[？?！!]|必看|必做|必查|一定要看|不看后悔|不看真后悔|后悔|信息差|血泪|建议|教训|大实话|早知道|根本没有|不存在|别迷信|别再信|闭眼|万能|通吃|白捡|稳赢|真相|醒醒|vs|VS|还是|别只|别踩|别盲|别等|别串|别乱|别忽略|先算|先核|先看|先查|先备|真管用|时间线|时间表|怎么|值不值|签不签|稳不稳|看懂|看清|看透|存好|防骗|避坑|提个醒|出路|\d+[招步点项条个件事笔问句层档]"
+    r"[？?！!]|必看|必做|必查|一定要看|不看后悔|不看真后悔|后悔|信息差|血泪|建议|教训|大实话|实话|早知道|根本没有|不存在|别迷信|别再信|闭眼|万能|通吃|白捡|稳赢|真相|醒醒|真经历|来得及|有用吗|vs|VS|还是|别只|别踩|别盲|别等|别串|别乱|别忽略|先算|先核|先看|先查|先备|真管用|时间线|时间表|怎么|值不值|签不签|稳不稳|看懂|看清|看透|存好|防骗|避坑|提个醒|出路|\d+[招步点项条个件事笔问句层档]"
 )
 
 URL_OR_MD_LINK_REGEX = r"https?://|utm_source=|\]\(https?://"
@@ -698,7 +860,10 @@ COMMENT_HOOK_POOL: list[dict[str, str]] = [
     {"id": "cmt_xsc_budget_reality", "stage": "xiaoshengchu", "text": "算完初中三年总账之后，你们家更倾向公办走读还是民办住校？说说所在区，大家互通下实况。"},
     {"id": "cmt_csg_tier_position", "stage": "chushenggao", "text": "你们家娃目前在重庆哪个区、模考大概什么位次？眼下更看重直属普班还是区重点好班？欢迎聊聊思路。"},
     {"id": "cmt_csg_zhibiao_dilemma", "stage": "chushenggao", "text": "手握指标到校机会的重庆初三家长，你们更倾向稳签落袋，还是放手冲一冲联招？一起说说想法。"},
-    {"id": "cmt_csg_art_path_fit", "stage": "chushenggao", "text": "27级考虑美术或艺体特长生通道的重庆家庭，孩子目前文化课大概在哪个分段？欢迎聊聊备考节奏。"},
+    {"id": "cmt_csg_art_path_fit", "stage": "chushenggao", "focus": "art_specialty", "text": "27级考虑美术或艺体特长生通道的重庆家庭，孩子目前几年级、文化课大概在哪个分段？欢迎聊聊目标校思路。"},
+    {"id": "cmt_art_worth_debate", "stage": "chushenggao", "focus": "art_specialty", "text": "重庆家长说句实在话：你们觉得中考走美术特长生是多条好出路，还是名额太少不如死磕文化课？一起聊聊真实想法。"},
+    {"id": "cmt_art_school_target", "stage": "chushenggao", "focus": "art_specialty", "text": "正在了解重庆艺术特长生的家长，你们家目前在看哪几所学校、孩子画到素描/速写哪个阶段了？互相交流下实况。"},
+    {"id": "cmt_art_xsc_start", "stage": "xiaoshengchu", "focus": "art_specialty", "text": "家里娃有画画兴趣的重庆家长，你们打算小升初就冲艺体特长，还是留到初升高再发力？说说所在区一起参考。"},
     {"id": "cmt_csg_dorm_or_day", "stage": "chushenggao", "text": "初升高选高中，你们家会优先挑住校管得严的学校，还是走读能睡够的近距离学校？聊聊看法。"},
     {"id": "cmt_gen_biggest_confusion", "stage": "general", "text": "27级重庆升学这一步，你们家眼下最拿不准的是哪一环？说说学段和所在区，大家互相通通气。"},
     {"id": "cmt_gen_info_gap", "stage": "general", "text": "走过或者正在看重庆升学的家长，你觉得最容易被忽略的细节是什么？欢迎一起补充提醒后来人。"},
@@ -801,10 +966,17 @@ def cmd_suggest(args: argparse.Namespace) -> None:
         topic_item = matched[0]
     else:
         pool = list(TOPIC_POOL)
+        req_focus = getattr(args, "focus", "") or ""
+        if req_focus == "art_specialty":
+            art_pool = [t for t in pool if t.get("focus") == "art_specialty"]
+            if art_pool:
+                pool = art_pool
         if args.stage:
             if args.stage not in ("xiaoshengchu", "chushenggao"):
                 raise SystemExit("Valid --stage values: xiaoshengchu | chushenggao")
-            pool = [t for t in pool if t["stage"] == args.stage]
+            stage_pool = [t for t in pool if t["stage"] == args.stage]
+            if stage_pool:
+                pool = stage_pool
         if args.role:
             if args.role not in ROLES:
                 raise SystemExit(f"Valid --role values: {', '.join(ROLES.keys())}")
@@ -856,7 +1028,10 @@ def cmd_suggest(args: argparse.Namespace) -> None:
     target_slides = int(arch_spec["slides_count"])
 
     # Pick native compliant comment-driving closing question
-    cmt_pool = [c for c in COMMENT_HOOK_POOL if c["stage"] in (topic_item["stage"], "general")]
+    if topic_item.get("focus") == "art_specialty":
+        cmt_pool = [c for c in COMMENT_HOOK_POOL if c.get("focus") == "art_specialty"]
+    else:
+        cmt_pool = [c for c in COMMENT_HOOK_POOL if c["stage"] in (topic_item["stage"], "general")]
     chosen_cmt_id = pick_fresh([c["id"] for c in cmt_pool], [x.get("comment_hook_id", "") for x in recent[-5:]])
     comment_hook = next(c for c in cmt_pool if c["id"] == chosen_cmt_id)
 
@@ -1136,9 +1311,10 @@ def main() -> None:
 
     p_sug = sub.add_parser("suggest", help="Randomly draw stage + role + topic + writing format + viral title hook + v2.0 cover archetype + comment hook")
     p_sug.add_argument("--stage", default="", help="xiaoshengchu | chushenggao")
+    p_sug.add_argument("--focus", default="", choices=["", "all", "art_specialty"], help="Optional vertical track focus (art_specialty for 重庆艺术/美术特长生)")
     p_sug.add_argument("--role", default="", help="policy_decoder | school_analyst | senior_parent")
     p_sug.add_argument("--topic", default="", help="Optional specific topic_id")
-    p_sug.add_argument("--cover-archetype", default="", help="red_frame_table | warm_gradient_hook | memo_highlight | quote_question_card | editorial_dark_split")
+    p_sug.add_argument("--cover-archetype", default="", help="school_matrix_sheet | photo_stroke_story | contrarian_note_card | red_frame_table | warm_gradient_hook | memo_highlight | quote_question_card | editorial_dark_split")
     p_sug.add_argument("--scene", default="", help="cq_campus_trees | cq_library_study | cq_window_desk (for editorial_dark_split or legacy realshot)")
     p_sug.add_argument("--year", default=DEFAULT_TARGET_YEAR, help="Target year/cohort suffix (default: 27 -> 27年/2027/27级/27届)")
     p_sug.add_argument("--mode", default="photo_text", choices=["photo_text", "text_only"], help="Output mode (default: photo_text)")
