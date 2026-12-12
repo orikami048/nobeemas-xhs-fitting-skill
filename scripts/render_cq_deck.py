@@ -31,6 +31,7 @@ sys.path.insert(0, str(SKILL_ROOT / "scripts"))
 import cq_edu_planner as planner  # noqa: E402
 
 ARCHETYPES = (
+    "doodle_hook_cover",
     "school_matrix_sheet",
     "photo_stroke_story",
     "contrarian_note_card",
@@ -41,10 +42,54 @@ ARCHETYPES = (
     "editorial_dark_split",
 )
 
+DOODLE_DIR = SKILL_ROOT / "image_library" / "doodles"
+FONT_FILE_KUAILE = SKILL_ROOT / "assets" / "fonts" / "ZCOOLKuaiLe-Regular.ttf"
+_CACHED_KUAILE_CSS: str | None = None
+
 FONT_STACK = (
     "'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', "
     "'Segoe UI Emoji', 'Apple Color Emoji', sans-serif"
 )
+
+
+def _kuaile_font_face_css() -> str:
+    global _CACHED_KUAILE_CSS
+    if _CACHED_KUAILE_CSS is not None:
+        return _CACHED_KUAILE_CSS
+    if FONT_FILE_KUAILE.exists():
+        b64 = base64.b64encode(FONT_FILE_KUAILE.read_bytes()).decode("ascii")
+        _CACHED_KUAILE_CSS = (
+            "@font-face {\n"
+            "  font-family: 'ZCOOL KuaiLe';\n"
+            f"  src: url('data:font/ttf;base64,{b64}') format('truetype');\n"
+            "  font-weight: 400;\n"
+            "  font-style: normal;\n"
+            "}\n"
+        )
+    else:
+        _CACHED_KUAILE_CSS = ""
+    return _CACHED_KUAILE_CSS
+
+
+def resolve_doodle_path(doodle_name: str | None) -> Path | None:
+    name = (doodle_name or "").strip()
+    if name:
+        p = Path(name)
+        if p.exists():
+            return p
+        for cand in (DOODLE_DIR / name, DOODLE_DIR / f"{name}.png", DOODLE_DIR / f"{name}.jpg"):
+            if cand.exists():
+                return cand
+    for fallback in (
+        "doodle_parent_map.png",
+        "doodle_lottery_vs_art.png",
+        "doodle_art_trophy.png",
+        "doodle_check_certs.png",
+    ):
+        cand = DOODLE_DIR / fallback
+        if cand.exists():
+            return cand
+    return None
 
 
 def esc(text: Any) -> str:
@@ -1028,6 +1073,117 @@ def _render_cover_editorial_dark_split(
     return W, H, _base_html(W, H, css, body)
 
 
+def _render_cover_doodle_hook(deck: dict[str, Any], total_slides: int) -> tuple[int, int, str]:
+    """Minimalist ultra-magnetic Xiaohongshu cover: 12-18 char hand-lettered hook + organic marker highlight + cute hand-drawn doodle (v3.1)."""
+    W, H = 1080, 1440
+    variant = str(deck.get("palette") or "cream_sage").strip()
+    headline = str(deck.get("cover_headline") or "重庆没三对口，\n走艺术比武是不是\n纯纯陪跑？").strip()
+    hl_words = deck.get("highlight_words") or ["重庆"]
+    doodle_path = resolve_doodle_path(str(deck.get("doodle") or ""))
+
+    lines = [ln.strip() for ln in headline.splitlines() if ln.strip()]
+    max_ln = max((len(x) for x in lines), default=8)
+    hl_size = 114 if max_ln <= 7 else (102 if max_ln <= 8 else (92 if max_ln <= 10 else 80))
+    hl_html = "<br/>".join(apply_highlights(ln, hl_words, "brush") for ln in lines)
+
+    if variant == "warm_oat":
+        bg, mark_c, ink, cue_c = "#FAF4E7", "#FAD374", "#27231E", "#9E9582"
+    elif variant == "pale_mint":
+        bg, mark_c, ink, cue_c = "#EFF7F2", "#9BE6C5", "#202A26", "#81968B"
+    else:
+        # cream_sage — exact breathable warm butter-sage paper aesthetic
+        bg, mark_c, ink, cue_c = "#F5F6E8", "#F5DF5C", "#242421", "#939484"
+
+    doodle_html = ""
+    if doodle_path and doodle_path.exists():
+        doodle_html = f'<img class="doodle-img" src="{image_to_data_uri(doodle_path)}" alt="" />'
+
+    swipe_tip = f"共 {total_slides} 图 · 干货表在后面 →" if total_slides > 1 else ""
+    font_css = _kuaile_font_face_css()
+    css = f"""
+      {font_css}
+      .page {{
+        background: {bg};
+        padding: 132px 76px 52px 76px;
+        justify-content: space-between;
+        align-items: center;
+      }}
+      .headline-wrap {{
+        width: 100%;
+        max-width: 928px;
+        text-align: left;
+      }}
+      .headline {{
+        font-family: 'ZCOOL KuaiLe', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+        font-size: {hl_size}px;
+        font-weight: 400;
+        color: {ink};
+        line-height: 1.4;
+        letter-spacing: 2px;
+        -webkit-text-stroke: 2.2px {ink};
+        position: relative;
+        z-index: 2;
+      }}
+      .headline mark.brush {{
+        position: relative;
+        display: inline;
+        background: transparent;
+        color: {ink};
+        z-index: 1;
+        padding: 0 2px;
+      }}
+      .headline mark.brush::before {{
+        content: "";
+        position: absolute;
+        left: -12px;
+        right: -10px;
+        top: 6%;
+        bottom: 4%;
+        background: {mark_c};
+        border-radius: 26px 14px 28px 16px;
+        transform: rotate(-1.2deg);
+        z-index: -1;
+        box-shadow: 0 3px 0 rgba(0,0,0,0.025), inset 0 -6px 0 rgba(255,255,255,0.2);
+      }}
+      .doodle-stage {{
+        flex: 1;
+        width: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-top: 12px;
+        padding-bottom: 18px;
+      }}
+      .doodle-img {{
+        height: 615px;
+        max-width: 820px;
+        width: auto;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+        filter: contrast(1.05);
+      }}
+      .foot-cue {{
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+        font-size: 25px;
+        font-weight: 700;
+        color: {cue_c};
+        letter-spacing: 0.5px;
+      }}
+    """
+    body = f"""
+      <div class="headline-wrap">
+        <div class="headline">{hl_html}</div>
+      </div>
+      <div class="doodle-stage">
+        {doodle_html}
+      </div>
+      <div class="foot-cue">{esc(swipe_tip)}</div>
+    """
+    return W, H, _base_html(W, H, css, body)
+
+
 def _render_cover_school_matrix_sheet(deck: dict[str, Any], total_slides: int) -> tuple[int, int, str]:
     """Benchmarked on 280L/283C Chongqing Art Specialty school summary sheets — zero ad feel, pure utility."""
     W, H = 1080, 1440
@@ -1331,6 +1487,12 @@ def _render_cover_contrarian_note(deck: dict[str, Any], total_slides: int) -> tu
 
 
 def _theme_tokens(archetype: str, palette: str = "") -> dict[str, str]:
+    if archetype == "doodle_hook_cover":
+        if palette == "pale_mint":
+            return {"bg": "#F7FBF9", "border": "#0F766E", "accent": "#0F766E", "soft": "#ECFDF5", "soft_border": "#A7F3D0", "ink": "#1C2421"}
+        if palette == "warm_oat":
+            return {"bg": "#FCF9F2", "border": "#B45309", "accent": "#B45309", "soft": "#FEF3C7", "soft_border": "#FDE68A", "ink": "#27221C"}
+        return {"bg": "#FAFAF2", "border": "#2E5A44", "accent": "#2E5A44", "soft": "#F3F7EC", "soft_border": "#D5DFC8", "ink": "#222620"}
     if archetype == "school_matrix_sheet":
         return {"bg": "#FFFFFF", "border": "#B91C1C", "accent": "#B91C1C", "soft": "#FFF5F5", "soft_border": "#FECACA", "ink": "#111827"}
     if archetype == "photo_stroke_story":
@@ -1490,13 +1652,13 @@ def _render_inner_slide(
         border-radius: 24px;
         padding: 20px;
       }}
-      table {{ width: 100%; border-collapse: separate; border-spacing: 0 12px; }}
+      table {{ width: 100%; border-collapse: separate; border-spacing: 0 15px; }}
       thead th {{
         background: {t['accent']};
         color: #FFFFFF;
         font-size: 28px;
         font-weight: 800;
-        padding: 18px 16px;
+        padding: 20px 16px;
         text-align: left;
       }}
       thead th:first-child {{ border-radius: 12px 0 0 12px; }}
@@ -1506,8 +1668,8 @@ def _render_inner_slide(
         font-size: 28px;
         font-weight: 600;
         color: #27272A;
-        padding: 20px 16px;
-        line-height: 1.42;
+        padding: 24px 16px;
+        line-height: 1.44;
       }}
       tbody td:first-child {{
         font-weight: 900;
@@ -1629,7 +1791,9 @@ def render_deck(
 
     # Build HTML pages
     pages: list[tuple[int, int, str]] = []
-    if archetype == "school_matrix_sheet":
+    if archetype == "doodle_hook_cover":
+        pages.append(_render_cover_doodle_hook(deck, total_slides))
+    elif archetype == "school_matrix_sheet":
         pages.append(_render_cover_school_matrix_sheet(deck, total_slides))
     elif archetype == "photo_stroke_story":
         pages.append(_render_cover_photo_stroke_story(deck, total_slides, photo_path))
@@ -1701,7 +1865,7 @@ def main() -> None:
     if hasattr(sys.stderr, "reconfigure"):
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-    parser = argparse.ArgumentParser(description="Render high-CTR Xiaohongshu cover & slide deck (xhs v2.0).")
+    parser = argparse.ArgumentParser(description="Render high-CTR Xiaohongshu cover & slide deck (xhs v3.1).")
     src_group = parser.add_mutually_exclusive_group(required=True)
     src_group.add_argument("--spec", type=Path, help="Deck JSON file")
     src_group.add_argument("--draft", type=Path, help="Full draft JSON containing a 'deck' object")

@@ -102,6 +102,14 @@ def render_year_titles(templates: list[str], target_year: str = DEFAULT_TARGET_Y
 # Benchmarked on 41 live Chongqing 小升初/初升高/中考 top posts
 # ==============================================================================
 COVER_ARCHETYPES: dict[str, dict[str, Any]] = {
+    "doodle_hook_cover": {
+        "cn": "极简手绘插画抓人封面 + 4页硬核干货对照卡（共5图 1080×1440，封面仅放12-18字灵魂拷问+手刷荧光笔+可爱简笔画，0压迫感高点击）",
+        "slides_count": 5,
+        "resolution": "1080x1440",
+        "palettes": ["cream_sage", "warm_oat", "pale_mint"],
+        "doodles": ["doodle_parent_map", "doodle_lottery_vs_art", "doodle_art_trophy", "doodle_check_certs"],
+        "best_for": "所有艺术比武/无三对口/冲奖备赛高点击封面，外层极简抓人、内页2-5承接硬核对照表与小班陪跑清单",
+    },
     "school_matrix_sheet": {
         "cn": "白底硬核院校/赛事汇总大表封面 + 5图工具卡（1080×1440，零海报感，主打高收藏精准家长）",
         "slides_count": 5,
@@ -804,7 +812,7 @@ TOPIC_POOL: list[dict[str, Any]] = [
         "focus": "art_biwu",
         "default_role": "policy_decoder",
         "preferred_scenes": ["cq_campus_trees", "cq_window_desk"],
-        "preferred_archetypes": ["school_matrix_sheet", "red_frame_table"],
+        "preferred_archetypes": ["doodle_hook_cover", "school_matrix_sheet", "red_frame_table"],
         "cn": "重庆没三对口（只有两对口/一对口）不想硬赌摇号？「三对口→摇号→艺术比武备赛」全景对照表",
         "angle": "讲透重庆择校三层逻辑：有三对口走对口公办；无三对口走公民同招电脑随机派位（看中签率，未中看统筹）；不想纯靠运气，从小学中高年级提前做全门类艺术特长系统训练+冲教委官方赛事三等奖以上奖项，为艺术团与后续初升高艺术特长生提前攒实力（严禁密考/包过/直接加分）。",
         "titles": [
@@ -821,7 +829,7 @@ TOPIC_POOL: list[dict[str, Any]] = [
         "focus": "art_biwu",
         "default_role": "policy_decoder",
         "preferred_scenes": ["cq_window_desk", "cq_library_study"],
-        "preferred_archetypes": ["school_matrix_sheet", "memo_highlight"],
+        "preferred_archetypes": ["doodle_hook_cover", "school_matrix_sheet", "memo_highlight"],
         "cn": "重庆艺术比赛含金量对照表：教委官方艺术展演/才艺大赛 vs 商业收费野鸡赛一眼分清",
         "angle": "帮重庆全门类艺术生家长（美术书法/声乐/器乐/舞蹈/朗诵）避开纯商业收费展演，学会核对市/区教委红头文件、往年高中艺术特长生简章认可的区市级三等奖以上赛事标准，不花冤枉钱。",
         "titles": [
@@ -838,7 +846,7 @@ TOPIC_POOL: list[dict[str, Any]] = [
         "focus": "art_biwu",
         "default_role": "school_analyst",
         "preferred_scenes": ["cq_library_study", "cq_window_desk"],
-        "preferred_archetypes": ["memo_highlight", "red_frame_table"],
+        "preferred_archetypes": ["doodle_hook_cover", "memo_highlight", "red_frame_table"],
         "cn": "为什么学了三年艺术还是陪跑？兴趣班练法 vs 艺术比武冲奖系统备赛 4 大核心差距",
         "angle": "从专业备赛训练切入（严禁包过/保拿奖承诺！）：拆解普通大班兴趣培养与针对教委艺术比武/特长生测试系统训练的4大差距——评分标准对齐、曲目/题材扬长避短、高频细节纠偏、限时全真模拟抗压。",
         "titles": [
@@ -855,7 +863,7 @@ TOPIC_POOL: list[dict[str, Any]] = [
         "focus": "art_biwu",
         "default_role": "school_analyst",
         "preferred_scenes": ["cq_campus_trees", "cq_library_study"],
-        "preferred_archetypes": ["school_matrix_sheet", "red_frame_table"],
+        "preferred_archetypes": ["doodle_hook_cover", "school_matrix_sheet", "red_frame_table"],
         "cn": "美术书法、声乐、器乐、舞蹈、朗诵——27年重庆艺术比武5大门类备赛周期与考情对照表",
         "angle": "全门类横向对比！把5大门类在重庆教委艺术活动月、才艺大赛及重点校特长生测试中的考核重点、日常训练时间投入与常见踩坑点做成清晰表格，帮助家长按娃天赋选准方向。",
         "titles": [
@@ -872,7 +880,7 @@ TOPIC_POOL: list[dict[str, Any]] = [
         "focus": "art_biwu",
         "default_role": "policy_decoder",
         "preferred_scenes": ["cq_window_desk", "cq_campus_trees"],
-        "preferred_archetypes": ["school_matrix_sheet", "memo_highlight"],
+        "preferred_archetypes": ["doodle_hook_cover", "school_matrix_sheet", "memo_highlight"],
         "cn": "27级重庆艺术比武与官方赛事全年备赛日历：从选目打磨到艺术活动月与春季特长测试",
         "angle": "按月份梳理重庆教委艺术活动月（常在10-11月集中展演）、才艺大赛跨年度初复决选、以及每年3-5月各重点校特长生简章与专业测试的备赛倒排节点（注明具体日期以当年官宣为准）。",
         "titles": [
@@ -889,7 +897,7 @@ TOPIC_POOL: list[dict[str, Any]] = [
         "focus": "art_biwu",
         "default_role": "senior_parent",
         "preferred_scenes": ["cq_library_study", "cq_window_desk"],
-        "preferred_archetypes": ["memo_highlight", "red_frame_table"],
+        "preferred_archetypes": ["doodle_hook_cover", "memo_highlight", "red_frame_table"],
         "cn": "钢琴十级、美术九级升学到底认不认？重庆艺术特长生「社会考级 vs 官方比赛获奖」真相表",
         "angle": "打破家长盲目刷考级的误区：讲清社会考级侧重阶段基本功，而重庆重点校艺术团/高中艺术特长生简章普遍更看重教委主办赛事三等奖及以上获奖经历+现场专业测试过硬实操。",
         "titles": [
@@ -906,7 +914,7 @@ TOPIC_POOL: list[dict[str, Any]] = [
         "focus": "art_biwu",
         "default_role": "policy_decoder",
         "preferred_scenes": ["cq_window_desk", "cq_campus_trees"],
-        "preferred_archetypes": ["red_frame_table", "memo_highlight"],
+        "preferred_archetypes": ["doodle_hook_cover", "red_frame_table", "memo_highlight"],
         "cn": "27年重庆根本没有「直接加分」的艺术赛！真正能帮娃拓宽升学路的2张硬核门票",
         "angle": "直击搜“重庆艺术加分”的家长：先清晰科普重庆早已取消总分直接加分（避免被不良宣传误导），再拆解真正起作用的2张硬门票——①教委官方赛事获奖拿报考资格；②系统专业训练过高中艺术特长生提前批专业测试，享单独文化控制线机会。",
         "titles": [
@@ -923,7 +931,7 @@ TOPIC_POOL: list[dict[str, Any]] = [
         "focus": "art_biwu",
         "default_role": "senior_parent",
         "preferred_scenes": ["cq_campus_trees", "cq_library_study"],
-        "preferred_archetypes": ["memo_highlight", "school_matrix_sheet"],
+        "preferred_archetypes": ["doodle_hook_cover", "memo_highlight", "school_matrix_sheet"],
         "cn": "没三对口的重庆小学家长（3-6年级）：想走艺术比武备赛路线，各年级重点清单",
         "angle": "分3-4年级（定主项+规范童子功）、5年级（对接区/市教委官方赛事攒获奖经历与舞台/画面经验）、6年级（稳住文化课+匹配校园艺术团与初中长线衔接）给出可落地对照表。",
         "titles": [
@@ -1168,6 +1176,7 @@ def cmd_suggest(args: argparse.Namespace) -> None:
 
     arch_spec = COVER_ARCHETYPES[cover_archetype]
     cover_palette = pick_fresh(arch_spec["palettes"], [x.get("cover_palette", "") for x in recent[-3:]])
+    cover_doodle = pick_fresh(arch_spec.get("doodles") or [""], [x.get("cover_doodle", "") for x in recent[-3:]]) if arch_spec.get("doodles") else ""
     target_slides = int(arch_spec["slides_count"])
 
     # Pick native compliant comment-driving closing question
@@ -1196,7 +1205,7 @@ def cmd_suggest(args: argparse.Namespace) -> None:
         soft_hook = next(h for h in stage_hooks if h["id"] == chosen_hook_id)
 
     out = {
-        "mode": "重庆小升初/初升高择校 · 高点击多图干货与大字报 Skill（xhs 分支 v2.0）",
+        "mode": "重庆无三对口/艺术比武 · 极简手绘抓人封面 + 4页高收藏工具卡 Skill（xhs 分支 v3.1）",
         "content_mode": args.mode,
         "group_mode": group_mode,
         "target_year": f"20{yy}",
@@ -1224,6 +1233,7 @@ def cmd_suggest(args: argparse.Namespace) -> None:
             "cover_archetype": cover_archetype,
             "cover_archetype_cn": arch_spec["cn"],
             "cover_palette": cover_palette,
+            "cover_doodle": cover_doodle,
             "cover_resolution": arch_spec["resolution"],
             "target_slides": target_slides,
             "comment_hook_id": comment_hook["id"],
@@ -1396,7 +1406,7 @@ def cmd_audit(args: argparse.Namespace) -> None:
 
     report = {
         "passed": len(errors) == 0,
-        "branch": "xhs-v3.0",
+        "branch": "xhs-v3.1",
         "text_only": text_only,
         "title_len": len(title),
         "title_has_year_anchor": bool(re.search(TITLE_YEAR_ANCHOR_REGEX, title)),
@@ -1421,7 +1431,7 @@ def cmd_record(args: argparse.Namespace) -> None:
     HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
     entry = {
         "timestamp": datetime.now().isoformat(timespec="seconds"),
-        "branch": "xhs-v3.0",
+        "branch": "xhs-v3.1",
         "stage": args.stage,
         "role": args.role,
         "topic_id": args.topic_id,
@@ -1429,6 +1439,7 @@ def cmd_record(args: argparse.Namespace) -> None:
         "title_hook": getattr(args, "title_hook", "") or "",
         "cover_archetype": getattr(args, "cover_archetype", "") or "",
         "cover_palette": getattr(args, "cover_palette", "") or "",
+        "cover_doodle": getattr(args, "cover_doodle", "") or "",
         "slides_count": int(getattr(args, "slides_count", 1) or 1),
         "group_mode": getattr(args, "group_mode", "organic") or "organic",
         "comment_hook_id": getattr(args, "comment_hook_id", "") or "",
@@ -1450,16 +1461,16 @@ def main() -> None:
     if hasattr(sys.stderr, "reconfigure"):
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-    parser = argparse.ArgumentParser(description="Chongqing Xiaoshengchu & Chushenggao High-CTR Multi-Slide XHS Planner (v2.0).")
+    parser = argparse.ArgumentParser(description="Chongqing Art-Biwu & School-Choice High-CTR Multi-Slide XHS Planner (v3.1).")
     parser.add_argument("--xhs-root", type=Path, default=DEFAULT_XHS_ROOT, help="Optional local xhs-all-in-one root")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_sug = sub.add_parser("suggest", help="Randomly draw stage + role + topic + writing format + viral title hook + v2.0 cover archetype + comment hook")
+    p_sug = sub.add_parser("suggest", help="Randomly draw stage + role + topic + writing format + viral title hook + v3.1 cover archetype/doodle + comment hook")
     p_sug.add_argument("--stage", default="", help="xiaoshengchu | chushenggao")
-    p_sug.add_argument("--focus", default="art_biwu", choices=["", "all", "art_biwu", "art_specialty"], help="Vertical track focus (v3.0 default: art_biwu 重庆无三对口/摇号->艺术比武与官方赛事备赛)")
+    p_sug.add_argument("--focus", default="art_biwu", choices=["", "all", "art_biwu", "art_specialty"], help="Vertical track focus (v3.1 default: art_biwu 重庆无三对口/摇号->艺术比武与官方赛事备赛)")
     p_sug.add_argument("--role", default="", help="policy_decoder | school_analyst | senior_parent")
     p_sug.add_argument("--topic", default="", help="Optional specific topic_id")
-    p_sug.add_argument("--cover-archetype", default="", help="school_matrix_sheet | photo_stroke_story | contrarian_note_card | red_frame_table | warm_gradient_hook | memo_highlight | quote_question_card | editorial_dark_split")
+    p_sug.add_argument("--cover-archetype", default="", help="doodle_hook_cover | school_matrix_sheet | photo_stroke_story | contrarian_note_card | red_frame_table | warm_gradient_hook | memo_highlight | quote_question_card | editorial_dark_split")
     p_sug.add_argument("--scene", default="", help="cq_campus_trees | cq_library_study | cq_window_desk (for editorial_dark_split or legacy realshot)")
     p_sug.add_argument("--year", default=DEFAULT_TARGET_YEAR, help="Target year/cohort suffix (default: 27 -> 27年/2027/27级/27届)")
     p_sug.add_argument("--mode", default="photo_text", choices=["photo_text", "text_only"], help="Output mode (default: photo_text)")
@@ -1482,6 +1493,7 @@ def main() -> None:
     p_rec.add_argument("--title-hook", default="")
     p_rec.add_argument("--cover-archetype", default="")
     p_rec.add_argument("--cover-palette", default="")
+    p_rec.add_argument("--cover-doodle", default="")
     p_rec.add_argument("--slides-count", type=int, default=1)
     p_rec.add_argument("--group-mode", default="organic")
     p_rec.add_argument("--comment-hook-id", default="")

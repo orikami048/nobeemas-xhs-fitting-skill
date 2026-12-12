@@ -1,11 +1,11 @@
-schema_version: "3.0"
-document_purpose: "Machine-readable quickstart manifest for the Chongqing Art Biwu & Official Competition High-Bookmark Multi-Slide XHS Skill (`xhs` branch v3.0)."
+schema_version: "3.1"
+document_purpose: "Machine-readable quickstart manifest for the Chongqing Art Biwu Minimalist Doodle-Cover + 4-Slide Utility Deck XHS Skill (`xhs` branch v3.1)."
 updated_at: "2026-12-12"
 
 repository:
   github_url: "https://github.com/orikami048/nobeemas-xhs-fitting-skill"
   branch: "xhs"
-  version: "v3.0"
+  version: "v3.1"
   local_repo_path: "C:/Users/kami/.gemini/antigravity/scratch/nobeemas-xhs-fitting-skill"
   mounted_as_global_skill: false
   role: "Chongqing 三对口/摇号 -> 教委官方艺术比武与全门类小班陪跑备赛高收藏 5 图小红书获客 Skill（repo-only on GitHub `xhs` branch）."
@@ -14,7 +14,9 @@ defaults_v3_0:
   focus: "art_biwu"
   supported_focuses: ["art_biwu", "art_specialty", "all"]
   visual_mode: "deck"
-  biwu_cover_archetypes: ["school_matrix_sheet", "memo_highlight", "red_frame_table"]
+  biwu_cover_archetypes: ["doodle_hook_cover", "doodle_hook_cover", "memo_highlight"]
+  doodle_library: ["doodle_parent_map", "doodle_lottery_vs_art", "doodle_art_trophy", "doodle_check_certs"]
+  rounded_font: "assets/fonts/ZCOOLKuaiLe-Regular.ttf (SIL OFL)"
   slides_per_post_biwu: 5
   group_policy: "sparse"  # 1 in 3 posts attaches official groupBind card; 2 in 3 pure organic + comment question
   target_year: "27"
