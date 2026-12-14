@@ -1,17 +1,18 @@
-schema_version: "3.3"
-document_purpose: "Machine-readable quickstart manifest for the Chongqing No-三对口 Dual-Stage (幼升小 + 小升初 ONLY) XHS Skill (`xhs` branch v3.3)."
-updated_at: "2026-12-12"
+schema_version: "3.4"
+document_purpose: "Machine-readable quickstart manifest for the Chongqing No-三对口 Dual-Stage (幼升小 + 小升初) Live Fresh-Doodle XHS Skill (`xhs` branch v3.4)."
+updated_at: "2026-12-14"
 
 repository:
   github_url: "https://github.com/orikami048/nobeemas-xhs-fitting-skill"
   branch: "xhs"
-  version: "v3.3"
+  version: "v3.4"
   local_repo_path: "C:/Users/kami/.gemini/antigravity/scratch/nobeemas-xhs-fitting-skill"
   mounted_as_global_skill: false
-  role: "Chongqing 无三对口专属（仅做幼升小 + 小升初两块内容）-> 热门小学/重点初中公开路径 + 艺术启蒙与教委官方比武小班陪跑 5 图小红书获客 Skill（repo-only on GitHub `xhs` branch）."
+  role: "Chongqing 无三对口专属（仅做幼升小 + 小升初）· 篇篇现画全新手绘插画零复图 + 4 页高收藏工具卡小红书获客 Skill（repo-only on GitHub `xhs` branch）."
 
-defaults_v3_3:
+defaults_v3_4:
   focus: "art_biwu"
+  doodle_mode: "fresh"  # Generates a brand-new per-post doodle via scripts/generate_cq_doodle.py; 'library' is offline fallback only
   active_stages_only: ["youshengxiao", "xiaoshengchu"]
   excluded_from_main_funnel: ["chushenggao"]
   supported_focuses: ["art_biwu", "art_specialty", "all"]

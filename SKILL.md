@@ -13,15 +13,17 @@ description: >-
   or invoking the `xhs` branch.
 ---
 
-# 重庆「无三对口专属 · 幼升小 + 小升初双主线」高点击多图 Skill（`xhs` 分支 v3.3）
+# 重庆「无三对口专属 · 幼升小 + 小升初双主线」高点击多图 Skill（`xhs` 分支 v3.4）
 
 本 Skill 仅维护在 `orikami048/nobeemas-xhs-fitting-skill` 仓库的独立 **`xhs` 分支**（**不挂载为本地全局 Skill**）。
 
 ---
 
-## v3.3 核心升级（只做「幼升小 + 小升初」两块 × 无三对口精准过滤）
+## v3.4 核心升级（篇篇 AI 现画全新手绘插画 · 零复图 × 幼升小/小升初双主线）
 
-1. **双学段严格收口（`art_biwu` = 5 题幼升小 + 9 题小升初，共 14 题；0 题初升高）**：
+1. **篇篇全新手绘插画（`scripts/generate_cq_doodle.py`，`--doodle-mode fresh` 默认开启）**：
+   - 不再重复复用 4 张固定静态简笔画小人！每发一篇 `doodle_hook_cover`，Codex 先根据本篇选题和封面文案定制独一无二的 `doodle_scene` 画面描述，再实时调用 Codex 原生生图画出 1 张全新纯白底蜡笔手绘插画 → 自动去灰边裁切溶底进封面，彻底杜绝主页撞图与平台相似模板降权（4 张本地预置图仅作离线兜底 `--doodle-mode library`）。
+2. **双学段严格收口（`art_biwu` = 5 题幼升小 + 9 题小升初，共 14 题；0 题初升高）**：
    - **板块一：重庆幼升小（幼儿园中大班，5 题）**——专打无三对口（两对口/一对口/年限不够/随迁）：拆解「没三对口还能进哪些好小学」「4 类无三对口入学核查表」「民办摇号 vs 统筹真相」「大班专业规范艺术启蒙 vs 涂鸦兴趣班」「5 大艺术门类选哪项」。
    - **板块二：重庆小升初（小学 3–6 年级，9 题）**——专打无三对口不想硬赌摇号：拆解「没三对口还能进哪些重点初中/七龙珠」「各区艺术比武对应校表」「4 类无三对口破局全表」「官方赛事真假清单」「兴趣班 vs 小班冲奖训练」「考级 vs 官方奖状真相」「3–6 年级备赛清单」。
    - **人群铁律**：有三对口划片稳进的家庭不会来找资源，封面、正文与表格彻底过滤三对口无效科普；全门类通吃（美术书法/器乐/声乐/舞蹈/朗诵）+ 合规切入「专业团队严控人数小班陪跑」；硬拦截 `包过 / 保过 / 包拿奖 / 100%获奖 / 直接加分 / 密考 / 点招 / 包进 / 买学位 / 进群 / 扣1`。
@@ -54,5 +56,6 @@ python D:\projects\xhs-all-in-one\scripts\publish_cq_edu_batch.py --count 3 --dr
 - [examples/demo-v33-ysx-no-sanduikou-5slides.json](./examples/demo-v33-ysx-no-sanduikou-5slides.json) — **v3.3 幼升小「没三对口能进哪些好小学」5 图范例**
 - [examples/demo-v32-no-sanduikou-schools-5slides.json](./examples/demo-v32-no-sanduikou-schools-5slides.json) — **v3.2 小升初「没三对口能进哪些重点初中」5 图范例**
 - [scripts/cq_edu_planner.py](./scripts/cq_edu_planner.py) — v3.3 抽签器（51 选题 × 153 标题，含 14 个 `art_biwu` 幼升小/小升初主线题）+ 全量合规审计
+- [scripts/generate_cq_doodle.py](./scripts/generate_cq_doodle.py) — **v3.4 篇篇 AI 现画全新纯白底蜡笔手绘插画 + 自动去灰边裁切引擎**
 - [scripts/render_cq_deck.py](./scripts/render_cq_deck.py) — 9 套封面原型（主推 `doodle_hook_cover`）+ 5 图多页卡片渲染引擎
 - [resources/2026-cq-parent-school-guide-whitepaper.md](./resources/2026-cq-parent-school-guide-whitepaper.md) — 2026 重庆择校白皮书（群文件承接资料）

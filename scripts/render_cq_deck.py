@@ -1872,6 +1872,7 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path, required=True, help="Output directory for rendered slide images")
     parser.add_argument("--prefix", default="slide", help="Filename prefix (produces <prefix>_01.jpg ...)")
     parser.add_argument("--photo", default="", help="Optional backdrop photo path for editorial_dark_split")
+    parser.add_argument("--doodle", default="", help="Optional freshly generated doodle PNG path for doodle_hook_cover")
     parser.add_argument("--format", default="jpg", choices=["jpg", "png"])
     parser.add_argument("--xhs-root", type=Path, default=planner.DEFAULT_XHS_ROOT)
     args = parser.parse_args()
@@ -1880,6 +1881,9 @@ def main() -> None:
     deck = raw_obj.get("deck") if args.draft else raw_obj
     if not isinstance(deck, dict):
         raise SystemExit("JSON 中缺少合法的 'deck' 对象")
+
+    if args.doodle.strip():
+        deck["doodle"] = args.doodle.strip()
 
     photo_path = resolve_backdrop_photo(args.photo or str(deck.get("backdrop_photo") or ""))
     paths = render_deck(
