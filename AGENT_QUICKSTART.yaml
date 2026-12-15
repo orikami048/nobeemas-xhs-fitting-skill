@@ -1,17 +1,18 @@
-schema_version: "3.4"
-document_purpose: "Machine-readable quickstart manifest for the Chongqing No-三对口 Dual-Stage (幼升小 + 小升初) Live Fresh-Doodle XHS Skill (`xhs` branch v3.4)."
-updated_at: "2026-12-14"
+schema_version: "3.5"
+document_purpose: "Machine-readable quickstart manifest for the Chongqing No-三对口 Professional Peipao Coaching (幼升小 + 小升初) Live Fresh-Doodle XHS Skill (`xhs` branch v3.5)."
+updated_at: "2026-12-15"
 
 repository:
   github_url: "https://github.com/orikami048/nobeemas-xhs-fitting-skill"
   branch: "xhs"
-  version: "v3.4"
+  version: "v3.5"
   local_repo_path: "C:/Users/kami/.gemini/antigravity/scratch/nobeemas-xhs-fitting-skill"
   mounted_as_global_skill: false
-  role: "Chongqing 无三对口专属（仅做幼升小 + 小升初）· 篇篇现画全新手绘插画零复图 + 4 页高收藏工具卡小红书获客 Skill（repo-only on GitHub `xhs` branch）."
+  role: "Chongqing 无三对口专业陪跑团队（仅做幼升小 + 小升初）· 突出团队专业度与高陪跑上岸率 + 篇篇现画全新手绘插画小红书获客 Skill（repo-only on GitHub `xhs` branch）."
 
-defaults_v3_4:
+defaults_v3_5:
   focus: "art_biwu"
+  content_weighting: "75% 专业陪跑团队实力+高上岸率拆解 / 25% 无三对口痛点切入"
   doodle_mode: "fresh"  # Generates a brand-new per-post doodle via scripts/generate_cq_doodle.py; 'library' is offline fallback only
   active_stages_only: ["youshengxiao", "xiaoshengchu"]
   excluded_from_main_funnel: ["chushenggao"]
@@ -32,16 +33,16 @@ business_positioning_compliant:
   strict_forbidden_promises: ["包过", "保过", "包拿奖", "保拿奖", "保证获奖", "100%获奖", "包进", "保进", "保录", "密考", "点招", "买奖", "买学位", "直接加分"]
 
 topic_stats:
-  total_topics: 51
-  art_biwu_topics: 14
-  art_biwu_youshengxiao: 5
-  art_biwu_xiaoshengchu: 9
+  total_topics: 53
+  art_biwu_topics: 16
+  art_biwu_youshengxiao: 6
+  art_biwu_xiaoshengchu: 10
   art_biwu_chushenggao: 0
-  total_verified_titles: 153
+  total_verified_titles: 159
 
 quickstart_commands:
   suggest_ysx: "python scripts/cq_edu_planner.py suggest --year 27 --focus art_biwu --stage youshengxiao"
   suggest_xsc: "python scripts/cq_edu_planner.py suggest --year 27 --focus art_biwu --stage xiaoshengchu"
-  audit_demo_ysx: "python scripts/cq_edu_planner.py audit --draft examples/demo-v33-ysx-no-sanduikou-5slides.json"
+  audit_demo_peipao: "python scripts/cq_edu_planner.py audit --draft examples/demo-v35-peipao-high-rate-5slides.json"
   audit_demo_xsc: "python scripts/cq_edu_planner.py audit --draft examples/demo-v32-no-sanduikou-schools-5slides.json"
   batch_dry_run: "python D:/projects/xhs-all-in-one/scripts/publish_cq_edu_batch.py --count 3 --focus art_biwu --group-policy sparse --dry-run"
